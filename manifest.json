@@ -1,0 +1,19 @@
+{
+  "name": "慢慢动 · 中老年身心健康伴侣",
+  "short_name": "慢慢动",
+  "description": "面向中老年人的居家安全活动、睡眠血压记录与心情陪伴工具，支持离线使用。",
+  "start_url": "./mmd.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F6EE",
+  "theme_color": "#2F7A58",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

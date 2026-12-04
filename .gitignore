@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+慢慢动备份-*.json
+慢慢动-*.json
+操作流程与产品设计回顾.md
+交付说明.md
