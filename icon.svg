@@ -1,6 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#E6F3EA"/>
-  <circle cx="92" cy="36" r="16" fill="#F1BE4B"/>
-  <path d="M0 84 Q34 52 68 74 T128 66 V128 H0Z" fill="#9ACBAA"/>
-  <path d="M0 98 Q42 74 84 94 T128 86 V128 H0Z" fill="#2F7A58"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9F0F5"/>
+      <stop offset="1" stop-color="#F5F8F4"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#19B38A"/>
+      <stop offset="1" stop-color="#09614A"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#sky)"/>
+  <circle cx="92" cy="38" r="25" fill="#F5A524" opacity=".24"/>
+  <circle cx="92" cy="38" r="15" fill="#F5A524"/>
+  <path d="M0 80 Q34 48 68 70 T128 62 V128 H0Z" fill="#CFEBDD"/>
+  <path d="M0 92 Q42 68 84 88 T128 80 V128 H0Z" fill="#9FD8BE"/>
+  <path d="M0 104 Q48 84 92 100 T128 96 V128 H0Z" fill="url(#hill)"/>
 </svg>

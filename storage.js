@@ -2,7 +2,10 @@
 const Storage = (() => {
   const STORAGE_KEY = 'mmd1';
   const SCHEMA_VERSION = 2;
-  const VALID_FOCUSES = ['back', 'knee', 'sleep', 'chronic', 'mood'];
+  const VALID_FOCUSES = ['back', 'neck', 'knee', 'sleep', 'chronic', 'mood', 'stress'];
+  const VALID_STAGES = ['midlife', 'senior'];
+  const VALID_THEMES = ['auto', 'light', 'dark'];
+  const VALID_VOICES = ['平实', '温暖', '轻松幽默', '普通'];
   const VALID_QUALITIES = ['睡得好', '一般', '睡不好'];
   const VALID_FEELS = ['轻松', '刚好', '有点累'];
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -22,6 +25,7 @@ const Storage = (() => {
       version: SCHEMA_VERSION,
       dd: '',
       profile: {
+        stage: 'midlife',
         age: '',
         mobility: '独立行走',
         fall: '没有',
@@ -47,6 +51,7 @@ const Storage = (() => {
       mode: null,
       log: [],
       mindLog: [],
+      journal: [],
       body: [],
       sleep: [],
       timers: {},
@@ -54,8 +59,10 @@ const Storage = (() => {
       drafts: {},
       prefs: {
         largeText: false,
-        voice: '温暖',
-        speak: false
+        voice: '平实',
+        speak: false,
+        reduceMotion: false,
+        theme: 'auto'
       }
     };
   }
@@ -80,9 +87,28 @@ const Storage = (() => {
 
   function mapDailyMood(mood) {
     if (mood === '大致平稳' || mood === '挺舒心') return '挺舒心';
+    if (mood === '累了或压力大' || mood === '累了 / 压力大') return '累了或压力大';
     if (mood === '有点低落或紧张' || mood === '有点闷或烦') return '有点闷或烦';
-    if (mood === '困扰明显' || mood === '心里难受') return '心里难受';
+    if (mood === '困扰明显' || mood === '心里难受' || mood === '心里难受 / 撑不住') return '心里难受';
     return cleanString(mood, 30);
+  }
+
+  function sanitizeJournalList(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (const item of list) {
+      if (!isPlainObject(item) || !DATE_RE.test(item.d || '')) continue;
+      const text = cleanString(item.text, 240);
+      const tag = cleanString(item.tag, 24);
+      if (!text && !tag) continue;
+      out.push({
+        id: cleanString(item.id, 36) || `${item.d}-${out.length + 1}`,
+        d: item.d,
+        tag,
+        text
+      });
+    }
+    return out.slice(-60);
   }
 
   function mapDailyAbility(ability) {
@@ -205,7 +231,7 @@ const Storage = (() => {
     const avoid = [...new Set(legacyAvoid.filter(x => typeof x === 'string' && x.trim()).map(x => mapLegacyMoveName(x.trim())))];
 
     const timeVal = Number(p.time ?? rawObj.time ?? ma.minutes);
-    const time = [2, 4, 6, 10].includes(timeVal) ? timeVal : (timeVal >= 1 && timeVal <= 10 ? Math.round(timeVal) : base.profile.time);
+    const time = [2, 4, 6, 10, 15].includes(timeVal) ? timeVal : (timeVal >= 1 && timeVal <= 15 ? Math.round(timeVal) : base.profile.time);
 
     let backNerve = cleanString(p.backNerve, 60) || base.profile.backNerve;
     let backStage = cleanString(p.backStage, 60) || base.profile.backStage;
@@ -227,8 +253,18 @@ const Storage = (() => {
       if (!goal && sv.goal) goal = cleanString(sv.goal, 80);
     }
 
+    const rawAge = cleanString(p.age || ma.age, 30);
+    const inferredStage = VALID_STAGES.includes(p.stage)
+      ? p.stage
+      : (rawAge === '65至79岁' || rawAge === '80岁及以上' || p.mobility === '需要扶持或坐姿活动' || p.fall === '有跌倒')
+        ? 'senior'
+        : (rawAge === '50岁以下' || rawAge === '50至64岁')
+          ? 'midlife'
+          : 'senior';
+
     base.profile = {
-      age: cleanString(p.age || ma.age, 30),
+      stage: inferredStage,
+      age: rawAge,
       mobility: cleanString(p.mobility || ma.mobility, 30) || '独立行走',
       fall: cleanString(p.fall || ma.fall, 20) || '没有',
       chronic: cleanString(p.chronic || ma.chronic, 30) || '无已知相关疾病',
@@ -252,6 +288,7 @@ const Storage = (() => {
     base.dd = cleanString(rawObj.dd, 20);
     base.log = sanitizeLogList(rawObj.log);
     base.mindLog = sanitizeMindLog(rawObj.mindLog, rawObj.lifeLog);
+    base.journal = sanitizeJournalList(rawObj.journal);
     base.body = sanitizeBodyList(rawObj.body);
     base.sleep = sanitizeSleepList(rawObj.sleep);
     base.daily = sanitizeDailyMap(rawObj.daily);
@@ -269,7 +306,11 @@ const Storage = (() => {
     }
 
     if (isPlainObject(rawObj.mode) && rawObj.mode.day === today) {
-      base.mode = { day: today, light: Boolean(rawObj.mode.light) };
+      base.mode = {
+        day: today,
+        light: Boolean(rawObj.mode.light),
+        breath: Boolean(rawObj.mode.breath)
+      };
     }
 
     if (isPlainObject(rawObj.timers)) {
@@ -303,10 +344,13 @@ const Storage = (() => {
     }
 
     const pr = isPlainObject(rawObj.prefs) ? rawObj.prefs : {};
+    const rawVoice = pr.voice ?? rawObj.voice;
     base.prefs = {
       largeText: Boolean(pr.largeText ?? rawObj.largeText),
-      voice: ['普通', '温暖', '轻松幽默'].includes(pr.voice ?? rawObj.voice) ? (pr.voice ?? rawObj.voice) : '温暖',
-      speak: Boolean(pr.speak)
+      voice: VALID_VOICES.includes(rawVoice) ? rawVoice : (inferredStage === 'midlife' ? '平实' : '温暖'),
+      speak: Boolean(pr.speak),
+      reduceMotion: Boolean(pr.reduceMotion),
+      theme: VALID_THEMES.includes(pr.theme) ? pr.theme : 'auto'
     };
 
     return base;
@@ -343,7 +387,7 @@ const Storage = (() => {
     }
 
     // 严格核查数组类型，防止无关 JSON 混入
-    for (const key of ['log', 'body', 'sleep', 'mindLog', 'lifeLog']) {
+    for (const key of ['log', 'body', 'sleep', 'mindLog', 'lifeLog', 'journal']) {
       if (key in parsed && !Array.isArray(parsed[key])) {
         return { ok: false, error: '备份里的记录格式有损坏，已阻止导入，原来的数据没有动。' };
       }
@@ -375,7 +419,7 @@ const Storage = (() => {
     return ymd(d);
   }
 
-  function demoState(today = ymd()) {
+  function demoState(today = ymd(), stage = 'midlife') {
     const d1 = shiftDay(today, -5);
     const d2 = shiftDay(today, -4);
     const d3 = shiftDay(today, -3);
@@ -383,9 +427,69 @@ const Storage = (() => {
     const d5 = shiftDay(today, -1);
     const st = defaults();
     st.dd = today;
+
+    if (stage === 'senior') {
+      st.profile = {
+        ...st.profile,
+        stage: 'senior',
+        age: '65至79岁',
+        mobility: '独立行走',
+        fall: '没有',
+        chronic: '有稳定慢性病',
+        history: '无近期变化',
+        meds: '未被告知有影响',
+        familiar: true,
+        lvl: 1,
+        style: 'flex',
+        time: 6,
+        focuses: ['back', 'sleep', 'chronic', 'mood'],
+        backNerve: '均无',
+        backStage: '稳定且已明确可活动范围',
+        followDate: shiftDay(today, 14),
+        avoid: [],
+        goal: '每天睡前半小时放下手机，轻松动几分钟',
+        moodLong: '偶尔',
+        social: '经常联系',
+        updatedDay: shiftDay(today, -10)
+      };
+      st.prefs.voice = '温暖';
+      st.check = { day: today, level: 'low', screen: 3 };
+      st.daily = {
+        [d1]: { energy: '有精神', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [], detail: '' },
+        [d2]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '一般', areas: [], detail: '' },
+        [d3]: { energy: '一般', mood: '有点闷或烦', ability: '和平常一样', sleep: '睡不好', areas: ['back'], detail: '' },
+        [d4]: { energy: '一般', mood: '有点闷或烦', ability: '只适合坐姿', sleep: '一般', areas: [], detail: '' },
+        [d5]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [], detail: '' },
+        [today]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '一般', areas: [], detail: '' }
+      };
+      st.log = [
+        { d: d1, min: 4, feel: '轻松', tasks: ['十指张开握拳操', '坐着扩胸深呼吸'] },
+        { d: d2, min: 4, feel: '刚好', tasks: ['坐着轻轻转肩膀', '坐着伸腿勾脚尖'] },
+        { d: d4, min: 2, feel: '刚好', tasks: ['坐着扩胸深呼吸'] },
+        { d: d5, min: 6, feel: '轻松', tasks: ['十指张开握拳操', '扶椅轻轻踮脚尖'] }
+      ];
+      st.mindLog = [
+        { d: d1, name: '去阳台晒 5 分钟太阳', kind: 'mind' },
+        { d: d3, name: '2 分钟慢呼吸放松', kind: 'mind' },
+        { d: d5, name: '睡前半小时放下手机', kind: 'life' }
+      ];
+      st.body = [
+        { d: d1, w: 63.6, hr: 74, sys: 138, dia: 85 },
+        { d: d3, w: 63.4, hr: 72, sys: 134, dia: 82 },
+        { d: d5, w: 63.1, hr: 70, sys: 128, dia: 78 }
+      ];
+      st.sleep = [
+        { d: d3, bed: '23:20', wake: '05:40', quality: '睡不好' },
+        { d: d5, bed: '22:15', wake: '06:20', quality: '睡得好' }
+      ];
+      return st;
+    }
+
+    // 默认示范：53 岁扛家减压示例
     st.profile = {
       ...st.profile,
-      age: '65至79岁',
+      stage: 'midlife',
+      age: '50至64岁',
       mobility: '独立行走',
       fall: '没有',
       chronic: '有稳定慢性病',
@@ -393,45 +497,51 @@ const Storage = (() => {
       meds: '未被告知有影响',
       familiar: true,
       lvl: 1,
-      style: 'flex',
-      time: 6,
-      focuses: ['back', 'sleep', 'chronic', 'mood'],
+      style: 'walk',
+      time: 10,
+      focuses: ['stress', 'neck', 'back', 'sleep', 'chronic'],
       backNerve: '均无',
       backStage: '稳定且已明确可活动范围',
-      followDate: shiftDay(today, 14),
+      followDate: shiftDay(today, 18),
       avoid: [],
-      goal: '每天睡前半小时放下手机，轻松动几分钟',
+      goal: '每天晚饭后给自己留 10 分钟不看手机、松松肩颈',
       moodLong: '偶尔',
-      social: '经常联系',
-      updatedDay: shiftDay(today, -10)
+      social: '偶尔联系',
+      updatedDay: shiftDay(today, -6)
     };
+    st.prefs.voice = '平实';
     st.check = { day: today, level: 'low', screen: 3 };
     st.daily = {
-      [d1]: { energy: '有精神', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [], detail: '' },
+      [d1]: { energy: '一般', mood: '累了或压力大', ability: '和平常一样', sleep: '睡不好', areas: ['shoulder'], detail: '' },
       [d2]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '一般', areas: [], detail: '' },
-      [d3]: { energy: '一般', mood: '有点闷或烦', ability: '和平常一样', sleep: '睡不好', areas: ['back'], detail: '阴天腰有点沉' },
-      [d4]: { energy: '一般', mood: '有点闷或烦', ability: '只适合坐姿', sleep: '一般', areas: [], detail: '' },
+      [d3]: { energy: '需要多休息', mood: '累了或压力大', ability: '和平常一样', sleep: '睡不好', areas: ['back'], detail: '' },
+      [d4]: { energy: '一般', mood: '有点闷或烦', ability: '和平常一样', sleep: '一般', areas: ['shoulder'], detail: '' },
       [d5]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [], detail: '' },
-      [today]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '一般', areas: [], detail: '' }
+      [today]: { energy: '一般', mood: '累了或压力大', ability: '和平常一样', sleep: '一般', areas: ['shoulder'], detail: '' }
     };
     st.log = [
-      { d: d1, min: 4, feel: '轻松', tasks: ['十指张开握拳操', '坐着扩胸深呼吸'] },
-      { d: d2, min: 4, feel: '刚好', tasks: ['坐着轻轻转肩膀', '坐着伸腿勾脚尖'] },
-      { d: d4, min: 2, feel: '刚好', tasks: ['坐着扩胸深呼吸'] },
-      { d: d5, min: 6, feel: '轻松', tasks: ['十指张开握拳操', '扶椅轻轻踮脚尖'] }
+      { d: d1, min: 4, feel: '刚好', tasks: ['坐姿侧颈松解', '坐姿展背护腰'] },
+      { d: d2, min: 10, feel: '轻松', tasks: ['下班/饭后快慢走'] },
+      { d: d4, min: 4, feel: '刚好', tasks: ['坐着扩胸深呼吸', '坐姿展背护腰'] },
+      { d: d5, min: 10, feel: '轻松', tasks: ['下班/饭后快慢走'] }
     ];
     st.mindLog = [
-      { d: d1, name: '去阳台晒 5 分钟太阳', kind: 'mind' },
-      { d: d3, name: '2 分钟慢呼吸放松', kind: 'mind' },
+      { d: d1, name: '2 分钟慢呼吸放松', kind: 'mind' },
+      { d: d3, name: '微留白：车里或窗边发呆 3 分钟', kind: 'mind' },
       { d: d5, name: '睡前半小时放下手机', kind: 'life' }
     ];
+    st.journal = [
+      { id: d3 + '-1', d: d3, tag: '撑家太累', text: '项目卡了一天，回家也没法多说，在楼下多坐了十分钟才上楼。' }
+    ];
     st.body = [
-      { d: d2, w: 63.4, hr: 72, sys: 134, dia: 82 },
-      { d: d5, w: 63.1, hr: 70, sys: 128, dia: 78 }
+      { d: d1, w: 76.4, hr: 78, sys: 142, dia: 92 },
+      { d: d3, w: 76.1, hr: 75, sys: 136, dia: 88 },
+      { d: d5, w: 75.8, hr: 72, sys: 132, dia: 84 }
     ];
     st.sleep = [
-      { d: d3, bed: '23:20', wake: '05:40', quality: '睡不好' },
-      { d: d5, bed: '22:15', wake: '06:20', quality: '睡得好' }
+      { d: d1, bed: '00:10', wake: '05:50', quality: '睡不好' },
+      { d: d3, bed: '23:45', wake: '05:30', quality: '睡不好' },
+      { d: d5, bed: '22:50', wake: '06:20', quality: '睡得好' }
     ];
     return st;
   }
@@ -440,6 +550,9 @@ const Storage = (() => {
     STORAGE_KEY,
     SCHEMA_VERSION,
     VALID_FOCUSES,
+    VALID_STAGES,
+    VALID_THEMES,
+    VALID_VOICES,
     ymd,
     defaults,
     migrate,

@@ -1,0 +1,4963 @@
+<!DOCTYPE html>
+<!--
+  慢慢动 · 单文件版本（由 build-standalone.cjs 自动生成，请勿手改）
+  源码在 mmd.html / styles.css / *.js，改完源码后重新运行：
+      node build-standalone.cjs
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D7A5F">
+<title>慢慢动 · 身心减压与健康伴侣</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D9F0F5%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F5F8F4%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22hill%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2319B38A%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2309614A%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22url(%23sky)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2292%22%20cy%3D%2238%22%20r%3D%2225%22%20fill%3D%22%23F5A524%22%20opacity%3D%22.24%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2292%22%20cy%3D%2238%22%20r%3D%2215%22%20fill%3D%22%23F5A524%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M0%2080%20Q34%2048%2068%2070%20T128%2062%20V128%20H0Z%22%20fill%3D%22%23CFEBDD%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M0%2092%20Q42%2068%2084%2088%20T128%2080%20V128%20H0Z%22%20fill%3D%22%239FD8BE%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M0%20104%20Q48%2084%2092%20100%20T128%2096%20V128%20H0Z%22%20fill%3D%22url(%23hill)%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>
+/* ============================================================
+   慢慢动 · 设计系统 v2
+   基调：清晨第一缕阳光 —— 通透、轻盈、有生机
+   手法：无边框卡片 + 柔光阴影 + 渐变主色 + 大留白
+   底线：大字号、高对比、低饱和、不闪烁、零外部依赖
+   ============================================================ */
+
+:root{
+  /* —— 表面 —— */
+  --bg:#F5F8F4;            /* 极浅的暖白，带一丝绿意 */
+  --bg-2:#EBF2EC;          /* 次级表面，用于分区与内嵌块 */
+  --card:#FFFFFF;
+  --ink:#15251E;           /* 正文 14.9:1 */
+  --mute:#566B61;          /* 辅助文字 5.3:1 */
+  --line:#E2EBE4;          /* 极轻描边，仅用于分隔 */
+  --line-2:#CBDDD0;        /* 输入框等需要明确边界处 */
+
+  /* —— 品牌：翠绿渐变 —— */
+  --brand:#0D7A5F;         /* 文字与实心按钮 5.3:1 */
+  --brand-2:#09614A;       /* 渐变终点 */
+  --brand-hi:#19B38A;      /* 仅用于装饰性高光，不承载文字 */
+  --on:#FFFFFF;
+  --soft:#E3F5EE;
+  --soft-2:#CDEBE0;
+
+  /* —— 暖阳与天空 —— */
+  --sun:#F5A524;
+  --sun-soft:#FEF3DC;
+  --sun-ink:#8A5A00;       /* 暖黄底上的文字色 5.4:1 */
+  --sky:#D9F0F5;
+
+  /* —— 语义三色 —— */
+  --calm:#2B6CB0;--on-calm:#FFFFFF;--calm-soft:#E8F1FB;--calm-line:#C3D9F2;
+  --warn:#B45309;--warn-soft:#FEF5E7;--warn-line:#F2D9A8;
+  --danger:#C23A2B;--danger-soft:#FDEDEC;--danger-line:#F0C0BA;
+
+  /* —— 远山层次 —— */
+  --h1:#CFEBDD;--h2:#9FD8BE;--h3:#4FBF97;
+
+  /* —— 两侧群山装饰（低饱和、低对比，逐层向下淡出成雾）—— */
+  --rg-rgb:13,122,95;      /* 与品牌同色相，避免抢戏 */
+  --rg-a1:.17;--rg-a1b:.07;   /* 最近一层：最实 */
+  --rg-a2:.12;--rg-a2b:.05;
+  --rg-a3:.08;--rg-a3b:.032;
+  --rg-a4:.05;--rg-a4b:.018;  /* 最远一层：最淡 */
+  --ease-rg:cubic-bezier(.16,.68,.3,1);   /* 缓缓舒展、慢慢落定 */
+
+  /* —— 间距 —— */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:28px;
+
+  /* —— 圆角 —— */
+  --r-xs:8px;--r-sm:12px;--r-md:16px;--r-lg:20px;--r-xl:24px;--r-2xl:30px;--r-pill:999px;
+
+  /* —— 阴影：只用极淡的漫射光，不用硬边 —— */
+  --sh-1:0 1px 3px rgba(21,37,30,.04),0 4px 14px rgba(21,37,30,.05);
+  --sh-2:0 2px 6px rgba(21,37,30,.05),0 12px 28px rgba(21,37,30,.08);
+  --sh-3:0 18px 48px rgba(21,37,30,.18);
+  --sh-brand:0 6px 18px rgba(13,122,95,.28);
+  --sh-calm:0 6px 18px rgba(43,108,176,.26);
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1612;--bg-2:#121D18;--card:#16221C;--ink:#EAF3EE;--mute:#9DB3A7;
+    --line:#23322A;--line-2:#34493D;
+    --brand:#4FD9AC;--brand-2:#35C293;--brand-hi:#7BE8C4;--on:#06231A;
+    --soft:#1D2E26;--soft-2:#263B31;
+    --sun:#E9B04A;--sun-soft:#2B2412;--sun-ink:#F5D08A;--sky:#16282E;
+    --h1:#1B3529;--h2:#24493A;--h3:#347560;
+    --rg-rgb:79,217,172;
+    --rg-a1:.15;--rg-a1b:.06;--rg-a2:.105;--rg-a2b:.042;--rg-a3:.07;--rg-a3b:.027;--rg-a4:.045;--rg-a4b:.016;
+    --calm:#8AB8F5;--on-calm:#06182B;--calm-soft:#16283D;--calm-line:#2C4A6B;
+    --warn:#F5B461;--warn-soft:#2E2110;--warn-line:#5C431D;
+    --danger:#F89289;--danger-soft:#33181A;--danger-line:#6E3230;
+    --sh-1:0 1px 3px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.28);
+    --sh-2:0 2px 6px rgba(0,0,0,.32),0 12px 28px rgba(0,0,0,.36);
+    --sh-3:0 18px 48px rgba(0,0,0,.55);
+    --sh-brand:0 6px 18px rgba(79,217,172,.22);
+    --sh-calm:0 6px 18px rgba(138,184,245,.2);
+    color-scheme:dark;
+  }
+}
+
+/* 手动切换夜间沉静模式 */
+:root[data-theme="dark"]{
+  --bg:#0D1612;--bg-2:#121D18;--card:#16221C;--ink:#EAF3EE;--mute:#9DB3A7;
+  --line:#23322A;--line-2:#34493D;
+  --brand:#4FD9AC;--brand-2:#35C293;--brand-hi:#7BE8C4;--on:#06231A;
+  --soft:#1D2E26;--soft-2:#263B31;
+  --sun:#E9B04A;--sun-soft:#2B2412;--sun-ink:#F5D08A;--sky:#16282E;
+  --h1:#1B3529;--h2:#24493A;--h3:#347560;
+  --rg-rgb:79,217,172;
+  --rg-a1:.15;--rg-a1b:.06;--rg-a2:.105;--rg-a2b:.042;--rg-a3:.07;--rg-a3b:.027;--rg-a4:.045;--rg-a4b:.016;
+  --calm:#8AB8F5;--on-calm:#06182B;--calm-soft:#16283D;--calm-line:#2C4A6B;
+  --warn:#F5B461;--warn-soft:#2E2110;--warn-line:#5C431D;
+  --danger:#F89289;--danger-soft:#33181A;--danger-line:#6E3230;
+  --sh-1:0 1px 3px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.28);
+  --sh-2:0 2px 6px rgba(0,0,0,.32),0 12px 28px rgba(0,0,0,.36);
+  --sh-3:0 18px 48px rgba(0,0,0,.55);
+  --sh-brand:0 6px 18px rgba(79,217,172,.22);
+  --sh-calm:0 6px 18px rgba(138,184,245,.2);
+  color-scheme:dark;
+}
+
+:root[data-large="true"]{font-size:125%}
+
+/* 问卷态：冷静蓝 */
+:root[data-survey]{
+  --bg:#EEF4FB;--bg-2:#E2ECF7;--card:#FFFFFF;--ink:#12263F;--mute:#41586F;
+  --brand:#1B5FA8;--brand-2:#154C87;--brand-hi:#3E86D4;--on:#FFFFFF;
+  --soft:#E1ECF8;--soft-2:#CEE0F3;--line:#D3E0EE;--line-2:#B5C9DF;
+  --sky:#1A3D66;--h1:#648AB0;--h2:#467199;--h3:#294F76;
+  --rg-rgb:27,95,168;
+  --sh-brand:0 6px 18px rgba(27,95,168,.28);
+  accent-color:var(--brand);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-survey]:not([data-theme="light"]){
+    --bg:#0B1726;--bg-2:#0F1E30;--card:#152941;--ink:#EDF4FC;--mute:#B6C9DF;
+    --brand:#A1CAFA;--brand-2:#8AB8F5;--brand-hi:#C4DEFD;--on:#0B2038;
+    --soft:#223A56;--soft-2:#2C4A6C;--line:#2C425A;--line-2:#45617D;
+    --rg-rgb:138,184,245;
+  }
+}
+:root[data-survey][data-theme="dark"]{
+  --bg:#0B1726;--bg-2:#0F1E30;--card:#152941;--ink:#EDF4FC;--mute:#B6C9DF;
+  --brand:#A1CAFA;--brand-2:#8AB8F5;--brand-hi:#C4DEFD;--on:#0B2038;
+  --soft:#223A56;--soft-2:#2C4A6C;--line:#2C425A;--line-2:#45617D;
+  --rg-rgb:138,184,245;
+}
+[data-survey] .hero{background:linear-gradient(180deg,var(--sky),var(--bg))}
+[data-survey] .hero h1,[data-survey] .hero p{color:#FFFFFF}
+
+/* ============================================================
+   基础
+   ============================================================ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:1.18rem/1.7 "HarmonyOS Sans SC","PingFang SC","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:max(7.5rem,calc(5.6rem + env(safe-area-inset-bottom,0px)));
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3{font-weight:800;letter-spacing:.005em}
+b,strong{font-weight:700}
+p{margin:var(--sp-2) 0}
+
+/* ============================================================
+   两侧群山：层叠 · 朦胧 · 低对比
+   借宋人「让」与「静」——山退到内容之后，只占两侧留白，不与正文争视线。
+   造雾不用 filter:blur（会整层重绘），改用「每层向下渐隐到透明」的渐变填充，
+   视觉上是层层薄雾，性能上只有 8 条路径、零额外重绘。
+   ============================================================ */
+.ranges{
+  position:fixed;inset:0;z-index:0;
+  pointer-events:none;            /* 绝不拦截点击 */
+  overflow:hidden;
+  contain:strict;                 /* 独立合成层，不牵动正文重排 */
+}
+.rg{
+  position:absolute;bottom:0;display:block;
+  width:clamp(11rem,34vw,30rem);
+  height:min(48vh,24rem);
+}
+.rg-l{left:0;--rg-dx:-18px}      /* 从外侧向内舒展 */
+.rg-r{right:0;--rg-dx:18px}
+/* 内侧平滑淡出，避免山体在盒子边界被硬切出一道竖线 */
+.rg-l{
+  -webkit-mask-image:linear-gradient(to right,#000 58%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to right,#000 58%,rgba(0,0,0,0) 100%);
+}
+.rg-r{
+  -webkit-mask-image:linear-gradient(to left,#000 58%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to left,#000 58%,rgba(0,0,0,0) 100%);
+}
+.rg path{transform-box:fill-box;transform-origin:50% 100%}
+
+/* 逐层展开：从山脚向上「铺平」，同时自外向内「舒展」 */
+@keyframes rgUnfold{
+  from{opacity:0;transform:translate(var(--rg-dx),28px) scaleY(.56)}
+  to{opacity:1;transform:none}
+}
+.ranges.play .rg path{animation:rgUnfold 1.9s var(--ease-rg) both}
+/* 近 → 远：最近的一层先动，最远的一层最后落定 */
+.ranges.play .d1{animation-delay:.12s}
+.ranges.play .d2{animation-delay:.60s}
+.ranges.play .d3{animation-delay:1.08s}
+.ranges.play .d4{animation-delay:1.56s}
+
+/* 内容始终压在山之上 */
+.hero{z-index:1}
+main{position:relative;z-index:1}
+
+@media(min-width:48rem){
+  .rg{width:clamp(14rem,32vw,30rem);height:min(74vh,44rem)}
+}
+@media(max-width:28rem){
+  .rg{width:clamp(8rem,38vw,16rem);height:min(40vh,20rem)}
+}
+
+/* ============================================================
+   Hero：晨光渐变 + 远山
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:26px 22px 0;
+  background:
+    radial-gradient(90% 120% at 88% 0%,rgba(245,165,36,.26),transparent 55%),
+    radial-gradient(70% 90% at 8% 0%,rgba(25,179,138,.14),transparent 60%),
+    linear-gradient(180deg,var(--sky) 0%,var(--bg) 100%);
+}
+.hero h1{
+  position:relative;margin:0;font-size:2.05rem;line-height:1.2;
+  letter-spacing:.02em;color:var(--ink);
+}
+.hero p{
+  position:relative;margin:8px 0 0;color:var(--mute);
+  font-size:1.02rem;font-weight:600;letter-spacing:.02em;
+}
+.hero-top{
+  position:relative;z-index:2;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  max-width:44rem;margin:0 auto;
+}
+.theme-pill{
+  flex:none;min-height:42px;padding:6px 14px;border-radius:var(--r-pill);
+  background:var(--card);color:var(--ink);font-size:.92rem;font-weight:700;
+  box-shadow:var(--sh-1);opacity:.94;
+  transition:transform .14s var(--ease),background .16s var(--ease);
+}
+.theme-pill:hover{background:var(--soft)}
+.theme-pill:active{transform:scale(.96)}
+[data-survey] .theme-pill{background:rgba(255,255,255,.16);color:#FFFFFF;box-shadow:none}
+.hero svg{display:block;width:100%;height:clamp(58px,13vw,100px);margin-top:14px}
+/* 太阳独立成层，避免随远山横向拉伸变形，并避开右上角光线切换按钮 */
+.hero-sun{
+  position:absolute;right:24%;top:18px;width:48px;height:48px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#FFC75A,var(--sun));
+  box-shadow:0 0 0 12px rgba(245,165,36,.15),0 0 0 24px rgba(245,165,36,.06);
+  pointer-events:none;
+}
+.a{fill:var(--h1)}.b{fill:var(--h2)}.c{fill:var(--h3)}
+
+main{padding:10px 16px 0;max-width:42rem;margin:0 auto}
+main:focus{outline:none}
+
+/* ============================================================
+   卡片：无边框、柔光、靠留白和阴影分层
+   ============================================================ */
+.card{
+  position:relative;
+  background:var(--card);
+  border:0;border-radius:var(--r-2xl);
+  padding:22px;
+  margin:18px 0;
+  box-shadow:var(--sh-2);
+  min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+.card h2{
+  margin:0 0 12px;font-size:1.5rem;line-height:1.32;
+  display:flex;align-items:center;gap:10px;
+}
+/* 标题前的渐变胶囊，替代旧式圆点 */
+.card h2::before{
+  content:"";flex:none;width:5px;height:1.15em;border-radius:var(--r-pill);
+  background:linear-gradient(180deg,var(--brand-hi),var(--brand));
+}
+.card h3{margin:0 0 8px;font-size:1.24rem;line-height:1.4;font-weight:700}
+.card p{margin:10px 0;overflow-wrap:anywhere}
+
+.card-calm{background:var(--calm-soft);box-shadow:var(--sh-1)}
+.card-calm h2,.card-calm h3{color:var(--calm)}
+.card-calm h2::before{background:linear-gradient(180deg,#7FB2EE,var(--calm))}
+.card-warn{background:var(--warn-soft);box-shadow:var(--sh-1)}
+.card-warn h2,.card-warn h3{color:var(--warn)}
+.card-warn h2::before{background:linear-gradient(180deg,#F2B25C,var(--warn))}
+.card-danger{background:var(--danger-soft);box-shadow:var(--sh-1)}
+.card-danger h2,.card-danger h3{color:var(--danger)}
+.card-danger h2::before{background:linear-gradient(180deg,#EE8B80,var(--danger))}
+
+.card[role="status"]{font-weight:600}
+
+.demo-bar{
+  background:var(--warn-soft);border-radius:var(--r-lg);
+  padding:14px 16px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;
+  align-items:center;justify-content:space-between;
+}
+.demo-bar p{margin:0;font-size:1rem;color:var(--warn);font-weight:700}
+
+/* ============================================================
+   文字
+   ============================================================ */
+.mute,.note,label{color:var(--mute);font-size:1.03rem}
+.note{margin:16px 4px 0}
+.badge{
+  display:inline-block;padding:6px 14px;border-radius:var(--r-pill);
+  font-size:.95rem;font-weight:700;line-height:1.4;
+  background:var(--soft);color:var(--brand);
+  margin:0 6px 8px 0;
+}
+.badge-calm{background:var(--calm-soft);color:var(--calm)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+
+/* ============================================================
+   布局行
+   ============================================================ */
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row:empty{display:none}
+.row>.btn{flex:1;min-width:7rem}
+
+/* ============================================================
+   按钮
+   ============================================================ */
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.btn{
+  position:relative;
+  min-height:56px;padding:12px 22px;border-radius:var(--r-lg);
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:var(--on);font-weight:700;font-size:1.15rem;line-height:1.35;text-align:center;
+  box-shadow:var(--sh-brand);
+  transition:transform .14s var(--ease),box-shadow .14s var(--ease),filter .14s var(--ease);
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px) scale(.99);box-shadow:0 2px 8px rgba(13,122,95,.25)}
+.btn.alt{
+  background:var(--bg-2);color:var(--ink);box-shadow:none;
+}
+.btn.alt:hover{background:var(--soft-2);filter:none}
+.btn.calm{
+  background:linear-gradient(135deg,#3B82C9 0%,var(--calm) 100%);
+  color:var(--on-calm);box-shadow:var(--sh-calm);
+}
+.btn.danger{
+  background:linear-gradient(135deg,#D85042 0%,var(--danger) 100%);
+  color:#FFFFFF;box-shadow:0 6px 18px rgba(194,58,43,.26);
+}
+.btn.small{min-height:48px;padding:9px 18px;font-size:1rem;border-radius:var(--r-md)}
+.btn.full{width:100%;margin-top:12px}
+.btn:disabled{opacity:.6;cursor:default;filter:none;transform:none;box-shadow:none}
+/* 按钮内联图标：与文字同色、随字号缩放 */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.18em;margin-right:.4em}
+
+/* ============================================================
+   标签片
+   ============================================================ */
+.chip{
+  min-height:54px;padding:11px 20px;border-radius:var(--r-pill);
+  background:var(--bg-2);border:2px solid transparent;
+  font-size:1.05rem;line-height:1.3;font-weight:600;
+  transition:background .16s var(--ease),border-color .16s var(--ease),transform .12s var(--ease),box-shadow .16s var(--ease);
+}
+.chip:hover{border-color:var(--soft-2)}
+.chip:active{transform:scale(.97)}
+.chip.on,.chip[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:var(--on);font-weight:700;border-color:transparent;
+  box-shadow:var(--sh-brand);
+}
+
+/* ============================================================
+   列表项
+   ============================================================ */
+.item{
+  display:flex;gap:12px;align-items:center;width:100%;text-align:left;
+  background:var(--bg-2);border:2px solid transparent;border-radius:var(--r-lg);
+  padding:15px 18px;margin-top:10px;
+  min-height:60px;min-width:0;max-width:100%;overflow-wrap:anywhere;
+  font-weight:600;
+  transition:background .16s var(--ease),border-color .16s var(--ease),transform .12s var(--ease),box-shadow .16s var(--ease);
+}
+.item:hover{border-color:var(--soft-2)}
+.item:active{transform:scale(.985)}
+.item[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:var(--on);font-weight:700;border-color:transparent;box-shadow:var(--sh-brand);
+}
+.item.done{
+  background:var(--soft);color:var(--brand);font-weight:700;
+  border:2px solid var(--soft-2);cursor:default;
+}
+.answer{min-height:60px;font-size:1.15rem;line-height:1.5;white-space:normal}
+
+/* ============================================================
+   任务块
+   ============================================================ */
+.task{padding:18px 0 10px;margin-top:14px;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0;margin-top:8px;padding-top:8px}
+.task-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.task-ill{
+  flex:none;width:138px;min-height:104px;border-radius:var(--r-xl);
+  background:linear-gradient(160deg,var(--soft) 0%,var(--bg) 100%);
+  padding:8px 8px 10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  transition:box-shadow .25s var(--ease),background .25s var(--ease);
+}
+.task-ill svg{width:100%;height:82px;display:block}
+.task-ill .ill-cue{
+  font-size:.82rem;line-height:1.3;color:var(--mute);text-align:center;font-weight:700;
+  letter-spacing:.01em;text-wrap:balance;
+}
+.task-ill.is-running{
+  background:linear-gradient(160deg,var(--soft-2) 0%,var(--soft) 100%);
+  box-shadow:0 0 0 3px var(--brand-hi),var(--sh-1);
+}
+.task-ill.is-running .ill-cue{color:var(--brand)}
+.task-ill.is-paused svg *{animation-play-state:paused!important}
+.task-ill svg *{transform-box:view-box}
+
+.anim-neck-tilt{transform-origin:60px 52px;animation:mmd-neck-tilt 6.4s ease-in-out infinite}
+.anim-neck-pull{animation:mmd-pulse-soft 6.4s ease-in-out infinite}
+.anim-back-spine{transform-origin:44px 52px;animation:mmd-back-spine 6s ease-in-out infinite}
+.anim-back-wave{animation:mmd-pulse-soft 6s ease-in-out infinite}
+.anim-wall-body{transform-origin:46px 74px;animation:mmd-wall-body 5.4s ease-in-out infinite}
+.anim-wall-nudge{animation:mmd-nudge-right 5.4s ease-in-out infinite}
+.anim-brisk-torso{animation:mmd-walk-torso 3.4s ease-in-out infinite}
+.anim-brisk-a{transform-origin:56px 40px;animation:mmd-walk-a 3.4s ease-in-out infinite}
+.anim-brisk-b{transform-origin:56px 40px;animation:mmd-walk-b 3.4s ease-in-out infinite}
+.anim-hand-fingers{transform-origin:54px 56px;animation:mmd-hand 5s ease-in-out infinite}
+.anim-hand-glow{animation:mmd-pulse-soft 5s ease-in-out infinite}
+.anim-shoulder-arm{transform-origin:42px 36px;animation:mmd-shoulder 5.2s ease-in-out infinite}
+.anim-spin-slow{transform-origin:52px 35px;animation:mmd-spin 7s linear infinite}
+.anim-neck-head{transform-origin:60px 30px;animation:mmd-neck 7s ease-in-out infinite}
+.anim-neck-l{animation:mmd-neck-l 7s ease-in-out infinite}
+.anim-neck-r{animation:mmd-neck-r 7s ease-in-out infinite}
+.anim-chest-l{transform-origin:42px 36px;animation:mmd-chest-l 6s ease-in-out infinite}
+.anim-chest-r{transform-origin:42px 36px;animation:mmd-chest-r 6s ease-in-out infinite}
+.anim-chest-glow{transform-origin:42px 38px;animation:mmd-chest-glow 6s ease-in-out infinite}
+.anim-knee-leg{transform-origin:44px 50px;animation:mmd-knee 5s ease-in-out infinite}
+.anim-ankle-foot{transform-origin:64px 74px;animation:mmd-ankle 4.6s ease-in-out infinite}
+.anim-ankle-ring{transform-origin:86px 64px;animation:mmd-spin 6.5s linear infinite}
+.anim-leg-toe{transform-origin:82px 48px;animation:mmd-leg-toe 5.5s ease-in-out infinite}
+.anim-leg-arrow{animation:mmd-pulse-soft 5.5s ease-in-out infinite}
+.anim-tiptoe-body{transform-origin:66px 72px;animation:mmd-tiptoe 5s ease-in-out infinite}
+.anim-squat-body{transform-origin:64px 74px;animation:mmd-squat 5.5s ease-in-out infinite}
+.anim-float-up{animation:mmd-float-up 5s ease-in-out infinite}
+.anim-float-down{animation:mmd-float-down 5.5s ease-in-out infinite}
+.anim-walk-torso{animation:mmd-walk-torso 4.4s ease-in-out infinite}
+.anim-walk-a{transform-origin:58px 40px;animation:mmd-walk-a 4.4s ease-in-out infinite}
+.anim-walk-b{transform-origin:58px 40px;animation:mmd-walk-b 4.4s ease-in-out infinite}
+.anim-nudge-right{animation:mmd-nudge-right 4.4s ease-in-out infinite}
+.anim-breath-outer{transform-origin:60px 44px;animation:mmd-breath-outer 12s ease-in-out infinite}
+.anim-breath-inner{transform-origin:60px 44px;animation:mmd-breath-inner 12s ease-in-out infinite}
+
+@keyframes mmd-neck-tilt{0%,100%{transform:rotate(0deg)}30%,50%{transform:rotate(12deg)}75%,88%{transform:rotate(-10deg)}}
+@keyframes mmd-back-spine{0%,100%{transform:rotate(0deg)}40%,55%{transform:rotate(6deg) translateX(2px)}}
+@keyframes mmd-wall-body{0%,100%{transform:rotate(0deg)}45%,58%{transform:rotate(8deg)}}
+@keyframes mmd-hand{0%,100%{transform:scale(1,1)}45%,55%{transform:scale(.94,.76)}}
+@keyframes mmd-pulse-soft{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes mmd-shoulder{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(0,-3px) rotate(-8deg)}50%{transform:translate(3px,-1px) rotate(4deg)}75%{transform:translate(1px,2px) rotate(8deg)}}
+@keyframes mmd-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes mmd-neck{0%,100%{transform:translate(0,0) rotate(0deg)}20%,32%{transform:translate(-3px,0) rotate(-6deg)}50%{transform:translate(0,0) rotate(0deg)}70%,82%{transform:translate(3px,0) rotate(6deg)}}
+@keyframes mmd-neck-l{0%,45%,100%{opacity:.28}20%,32%{opacity:1}}
+@keyframes mmd-neck-r{0%,55%,100%{opacity:.28}70%,82%{opacity:1}}
+@keyframes mmd-chest-l{0%,100%{transform:rotate(14deg)}45%,55%{transform:rotate(-8deg)}}
+@keyframes mmd-chest-r{0%,100%{transform:rotate(-16deg)}45%,55%{transform:rotate(8deg)}}
+@keyframes mmd-chest-glow{0%,100%{transform:scale(.8);opacity:.4}45%,55%{transform:scale(1.35);opacity:.95}}
+@keyframes mmd-knee{0%,100%{transform:rotate(6deg)}45%,55%{transform:rotate(-14deg)}}
+@keyframes mmd-ankle{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-16deg)}}
+@keyframes mmd-leg-toe{0%,100%{transform:rotate(18deg)}40%,65%{transform:rotate(-8deg)}}
+@keyframes mmd-tiptoe{0%,100%{transform:translateY(0)}40%,60%{transform:translateY(-5px)}}
+@keyframes mmd-squat{0%,100%{transform:translateY(0) scaleY(1)}40%,60%{transform:translateY(4px) scaleY(.95)}}
+@keyframes mmd-float-up{0%,100%{transform:translateY(2px);opacity:.45}45%,60%{transform:translateY(-4px);opacity:1}}
+@keyframes mmd-float-down{0%,100%{transform:translateY(-2px);opacity:.45}45%,60%{transform:translateY(4px);opacity:1}}
+@keyframes mmd-walk-torso{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-1.5px)}}
+@keyframes mmd-walk-a{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes mmd-walk-b{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+@keyframes mmd-nudge-right{0%,100%{transform:translateX(-2px);opacity:.55}50%{transform:translateX(4px);opacity:1}}
+@keyframes mmd-breath-outer{0%,100%{transform:scale(.82)}33.3%{transform:scale(1.06)}50%{transform:scale(1.06)}}
+@keyframes mmd-breath-inner{0%,100%{transform:scale(.75);opacity:.7}33.3%{transform:scale(1.12);opacity:1}50%{transform:scale(1.12);opacity:1}}
+
+.task-info{flex:1;min-width:10rem}
+.task-info h3{font-size:1.22rem;margin-bottom:10px}
+.task-steps{margin:10px 0;padding-left:0;list-style:none}
+.task-steps li{
+  margin:6px 0;font-size:1.04rem;line-height:1.6;
+  padding-left:16px;position:relative;
+}
+.task-steps li::before{
+  content:"";position:absolute;left:0;top:.7em;
+  width:6px;height:6px;border-radius:50%;background:var(--brand-hi);
+}
+.clock{
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:1.14rem;
+  color:var(--brand);display:block;margin:12px 0 8px;
+}
+
+.task progress{
+  display:block;width:100%;height:12px;margin-bottom:10px;
+  appearance:none;-webkit-appearance:none;border:0;border-radius:var(--r-pill);
+  background:var(--soft-2);overflow:hidden;
+}
+.task progress::-webkit-progress-bar{background:var(--soft-2);border-radius:var(--r-pill)}
+.task progress::-webkit-progress-value{
+  background:linear-gradient(90deg,var(--brand-hi),var(--brand));border-radius:var(--r-pill);
+}
+.task progress::-moz-progress-bar{
+  background:linear-gradient(90deg,var(--brand-hi),var(--brand));border-radius:var(--r-pill);
+}
+
+/* ============================================================
+   宽心锦囊
+   ============================================================ */
+.kit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.kit-btn{
+  min-height:60px;padding:12px 16px;border-radius:var(--r-md);
+  background:var(--card);color:var(--ink);
+  font-size:1.02rem;line-height:1.3;text-align:left;font-weight:700;
+  display:flex;flex-direction:column;gap:3px;justify-content:center;
+  box-shadow:var(--sh-1);
+  transition:background .16s var(--ease),transform .12s var(--ease),box-shadow .16s var(--ease);
+}
+.kit-btn:hover{box-shadow:var(--sh-2)}
+.kit-btn:active{transform:scale(.98)}
+.kit-btn small{font-size:.82rem;font-weight:600;color:var(--calm)}
+.kit-btn.on{
+  background:linear-gradient(135deg,#3B82C9 0%,var(--calm) 100%);
+  color:var(--on-calm);box-shadow:var(--sh-calm);
+}
+.kit-btn.on small{color:var(--on-calm);opacity:.92}
+.kit-panel{
+  margin-top:16px;padding:18px 20px;border-radius:var(--r-xl);
+  background:var(--card);box-shadow:var(--sh-1);
+}
+.kit-panel h3{margin:0 0 12px;color:var(--calm);font-size:1.28rem}
+.kit-steps{margin:12px 0;padding-left:24px}
+.kit-steps li{margin:10px 0;line-height:1.65}
+.kit-steps li::marker{color:var(--calm);font-weight:800}
+.kit-help{
+  margin-top:14px;padding:13px 16px;border-radius:var(--r-md);
+  background:var(--warn-soft);color:var(--ink);font-size:.99rem;line-height:1.65;
+}
+.kit-quote{
+  margin:12px 0;padding:12px 16px;border-radius:var(--r-md);
+  border-left:4px solid var(--calm);background:var(--calm-soft);color:var(--ink);
+  line-height:1.7;
+}
+.kit-mantra{
+  margin:14px 0;padding:13px 16px;border-radius:var(--r-md);
+  background:var(--soft);color:var(--brand);font-weight:700;line-height:1.65;
+}
+.kit-source{font-size:.9rem;color:var(--mute);margin:14px 0 4px;line-height:1.55}
+
+/* ============================================================
+   居家安心小贴士
+   ============================================================ */
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.guide-btn{
+  min-height:60px;padding:12px 12px;border-radius:var(--r-md);
+  background:var(--bg-2);color:var(--ink);
+  font-size:1.02rem;line-height:1.3;text-align:center;font-weight:700;
+  transition:background .16s var(--ease),transform .12s var(--ease),box-shadow .16s var(--ease);
+}
+.guide-btn:hover{background:var(--soft)}
+.guide-btn:active{transform:scale(.98)}
+.guide-btn.on{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:var(--on);box-shadow:var(--sh-brand);
+}
+.guide-panel{
+  margin-top:16px;padding:18px 20px;border-radius:var(--r-xl);
+  background:var(--bg-2);
+}
+.guide-panel h3{margin:0 0 12px;color:var(--brand);font-size:1.28rem}
+.guide-quote{
+  margin:12px 0;padding:12px 16px;border-radius:var(--r-md);
+  border-left:4px solid var(--brand);background:var(--card);color:var(--ink);
+  line-height:1.7;
+}
+.guide-groups{margin:14px 0;padding:0;list-style:none;display:grid;gap:10px}
+.guide-groups li{
+  padding:12px 16px;border-radius:var(--r-md);background:var(--card);
+  line-height:1.65;box-shadow:var(--sh-1);
+}
+
+/* ============================================================
+   慢呼吸
+   ============================================================ */
+.breath-box{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:22px 14px;margin:14px 0;border-radius:var(--r-2xl);
+  background:var(--calm-soft);
+}
+.breath-orb{
+  width:112px;height:112px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#5FA3E4 0%,var(--calm) 70%);
+  color:var(--on-calm);display:grid;place-items:center;font-weight:800;font-size:1.15rem;
+  transition:transform 2.5s ease-in-out,opacity 2.5s ease-in-out;margin:12px 0 14px;
+  box-shadow:0 0 0 10px rgba(43,108,176,.10),0 0 0 20px rgba(43,108,176,.05),0 8px 22px rgba(43,108,176,.28);
+}
+.breath-orb.inhale{transform:scale(1.18)}
+.breath-orb.hold{transform:scale(1.18);opacity:.9}
+.breath-orb.exhale{transform:scale(.88)}
+.breath-text{font-size:1.12rem;font-weight:700;color:var(--calm);margin:2px 0;line-height:1.55}
+
+/* ============================================================
+   统计与图表
+   ============================================================ */
+.cols{display:flex;gap:8px;align-items:flex-end;min-height:9.5rem;margin-top:16px}
+.cols div{
+  flex:1;min-width:0;text-align:center;font-size:.95rem;color:var(--mute);
+  font-variant-numeric:tabular-nums;font-weight:600;
+}
+.cols span{
+  display:block;border-radius:8px 8px 3px 3px;
+  background:linear-gradient(180deg,var(--brand-hi),var(--brand));
+  min-height:6px;margin:5px 0 7px;
+}
+.stat{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.stat>div{
+  flex:1;min-width:7.5rem;background:var(--bg-2);border-radius:var(--r-lg);
+  padding:16px 12px;text-align:center;
+}
+.stat span{display:block;font-size:.98rem;color:var(--mute);font-weight:600}
+.stat b{
+  display:block;font-size:1.75rem;color:var(--brand);margin-top:3px;
+  font-variant-numeric:tabular-nums;line-height:1.25;
+}
+
+/* ============================================================
+   表单
+   ============================================================ */
+input,textarea,select{
+  width:100%;font:inherit;color:var(--ink);background:var(--bg-2);
+  border:2px solid transparent;border-radius:var(--r-md);
+  padding:13px 16px;min-height:56px;min-width:0;max-width:100%;
+  transition:border-color .16s var(--ease),background .16s var(--ease),box-shadow .16s var(--ease);
+}
+input:hover,textarea:hover,select:hover{border-color:var(--line-2)}
+input:focus,textarea:focus,select:focus{
+  outline:none;background:var(--card);border-color:var(--brand);
+  box-shadow:0 0 0 4px var(--soft);
+}
+input[type="checkbox"]{
+  width:24px;min-height:24px;vertical-align:middle;margin-right:8px;
+  accent-color:var(--brand);border-radius:6px;padding:0;
+}
+input[type="file"]{padding:11px;background:var(--bg-2)}
+textarea{min-height:116px;resize:vertical;font-size:1rem;line-height:1.65}
+label{display:block;margin-top:16px;margin-bottom:6px;font-weight:600}
+.bp-row{display:flex;gap:10px;flex-wrap:wrap}
+.bp-row>div{flex:1;min-width:8rem}
+
+/* ============================================================
+   折叠面板
+   ============================================================ */
+details{margin-top:14px}
+summary{
+  cursor:pointer;font-weight:700;min-height:50px;display:flex;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:var(--r-md);background:var(--bg-2);
+  list-style:none;transition:background .16s var(--ease);
+}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--soft)}
+summary::after{
+  content:"";margin-left:auto;flex:none;
+  width:9px;height:9px;border-right:3px solid var(--mute);border-bottom:3px solid var(--mute);
+  transform:translateY(-2px) rotate(45deg);transition:transform .22s var(--ease);
+}
+details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+details[open]>summary{margin-bottom:8px}
+
+a{color:var(--brand);overflow-wrap:anywhere;font-weight:600}
+.reasons{margin:12px 0 4px;padding-left:24px}
+.reasons li{margin:8px 0;line-height:1.65}
+.reasons li::marker{color:var(--brand-hi)}
+
+/* ============================================================
+   底部导航：悬浮胶囊
+   ============================================================ */
+.tabs{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  width:min(30rem,calc(100% - 20px));z-index:10;
+  display:flex;gap:4px;padding:6px;
+  background:var(--card);border-radius:var(--r-2xl);
+  box-shadow:var(--sh-3);
+}
+.tabs button{
+  flex:1;min-width:0;min-height:60px;border-radius:var(--r-xl);background:none;
+  font-size:1rem;color:var(--mute);line-height:1.25;overflow-wrap:anywhere;
+  font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:background .16s var(--ease),color .16s var(--ease);
+}
+.tabs button:hover{background:var(--bg-2)}
+.tabs button.on{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:var(--on);font-weight:800;box-shadow:var(--sh-brand);
+}
+.tabs span{display:block;font-size:1.4rem;line-height:1.1}
+.tabs svg{display:block;width:26px;height:26px}
+
+/* ============================================================
+   浮层与提示
+   ============================================================ */
+.ov{
+  position:fixed;inset:0;z-index:20;display:none;place-items:center;
+  padding:20px;background:rgba(13,22,18,.7);
+}
+.ov.show{display:grid}
+.ov .card{max-width:26rem;width:100%;text-align:center;margin:0;box-shadow:var(--sh-3)}
+.ov .card h2{justify-content:center}
+
+.tt{
+  position:fixed;left:50%;bottom:112px;transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:14px 24px;border-radius:var(--r-pill);
+  font-size:1.05rem;font-weight:600;box-shadow:var(--sh-3);
+  opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:30;
+  max-width:90%;text-align:center;
+}
+.tt.show{opacity:1}
+
+.footer-help{
+  text-align:center;margin:22px 0 12px;padding:18px 16px;border-radius:var(--r-2xl);
+  background:var(--card);box-shadow:var(--sh-1);
+}
+
+/* ============================================================
+   双阶段选择、卸担树洞、微留白、血压趋势与分段切换
+   ============================================================ */
+.stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stage-opt{
+  text-align:left;padding:14px 16px;border-radius:var(--r-lg);
+  background:var(--bg-2);border:2px solid transparent;color:var(--ink);
+  display:flex;flex-direction:column;gap:4px;
+  transition:background .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease);
+}
+.stage-opt b{font-size:1.08rem;line-height:1.35}
+.stage-opt small{font-size:.9rem;line-height:1.45;color:var(--mute);font-weight:500}
+.stage-opt.on,.stage-opt[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:var(--on);box-shadow:var(--sh-brand);
+}
+.stage-opt.on small,.stage-opt[aria-pressed="true"] small{color:var(--on);opacity:.9}
+
+.unload-reply{
+  margin-top:14px;padding:15px 18px;border-radius:var(--r-lg);
+  background:var(--card);border-left:4px solid var(--calm);
+  box-shadow:var(--sh-1);line-height:1.7;
+}
+.journal-item{
+  margin-top:10px;padding:12px 15px;border-radius:var(--r-md);
+  background:var(--bg-2);display:flex;flex-direction:column;gap:6px;
+}
+.journal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:.92rem;color:var(--mute);font-weight:600;
+}
+.link-del{
+  background:none;color:var(--mute);font-size:.88rem;font-weight:700;
+  padding:4px 8px;border-radius:var(--r-xs);
+}
+.link-del:hover{background:var(--danger-soft);color:var(--danger)}
+
+.metime-box{
+  margin-top:10px;padding:16px 18px;border-radius:var(--r-xl);
+  background:var(--bg-2);
+}
+.metime-box h3{margin:0 0 6px;color:var(--brand);font-size:1.18rem}
+
+.seg{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  padding:5px;border-radius:var(--r-lg);background:var(--bg-2);margin:12px 0;
+}
+.seg button{
+  min-height:46px;padding:8px 10px;border-radius:var(--r-md);
+  background:transparent;color:var(--mute);font-size:.98rem;font-weight:700;
+  transition:background .16s var(--ease),color .16s var(--ease);
+}
+.seg button.on{
+  background:var(--card);color:var(--brand);box-shadow:var(--sh-1);
+}
+
+.bp-chart{
+  margin:14px 0 8px;padding:14px 12px 10px;border-radius:var(--r-lg);
+  background:var(--bg-2);
+}
+.bp-chart svg{display:block;width:100%;height:auto}
+.bp-legend{
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+  margin-top:6px;font-size:.88rem;color:var(--mute);font-weight:600;
+}
+.bp-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+.mood-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mood-pill{
+  padding:6px 12px;border-radius:var(--r-pill);background:var(--bg-2);
+  font-size:.92rem;font-weight:600;color:var(--ink);
+}
+.mood-pill.low{background:var(--calm-soft);color:var(--calm)}
+
+.card-quiet{
+  background:linear-gradient(160deg,var(--card) 0%,var(--bg-2) 100%);
+  box-shadow:var(--sh-2);
+}
+
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+::selection{background:var(--soft-2);color:var(--ink)}
+
+/* ============================================================
+   动效降级
+   ============================================================ */
+:root[data-reduce-motion="true"] .task-ill svg *,
+:root[data-reduce-motion="true"] .breath-orb,
+:root[data-reduce-motion="true"] .ranges path{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media(max-width:28rem){
+  main{padding:0 .75rem}
+  .card{padding:1.15rem;border-radius:var(--r-xl)}
+  .hero{padding:22px 16px 0}
+  .hero h1{font-size:1.8rem}
+  .tabs{padding:5px;gap:2px}
+  .tabs button{min-height:56px}
+  .task-ill{width:112px;min-height:86px}
+  .task-ill svg{height:66px}
+  .kit-grid,.guide-grid,.stage-grid{grid-template-columns:1fr}
+  .btn{padding:12px 16px}
+}
+
+@media(min-width:48rem){
+  body{font-size:1.2rem}
+  main{max-width:44rem;padding:14px 24px 0}
+  .hero{padding:34px 34px 0}
+  .hero h1{font-size:2.3rem}
+  .hero-sun{width:60px;height:60px;top:34px}
+  .card{padding:26px}
+  .tabs{width:min(34rem,calc(100% - 40px))}
+}
+
+@media(hover:none){
+  .btn:hover,.chip:hover,.item:hover,.kit-btn:hover,.guide-btn:hover{filter:none}
+}
+
+</style>
+</head>
+<body>
+<!-- 两侧远山装饰：纯装饰，不参与交互；动画由 CSS 完成，app.js 仅在切换页面时重播 -->
+<div class="ranges play" id="rg" aria-hidden="true">
+  <svg class="rg rg-l" viewBox="0 0 400 560" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="rgL1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a1)"/>
+        <stop offset=".55" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a1b)"/>
+        <stop offset="1" style="stop-color:rgb(var(--rg-rgb));stop-opacity:0"/>
+      </linearGradient>
+      <linearGradient id="rgL2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a2)"/>
+        <stop offset=".55" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a2b)"/>
+        <stop offset="1" style="stop-color:rgb(var(--rg-rgb));stop-opacity:0"/>
+      </linearGradient>
+      <linearGradient id="rgL3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a3)"/>
+        <stop offset=".55" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a3b)"/>
+        <stop offset="1" style="stop-color:rgb(var(--rg-rgb));stop-opacity:0"/>
+      </linearGradient>
+      <linearGradient id="rgL4" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a4)"/>
+        <stop offset=".55" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a4b)"/>
+        <stop offset="1" style="stop-color:rgb(var(--rg-rgb));stop-opacity:0"/>
+      </linearGradient>
+    </defs>
+    <!-- d1 最近（最低最实）→ d4 最远（最高最淡） -->
+    <path class="d4" fill="url(#rgL4)" d="M0 132C30 98 70 96 104 128 136 158 166 198 206 216 248 236 284 280 326 312 358 338 380 366 400 384V560H0Z"/>
+    <path class="d3" fill="url(#rgL3)" d="M0 218C34 182 76 178 112 204 146 228 172 262 210 276 250 292 282 330 322 356 354 376 378 400 400 414V560H0Z"/>
+    <path class="d2" fill="url(#rgL2)" d="M0 300C36 268 78 262 116 282 150 300 168 330 206 342 246 354 276 386 316 404 350 420 376 440 400 452V560H0Z"/>
+    <path class="d1" fill="url(#rgL1)" d="M0 380C40 352 70 344 108 356 150 370 176 400 214 412 252 424 280 452 318 470 348 484 372 498 400 506V560H0Z"/>
+  </svg>
+  <svg class="rg rg-r" viewBox="0 0 400 560" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="rgR1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a1)"/>
+        <stop offset=".55" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a1b)"/>
+        <stop offset="1" style="stop-color:rgb(var(--rg-rgb));stop-opacity:0"/>
+      </linearGradient>
+      <linearGradient id="rgR2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a2)"/>
+        <stop offset=".55" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a2b)"/>
+        <stop offset="1" style="stop-color:rgb(var(--rg-rgb));stop-opacity:0"/>
+      </linearGradient>
+      <linearGradient id="rgR3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a3)"/>
+        <stop offset=".55" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a3b)"/>
+        <stop offset="1" style="stop-color:rgb(var(--rg-rgb));stop-opacity:0"/>
+      </linearGradient>
+      <linearGradient id="rgR4" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a4)"/>
+        <stop offset=".55" style="stop-color:rgb(var(--rg-rgb));stop-opacity:var(--rg-a4b)"/>
+        <stop offset="1" style="stop-color:rgb(var(--rg-rgb));stop-opacity:0"/>
+      </linearGradient>
+    </defs>
+    <path class="d4" fill="url(#rgR4)" d="M400 118C358 84 314 84 280 116 246 148 220 190 182 208 142 228 106 272 68 304 38 330 16 356 0 378V560H400Z"/>
+    <path class="d3" fill="url(#rgR3)" d="M400 206C360 172 318 170 284 198 250 224 226 258 190 274 152 290 118 328 80 354 48 376 22 398 0 416V560H400Z"/>
+    <path class="d2" fill="url(#rgR2)" d="M400 292C362 262 322 258 288 280 252 302 232 332 196 346 158 360 126 392 88 410 56 426 28 444 0 458V560H400Z"/>
+    <path class="d1" fill="url(#rgR1)" d="M400 372C366 348 330 342 296 356 258 372 234 400 198 414 160 428 132 456 96 474 66 490 34 502 0 512V560H400Z"/>
+  </svg>
+</div>
+<header class="hero">
+  <div class="hero-sun" aria-hidden="true"></div>
+  <div class="hero-top">
+    <div>
+      <h1 id="hi">慢慢动</h1>
+      <p id="dt"></p>
+    </div>
+    <button type="button" class="theme-pill" id="themeQuick" data-a="cycleTheme" aria-label="切换白天或夜间护眼模式">自动</button>
+  </div>
+  <svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+    <path class="a" d="M0 30 Q70 6 150 26 T300 22 T400 16 V60 H0Z"/>
+    <path class="b" d="M0 42 Q90 20 180 36 T400 30 V60 H0Z"/>
+    <path class="c" d="M0 52 Q110 38 220 48 T400 46 V60 H0Z"/>
+  </svg>
+</header>
+<main id="m" tabindex="-1"></main>
+<nav class="tabs" id="tb" hidden></nav>
+<div class="ov" id="ov"></div>
+<div class="tt" role="status" id="tt"></div>
+<script>
+/* ===== storage.js ===== */
+'use strict';
+const Storage = (() => {
+  const STORAGE_KEY = 'mmd1';
+  const SCHEMA_VERSION = 2;
+  const VALID_FOCUSES = ['back', 'neck', 'knee', 'sleep', 'chronic', 'mood', 'stress'];
+  const VALID_STAGES = ['midlife', 'senior'];
+  const VALID_THEMES = ['auto', 'light', 'dark'];
+  const VALID_VOICES = ['平实', '温暖', '轻松幽默', '普通'];
+  const VALID_QUALITIES = ['睡得好', '一般', '睡不好'];
+  const VALID_FEELS = ['轻松', '刚好', '有点累'];
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+  function ymd(d = new Date()) {
+    return [
+      d.getFullYear(),
+      String(d.getMonth() + 1).padStart(2, '0'),
+      String(d.getDate()).padStart(2, '0')
+    ].join('-');
+  }
+
+  function defaults() {
+    return {
+      version: SCHEMA_VERSION,
+      dd: '',
+      profile: {
+        stage: 'midlife',
+        age: '',
+        mobility: '独立行走',
+        fall: '没有',
+        chronic: '无已知相关疾病',
+        history: '无近期变化',
+        meds: '未被告知有影响',
+        familiar: false,
+        lvl: 0,
+        style: 'flex',
+        time: 6,
+        focuses: [],
+        backNerve: '均无',
+        backStage: '稳定且已明确可活动范围',
+        followDate: '',
+        avoid: [],
+        goal: '',
+        moodLong: '偶尔',
+        social: '经常联系',
+        updatedDay: ''
+      },
+      check: null,
+      daily: {},
+      mode: null,
+      log: [],
+      mindLog: [],
+      journal: [],
+      body: [],
+      sleep: [],
+      timers: {},
+      phoneEnd: null,
+      drafts: {},
+      prefs: {
+        largeText: false,
+        voice: '平实',
+        speak: false,
+        reduceMotion: false,
+        theme: 'auto'
+      }
+    };
+  }
+
+  function isPlainObject(v) {
+    return !!v && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  function cleanString(v, maxLen = 180) {
+    return typeof v === 'string' ? v.trim().slice(0, maxLen) : '';
+  }
+
+  function mapLegacyMoveName(name) {
+    const map = {
+      '手指关节操': '十指张开握拳操',
+      '肩部画圈': '坐着轻轻转肩膀',
+      '脚踝画圈': '坐着轻轻转脚踝',
+      '慢步走': '平地慢慢散散步'
+    };
+    return map[name] || name;
+  }
+
+  function mapDailyMood(mood) {
+    if (mood === '大致平稳' || mood === '挺舒心') return '挺舒心';
+    if (mood === '累了或压力大' || mood === '累了 / 压力大') return '累了或压力大';
+    if (mood === '有点低落或紧张' || mood === '有点闷或烦') return '有点闷或烦';
+    if (mood === '困扰明显' || mood === '心里难受' || mood === '心里难受 / 撑不住') return '心里难受';
+    return cleanString(mood, 30);
+  }
+
+  function sanitizeJournalList(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (const item of list) {
+      if (!isPlainObject(item) || !DATE_RE.test(item.d || '')) continue;
+      const text = cleanString(item.text, 240);
+      const tag = cleanString(item.tag, 24);
+      if (!text && !tag) continue;
+      out.push({
+        id: cleanString(item.id, 36) || `${item.d}-${out.length + 1}`,
+        d: item.d,
+        tag,
+        text
+      });
+    }
+    return out.slice(-60);
+  }
+
+  function mapDailyAbility(ability) {
+    if (ability === '和平常一样' || ability === '今天想休息' || ability === '只适合坐姿') return ability;
+    return cleanString(ability, 30);
+  }
+
+  function sanitizeLogList(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (const item of list) {
+      if (!isPlainObject(item) || !DATE_RE.test(item.d || '')) continue;
+      const min = Number(item.min);
+      if (!Number.isFinite(min) || min <= 0 || min > 240) continue;
+      const feel = VALID_FEELS.includes(item.feel) ? item.feel : '刚好';
+      const tasks = Array.isArray(item.tasks)
+        ? item.tasks.filter(t => typeof t === 'string' && t.trim()).map(t => mapLegacyMoveName(t.trim())).slice(0, 12)
+        : [];
+      out.push({ d: item.d, min: Math.round(min), feel, tasks });
+    }
+    return out;
+  }
+
+  function sanitizeMindLog(mindList, legacyLifeList) {
+    const out = [];
+    const seen = new Set();
+    const pushItem = (d, name, kind, feel) => {
+      if (!DATE_RE.test(d || '') || !name) return;
+      const key = `${d}|${name}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const entry = { d, name, kind: kind === 'life' ? 'life' : 'mind' };
+      if (feel && VALID_FEELS.includes(feel)) entry.feel = feel;
+      out.push(entry);
+    };
+    if (Array.isArray(mindList)) {
+      for (const item of mindList) {
+        if (!isPlainObject(item)) continue;
+        pushItem(item.d, cleanString(item.name, 60), item.kind, item.feel);
+      }
+    }
+    if (Array.isArray(legacyLifeList)) {
+      for (const item of legacyLifeList) {
+        if (!isPlainObject(item)) continue;
+        pushItem(item.d, cleanString(item.n || item.name, 60), 'life');
+      }
+    }
+    return out;
+  }
+
+  function sanitizeBodyList(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (const item of list) {
+      if (!isPlainObject(item) || !DATE_RE.test(item.d || '')) continue;
+      const row = { d: item.d };
+      const w = Number(item.w);
+      const hr = Number(item.hr);
+      const sys = Number(item.sys);
+      const dia = Number(item.dia);
+      if (Number.isFinite(w) && w >= 20 && w <= 250) row.w = Math.round(w * 100) / 100;
+      if (Number.isInteger(hr) && hr >= 30 && hr <= 220) row.hr = hr;
+      if (Number.isInteger(sys) && Number.isInteger(dia) && sys >= 60 && sys <= 260 && dia >= 30 && dia <= 160 && sys > dia) {
+        row.sys = sys;
+        row.dia = dia;
+      }
+      if ('w' in row || 'hr' in row || 'sys' in row) out.push(row);
+    }
+    return out;
+  }
+
+  function sanitizeSleepList(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (const item of list) {
+      if (!isPlainObject(item) || !DATE_RE.test(item.d || '')) continue;
+      if (!TIME_RE.test(item.bed || '') || !TIME_RE.test(item.wake || '')) continue;
+      const quality = VALID_QUALITIES.includes(item.quality) ? item.quality : '一般';
+      out.push({ d: item.d, bed: item.bed, wake: item.wake, quality });
+    }
+    return out;
+  }
+
+  function sanitizeDailyMap(rawDaily) {
+    if (!isPlainObject(rawDaily)) return {};
+    const out = {};
+    for (const [day, val] of Object.entries(rawDaily)) {
+      if (UNSAFE_KEYS.has(day) || !DATE_RE.test(day) || !isPlainObject(val)) continue;
+      const areas = Array.isArray(val.areas)
+        ? [...new Set(val.areas.filter(a => ['hand', 'shoulder', 'knee', 'back'].includes(a)))]
+        : [];
+      out[day] = {
+        energy: cleanString(val.energy, 20),
+        mood: mapDailyMood(val.mood),
+        ability: mapDailyAbility(val.ability),
+        sleep: VALID_QUALITIES.includes(val.sleep) ? val.sleep : '',
+        pain: cleanString(val.pain, 30),
+        areas,
+        detail: cleanString(val.detail, 180)
+      };
+    }
+    return out;
+  }
+
+  function migrate(rawObj, today = ymd()) {
+    const base = defaults();
+    if (!isPlainObject(rawObj)) return base;
+
+    const p = isPlainObject(rawObj.profile) ? rawObj.profile : {};
+    const ma = isPlainObject(rawObj.monthly?.answers) ? rawObj.monthly.answers : {};
+    const focuses = new Set(Array.isArray(p.focuses) ? p.focuses.filter(f => VALID_FOCUSES.includes(f)) : []);
+
+    if (rawObj.scene?.id === 'back') focuses.add('back');
+    if (rawObj.scene?.id === 'commute') focuses.add('chronic');
+    if (p.goal === '作息规律' || ma.goal === '作息规律') focuses.add('sleep');
+    if (p.goal === '心情与联系' || ma.goal === '心情与联系') focuses.add('mood');
+    if ((p.chronic || ma.chronic) === '有稳定慢性病') focuses.add('chronic');
+
+    const legacyAvoid = Array.isArray(p.avoid) ? p.avoid : (Array.isArray(rawObj.avoid) ? rawObj.avoid : []);
+    const avoid = [...new Set(legacyAvoid.filter(x => typeof x === 'string' && x.trim()).map(x => mapLegacyMoveName(x.trim())))];
+
+    const timeVal = Number(p.time ?? rawObj.time ?? ma.minutes);
+    const time = [2, 4, 6, 10, 15].includes(timeVal) ? timeVal : (timeVal >= 1 && timeVal <= 15 ? Math.round(timeVal) : base.profile.time);
+
+    let backNerve = cleanString(p.backNerve, 60) || base.profile.backNerve;
+    let backStage = cleanString(p.backStage, 60) || base.profile.backStage;
+    let followDate = DATE_RE.test(p.followDate || '') ? p.followDate : '';
+    let goal = cleanString(p.goal || ma.goal, 80);
+
+    if (rawObj.scene?.id === 'back' && isPlainObject(rawObj.scene.values)) {
+      const sv = rawObj.scene.values;
+      if (sv.nerve && sv.nerve !== '请选择实际情况') {
+        backNerve = sv.nerve.includes('会阴') ? '会阴麻木、排尿排便失控或困难、双腿迅速无力'
+          : sv.nerve.includes('放射痛') ? '新发放射痛、麻木或肌力下降' : '均无';
+      }
+      if (sv.stage) backStage = cleanString(sv.stage, 60);
+      if (!goal && sv.goal) goal = cleanString(sv.goal, 80);
+    }
+    if (rawObj.scene?.id === 'commute' && isPlainObject(rawObj.scene.values)) {
+      const sv = rawObj.scene.values;
+      if (DATE_RE.test(sv.follow || '')) followDate = sv.follow;
+      if (!goal && sv.goal) goal = cleanString(sv.goal, 80);
+    }
+
+    const rawAge = cleanString(p.age || ma.age, 30);
+    const inferredStage = VALID_STAGES.includes(p.stage)
+      ? p.stage
+      : (rawAge === '65至79岁' || rawAge === '80岁及以上' || p.mobility === '需要扶持或坐姿活动' || p.fall === '有跌倒')
+        ? 'senior'
+        : (rawAge === '50岁以下' || rawAge === '50至64岁')
+          ? 'midlife'
+          : 'senior';
+
+    base.profile = {
+      stage: inferredStage,
+      age: rawAge,
+      mobility: cleanString(p.mobility || ma.mobility, 30) || '独立行走',
+      fall: cleanString(p.fall || ma.fall, 20) || '没有',
+      chronic: cleanString(p.chronic || ma.chronic, 30) || '无已知相关疾病',
+      history: cleanString(p.history || ma.history, 30) || '无近期变化',
+      meds: cleanString(p.meds || ma.meds, 30) || '未被告知有影响',
+      familiar: typeof p.familiar === 'boolean' ? p.familiar : (ma.limits === '清楚'),
+      lvl: Number.isFinite(Number(p.lvl ?? rawObj.lvl)) ? Number(p.lvl ?? rawObj.lvl) : (ma.lvl === '有规律活动' ? 1 : 0),
+      style: (p.style === 'walk' || rawObj.style === 'walk' || ma.style === '走路') ? 'walk' : 'flex',
+      time,
+      focuses: [...focuses],
+      backNerve,
+      backStage,
+      followDate,
+      avoid,
+      goal,
+      moodLong: cleanString(p.moodLong || ma.impact, 30) || '偶尔',
+      social: cleanString(p.social || ma.social, 30) || '经常联系',
+      updatedDay: cleanString(p.updatedDay || rawObj.monthly?.day, 20)
+    };
+
+    base.dd = cleanString(rawObj.dd, 20);
+    base.log = sanitizeLogList(rawObj.log);
+    base.mindLog = sanitizeMindLog(rawObj.mindLog, rawObj.lifeLog);
+    base.journal = sanitizeJournalList(rawObj.journal);
+    base.body = sanitizeBodyList(rawObj.body);
+    base.sleep = sanitizeSleepList(rawObj.sleep);
+    base.daily = sanitizeDailyMap(rawObj.daily);
+
+    // 保留高风险或当天有效且新版已通过的核查，绝不降级拦截状态
+    if (isPlainObject(rawObj.check) && DATE_RE.test(rawObj.check.day || '')) {
+      const lv = rawObj.check.level;
+      if (rawObj.check.day === today) {
+        if (['urgent', 'review', 'crisis', 'rest'].includes(lv)) {
+          base.check = { day: today, level: lv, screen: 3 };
+        } else if (lv === 'low' && rawObj.check.screen === 3) {
+          base.check = { day: today, level: 'low', screen: 3 };
+        }
+      }
+    }
+
+    if (isPlainObject(rawObj.mode) && rawObj.mode.day === today) {
+      base.mode = {
+        day: today,
+        light: Boolean(rawObj.mode.light),
+        breath: Boolean(rawObj.mode.breath)
+      };
+    }
+
+    if (isPlainObject(rawObj.timers)) {
+      const timers = {};
+      for (const [k, t] of Object.entries(rawObj.timers)) {
+        if (UNSAFE_KEYS.has(k) || !isPlainObject(t)) continue;
+        if (t.day === today && Number.isFinite(t.total) && t.total > 0 && Number.isFinite(t.used) && t.used >= 0) {
+          timers[mapLegacyMoveName(k)] = {
+            day: today,
+            total: t.total,
+            used: t.used,
+            started: Number.isFinite(t.started) ? t.started : null
+          };
+        }
+      }
+      base.timers = timers;
+    }
+
+    if (base.dd === today && Number.isFinite(Number(rawObj.phoneEnd)) && Number(rawObj.phoneEnd) > 0) {
+      base.phoneEnd = Number(rawObj.phoneEnd);
+    }
+
+    if (isPlainObject(rawObj.drafts?.profile)) {
+      const dp = rawObj.drafts.profile;
+      base.drafts = {
+        profile: {
+          step: Number.isInteger(dp.step) && dp.step >= 0 ? dp.step : 0,
+          answers: isPlainObject(dp.answers) ? { ...dp.answers } : {}
+        }
+      };
+    }
+
+    const pr = isPlainObject(rawObj.prefs) ? rawObj.prefs : {};
+    const rawVoice = pr.voice ?? rawObj.voice;
+    base.prefs = {
+      largeText: Boolean(pr.largeText ?? rawObj.largeText),
+      voice: VALID_VOICES.includes(rawVoice) ? rawVoice : (inferredStage === 'midlife' ? '平实' : '温暖'),
+      speak: Boolean(pr.speak),
+      reduceMotion: Boolean(pr.reduceMotion),
+      theme: VALID_THEMES.includes(pr.theme) ? pr.theme : 'auto'
+    };
+
+    return base;
+  }
+
+  function hasUnsafeKey(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    for (const k of Object.keys(obj)) {
+      if (UNSAFE_KEYS.has(k)) return true;
+      if (hasUnsafeKey(obj[k])) return true;
+    }
+    return false;
+  }
+
+  function validateImport(jsonText, today = ymd()) {
+    if (typeof jsonText !== 'string' || !jsonText.trim()) {
+      return { ok: false, error: '文件是空的，请重新选一份慢慢动的备份文件。' };
+    }
+    if (jsonText.length > 512000) {
+      return { ok: false, error: '这个文件太大了，不是慢慢动的健康备份。' };
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(jsonText);
+    } catch {
+      return { ok: false, error: '文件格式不对，打不开。请确认选的是之前导出的 .json 备份文件。' };
+    }
+    if (!isPlainObject(parsed) || hasUnsafeKey(parsed)) {
+      return { ok: false, error: '这份文件结构不符合慢慢动格式，无法导入。' };
+    }
+    const looksLikeMmd = ['log', 'body', 'sleep', 'profile', 'daily', 'mindLog', 'lifeLog', 'version'].some(k => k in parsed);
+    if (!looksLikeMmd) {
+      return { ok: false, error: '这份文件里找不到慢慢动的健康记录。' };
+    }
+
+    // 严格核查数组类型，防止无关 JSON 混入
+    for (const key of ['log', 'body', 'sleep', 'mindLog', 'lifeLog', 'journal']) {
+      if (key in parsed && !Array.isArray(parsed[key])) {
+        return { ok: false, error: '备份里的记录格式有损坏，已阻止导入，原来的数据没有动。' };
+      }
+    }
+    if (Array.isArray(parsed.body)) {
+      for (const b of parsed.body) {
+        if (!isPlainObject(b) || !DATE_RE.test(b.d || '')) {
+          return { ok: false, error: '身体数据里有日期格式不对的条目，已取消导入。' };
+        }
+        if ('sys' in b || 'dia' in b) {
+          const sys = Number(b.sys), dia = Number(b.dia);
+          if (!Number.isInteger(sys) || !Number.isInteger(dia) || sys <= dia || sys < 60 || sys > 260 || dia < 30 || dia > 160) {
+            return { ok: false, error: '备份里的血压数字超出合理范围，已取消导入。' };
+          }
+        }
+      }
+    }
+
+    const migrated = migrate(parsed, today);
+    // 导入历史备份时，不把旧的“今日安全核查”带过来，确保当天的安全确认重新走一遍
+    migrated.check = null;
+    migrated.dd = today;
+    return { ok: true, state: migrated };
+  }
+
+  function shiftDay(baseDay, delta) {
+    const d = new Date(baseDay + 'T12:00:00');
+    d.setDate(d.getDate() + delta);
+    return ymd(d);
+  }
+
+  function demoState(today = ymd(), stage = 'midlife') {
+    const d1 = shiftDay(today, -5);
+    const d2 = shiftDay(today, -4);
+    const d3 = shiftDay(today, -3);
+    const d4 = shiftDay(today, -2);
+    const d5 = shiftDay(today, -1);
+    const st = defaults();
+    st.dd = today;
+
+    if (stage === 'senior') {
+      st.profile = {
+        ...st.profile,
+        stage: 'senior',
+        age: '65至79岁',
+        mobility: '独立行走',
+        fall: '没有',
+        chronic: '有稳定慢性病',
+        history: '无近期变化',
+        meds: '未被告知有影响',
+        familiar: true,
+        lvl: 1,
+        style: 'flex',
+        time: 6,
+        focuses: ['back', 'sleep', 'chronic', 'mood'],
+        backNerve: '均无',
+        backStage: '稳定且已明确可活动范围',
+        followDate: shiftDay(today, 14),
+        avoid: [],
+        goal: '每天睡前半小时放下手机，轻松动几分钟',
+        moodLong: '偶尔',
+        social: '经常联系',
+        updatedDay: shiftDay(today, -10)
+      };
+      st.prefs.voice = '温暖';
+      st.check = { day: today, level: 'low', screen: 3 };
+      st.daily = {
+        [d1]: { energy: '有精神', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [], detail: '' },
+        [d2]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '一般', areas: [], detail: '' },
+        [d3]: { energy: '一般', mood: '有点闷或烦', ability: '和平常一样', sleep: '睡不好', areas: ['back'], detail: '' },
+        [d4]: { energy: '一般', mood: '有点闷或烦', ability: '只适合坐姿', sleep: '一般', areas: [], detail: '' },
+        [d5]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [], detail: '' },
+        [today]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '一般', areas: [], detail: '' }
+      };
+      st.log = [
+        { d: d1, min: 4, feel: '轻松', tasks: ['十指张开握拳操', '坐着扩胸深呼吸'] },
+        { d: d2, min: 4, feel: '刚好', tasks: ['坐着轻轻转肩膀', '坐着伸腿勾脚尖'] },
+        { d: d4, min: 2, feel: '刚好', tasks: ['坐着扩胸深呼吸'] },
+        { d: d5, min: 6, feel: '轻松', tasks: ['十指张开握拳操', '扶椅轻轻踮脚尖'] }
+      ];
+      st.mindLog = [
+        { d: d1, name: '去阳台晒 5 分钟太阳', kind: 'mind' },
+        { d: d3, name: '2 分钟慢呼吸放松', kind: 'mind' },
+        { d: d5, name: '睡前半小时放下手机', kind: 'life' }
+      ];
+      st.body = [
+        { d: d1, w: 63.6, hr: 74, sys: 138, dia: 85 },
+        { d: d3, w: 63.4, hr: 72, sys: 134, dia: 82 },
+        { d: d5, w: 63.1, hr: 70, sys: 128, dia: 78 }
+      ];
+      st.sleep = [
+        { d: d3, bed: '23:20', wake: '05:40', quality: '睡不好' },
+        { d: d5, bed: '22:15', wake: '06:20', quality: '睡得好' }
+      ];
+      return st;
+    }
+
+    // 默认示范：53 岁扛家减压示例
+    st.profile = {
+      ...st.profile,
+      stage: 'midlife',
+      age: '50至64岁',
+      mobility: '独立行走',
+      fall: '没有',
+      chronic: '有稳定慢性病',
+      history: '无近期变化',
+      meds: '未被告知有影响',
+      familiar: true,
+      lvl: 1,
+      style: 'walk',
+      time: 10,
+      focuses: ['stress', 'neck', 'back', 'sleep', 'chronic'],
+      backNerve: '均无',
+      backStage: '稳定且已明确可活动范围',
+      followDate: shiftDay(today, 18),
+      avoid: [],
+      goal: '每天晚饭后给自己留 10 分钟不看手机、松松肩颈',
+      moodLong: '偶尔',
+      social: '偶尔联系',
+      updatedDay: shiftDay(today, -6)
+    };
+    st.prefs.voice = '平实';
+    st.check = { day: today, level: 'low', screen: 3 };
+    st.daily = {
+      [d1]: { energy: '一般', mood: '累了或压力大', ability: '和平常一样', sleep: '睡不好', areas: ['shoulder'], detail: '' },
+      [d2]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '一般', areas: [], detail: '' },
+      [d3]: { energy: '需要多休息', mood: '累了或压力大', ability: '和平常一样', sleep: '睡不好', areas: ['back'], detail: '' },
+      [d4]: { energy: '一般', mood: '有点闷或烦', ability: '和平常一样', sleep: '一般', areas: ['shoulder'], detail: '' },
+      [d5]: { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [], detail: '' },
+      [today]: { energy: '一般', mood: '累了或压力大', ability: '和平常一样', sleep: '一般', areas: ['shoulder'], detail: '' }
+    };
+    st.log = [
+      { d: d1, min: 4, feel: '刚好', tasks: ['坐姿侧颈松解', '坐姿展背护腰'] },
+      { d: d2, min: 10, feel: '轻松', tasks: ['下班/饭后快慢走'] },
+      { d: d4, min: 4, feel: '刚好', tasks: ['坐着扩胸深呼吸', '坐姿展背护腰'] },
+      { d: d5, min: 10, feel: '轻松', tasks: ['下班/饭后快慢走'] }
+    ];
+    st.mindLog = [
+      { d: d1, name: '2 分钟慢呼吸放松', kind: 'mind' },
+      { d: d3, name: '微留白：车里或窗边发呆 3 分钟', kind: 'mind' },
+      { d: d5, name: '睡前半小时放下手机', kind: 'life' }
+    ];
+    st.journal = [
+      { id: d3 + '-1', d: d3, tag: '撑家太累', text: '项目卡了一天，回家也没法多说，在楼下多坐了十分钟才上楼。' }
+    ];
+    st.body = [
+      { d: d1, w: 76.4, hr: 78, sys: 142, dia: 92 },
+      { d: d3, w: 76.1, hr: 75, sys: 136, dia: 88 },
+      { d: d5, w: 75.8, hr: 72, sys: 132, dia: 84 }
+    ];
+    st.sleep = [
+      { d: d1, bed: '00:10', wake: '05:50', quality: '睡不好' },
+      { d: d3, bed: '23:45', wake: '05:30', quality: '睡不好' },
+      { d: d5, bed: '22:50', wake: '06:20', quality: '睡得好' }
+    ];
+    return st;
+  }
+
+  return {
+    STORAGE_KEY,
+    SCHEMA_VERSION,
+    VALID_FOCUSES,
+    VALID_STAGES,
+    VALID_THEMES,
+    VALID_VOICES,
+    ymd,
+    defaults,
+    migrate,
+    validateImport,
+    demoState
+  };
+})();
+
+</script>
+<script>
+/* ===== illustrations.js ===== */
+'use strict';
+const Illustrations = (() => {
+  // 统一画布 120×88，圆头圆角线条，颜色全部走 CSS 变量以适配明暗主题
+  const wrap = (cls, inner) =>
+    `<svg class="${cls}" viewBox="0 0 120 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+
+  // 柔和的地面投影与背景圆晕，让人物不悬空、画面更有层次
+  const BACKDROP = '<ellipse cx="60" cy="46" rx="46" ry="34" fill="var(--soft)" stroke="none" opacity=".55"/>';
+  const GROUND = '<ellipse cx="60" cy="79" rx="34" ry="3.2" fill="var(--line)" stroke="none" opacity=".7"/>';
+
+  const CHAIR = '<path d="M28 48 H56 V76 M28 24 V76 M56 48 V76" stroke-opacity="0.42"/>';
+  const BODY_SIT =
+    '<circle cx="42" cy="24" r="7" fill="var(--card)"/>' +
+    '<path d="M42 32 V52 H60 L64 74"/>';
+
+  const svgs = {
+    neckStretch: wrap(
+      'ill-neckStretch',
+      BACKDROP +
+      '<path d="M40 66 Q60 50 80 66" stroke="var(--brand)"/>' +
+      '<g class="anim-neck-tilt">' +
+      '<circle cx="60" cy="32" r="11" fill="var(--card)" stroke="var(--brand)"/>' +
+      '<path d="M74 28 Q78 20 66 22" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<path class="anim-neck-pull" d="M84 26 Q92 34 86 44" stroke="var(--sun)"/>'
+    ),
+    backArch: wrap(
+      'ill-backArch',
+      BACKDROP + GROUND + CHAIR +
+      '<g class="anim-back-spine">' +
+      '<circle cx="44" cy="22" r="7" fill="var(--card)" stroke="var(--brand)"/>' +
+      '<path d="M44 30 Q36 42 44 52 H60 L64 74" stroke="var(--brand)"/>' +
+      '<path d="M44 38 L58 48" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<path class="anim-back-wave" d="M22 36 Q16 42 22 48" stroke="var(--sun)"/>'
+    ),
+    wallPush: wrap(
+      'ill-wallPush',
+      BACKDROP + GROUND +
+      '<path d="M88 18 V76" stroke-opacity="0.45"/>' +
+      '<g class="anim-wall-body">' +
+      '<circle cx="56" cy="24" r="7" fill="var(--card)" stroke="var(--brand)"/>' +
+      '<path d="M56 32 L46 54 L36 74 M46 54 L56 74 M54 38 L86 38" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<path class="anim-wall-nudge" d="M68 24 H80 M76 20 L80 24 L76 28" stroke="var(--sun)"/>'
+    ),
+    briskWalk: wrap(
+      'ill-briskWalk',
+      BACKDROP + GROUND +
+      '<g class="anim-brisk-torso">' +
+      '<circle cx="58" cy="19" r="7" fill="var(--card)" stroke="var(--brand)"/>' +
+      '<path d="M58 27 L55 47" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-brisk-a">' +
+      '<path d="M56 33 L40 42 M55 47 L76 74" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-brisk-b">' +
+      '<path d="M56 33 L74 39 M55 47 L40 74" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-nudge-right">' +
+      '<path d="M84 36 H102 M88 46 H104 M98 40 L104 46 L98 52" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    hand: wrap(
+      'ill-hand',
+      BACKDROP +
+      '<path d="M34 52 Q52 68 72 56" fill="var(--soft)" stroke="var(--brand)"/>' +
+      '<g class="anim-hand-fingers">' +
+      '<path d="M34 52 V32 M44 50 V24 M54 50 V22 M64 52 V26 M74 56 L84 42" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-hand-glow">' +
+      '<path d="M22 24 L14 18 M92 26 L100 20" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    shoulder: wrap(
+      'ill-shoulder',
+      BACKDROP + GROUND + CHAIR + BODY_SIT +
+      '<g class="anim-shoulder-arm">' +
+      '<path d="M42 36 L58 38" stroke="var(--brand)"/>' +
+      '<circle cx="42" cy="36" r="2.5" fill="var(--brand)" stroke="none"/>' +
+      '</g>' +
+      '<g class="anim-spin-slow">' +
+      '<path d="M56 26 A11 11 0 1 1 48 44" stroke="var(--sun)"/>' +
+      '<path d="M45 41 L48 45 L53 43" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    neck: wrap(
+      'ill-neck',
+      BACKDROP +
+      '<path d="M44 64 Q60 48 76 64" stroke="var(--brand)"/>' +
+      '<g class="anim-neck-head">' +
+      '<circle cx="60" cy="30" r="11" fill="var(--card)" stroke="var(--brand)"/>' +
+      '<circle cx="56" cy="29" r="1.4" fill="var(--brand)" stroke="none"/>' +
+      '<circle cx="64" cy="29" r="1.4" fill="var(--brand)" stroke="none"/>' +
+      '</g>' +
+      '<path class="anim-neck-l" d="M34 28 Q26 30 32 36" stroke="var(--sun)"/>' +
+      '<path class="anim-neck-r" d="M86 28 Q94 30 88 36" stroke="var(--sun)"/>'
+    ),
+    chest: wrap(
+      'ill-chest',
+      BACKDROP + GROUND + CHAIR + BODY_SIT +
+      '<circle class="anim-chest-glow" cx="42" cy="38" r="7" fill="var(--soft)" stroke="none"/>' +
+      '<g class="anim-chest-l">' +
+      '<path d="M42 36 L24 28" stroke="var(--brand)"/>' +
+      '<path d="M18 24 L24 28" stroke="var(--sun)"/>' +
+      '</g>' +
+      '<g class="anim-chest-r">' +
+      '<path d="M42 36 L68 28" stroke="var(--brand)"/>' +
+      '<path d="M76 24 L68 28" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    kneeLift: wrap(
+      'ill-kneeLift',
+      BACKDROP + GROUND + CHAIR +
+      '<circle cx="42" cy="22" r="7" fill="var(--card)"/><path d="M42 30 V50 H58 L58 74"/>' +
+      '<g class="anim-knee-leg">' +
+      '<path d="M44 50 L66 42 L68 62" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-float-up">' +
+      '<path d="M78 46 V32 M74 36 L78 32 L82 36" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    ankle: wrap(
+      'ill-ankle',
+      BACKDROP + GROUND + CHAIR + BODY_SIT +
+      '<g class="anim-ankle-foot">' +
+      '<path d="M64 74 L78 72" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-ankle-ring">' +
+      '<circle cx="86" cy="64" r="9" stroke="var(--sun)" stroke-dasharray="4 3"/>' +
+      '<path d="M92 58 L95 63 L90 65" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    legPoint: wrap(
+      'ill-legPoint',
+      BACKDROP + GROUND + CHAIR +
+      '<circle cx="40" cy="22" r="7" fill="var(--card)"/><path d="M40 30 V50 L82 48" stroke="var(--brand)"/>' +
+      '<g class="anim-leg-toe">' +
+      '<path d="M82 48 L84 36" stroke="var(--sun)"/>' +
+      '</g>' +
+      '<path class="anim-leg-arrow" d="M92 42 L85 33 L78 39" stroke="var(--sun)"/>'
+    ),
+    tiptoe: wrap(
+      'ill-tiptoe',
+      BACKDROP + GROUND +
+      '<path d="M24 44 H42 V76 M24 24 V76" stroke-opacity="0.42"/>' +
+      '<g class="anim-tiptoe-body">' +
+      '<circle cx="66" cy="20" r="7" fill="var(--card)"/><path d="M66 28 V52 L62 72 L72 72 M66 36 L42 42" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-float-up">' +
+      '<path d="M84 68 V54 M80 58 L84 54 L88 58" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    miniSquat: wrap(
+      'ill-miniSquat',
+      BACKDROP + GROUND +
+      '<path d="M24 44 H42 V76 M24 24 V76" stroke-opacity="0.42"/>' +
+      '<g class="anim-squat-body">' +
+      '<circle cx="64" cy="24" r="7" fill="var(--card)"/><path d="M64 32 L72 52 L62 64 L66 76 M64 38 L42 44" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-float-down">' +
+      '<path d="M86 38 V52 M82 48 L86 52 L90 48" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    walk: wrap(
+      'ill-walk',
+      BACKDROP + GROUND +
+      '<g class="anim-walk-torso">' +
+      '<circle cx="58" cy="20" r="7" fill="var(--card)"/><path d="M58 28 V48" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-walk-a">' +
+      '<path d="M58 34 L44 44 M58 48 L74 74" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-walk-b">' +
+      '<path d="M58 34 L72 42 M58 48 L44 74" stroke="var(--brand)"/>' +
+      '</g>' +
+      '<g class="anim-nudge-right">' +
+      '<path d="M84 44 H102 M96 38 L102 44 L96 50" stroke="var(--sun)"/>' +
+      '</g>'
+    ),
+    breath: wrap(
+      'ill-breath',
+      '<circle class="anim-breath-outer" cx="60" cy="44" r="28" fill="var(--calm-soft)" stroke="var(--calm)"/>' +
+      '<circle class="anim-breath-inner" cx="60" cy="44" r="16" stroke="var(--calm)" stroke-dasharray="5 4"/>' +
+      '<path d="M60 12 V20 M60 68 V76 M28 44 H36 M84 44 H92" stroke="var(--sun)"/>'
+    )
+  };
+
+  const cues = {
+    neckStretch: '轻倾停十秒 · 换边慢慢松',
+    backArch: '吐气轻弓背 · 吸气展胸肩',
+    wallPush: '稳扶墙面 · 轻推不憋气',
+    briskWalk: '步子放稳 · 微微出汗就好',
+    hand: '慢慢张开 · 轻轻握拳',
+    shoulder: '耸肩向后 · 慢慢画圈',
+    neck: '向左轻看 · 向右轻看',
+    chest: '吸气打开 · 呼气合拢',
+    kneeLift: '左腿轻抬 · 右腿轻抬',
+    ankle: '脚尖画圈 · 换边慢慢转',
+    legPoint: '脚尖回勾 · 停3秒放下',
+    tiptoe: '扶稳轻踮 · 缓缓落下',
+    miniSquat: '膝盖微弯 · 稳稳站起',
+    walk: '步子放慢 · 稳稳向前',
+    breath: '吸4秒 · 停2秒 · 吐6秒'
+  };
+
+  function get(id) {
+    return svgs[id] || svgs.chest;
+  }
+
+  function cue(id) {
+    return cues[id] || '';
+  }
+
+  return { get, cue };
+})();
+
+</script>
+<script>
+/* ===== safety.js ===== */
+'use strict';
+const Safety = (() => {
+  const SOURCE_DATE = '2026-12-05';
+  const SOURCES = [
+    {
+      title: '国家卫健委《老年失能预防核心信息》（2019）',
+      url: 'https://www.nhc.gov.cn/lljks/c100158/201908/434ad204c8cd4972bb4c9eb42f748f43.shtml',
+      summary: '老年活动应量力而行、循序渐进、防跌倒优先；有明确活动受限时按医生要求执行。'
+    },
+    {
+      title: '全国爱卫办《睡眠健康核心信息及释义》（2025-03）',
+      url: 'https://www.nhc.gov.cn/guihuaxxs/c100133/202503/70d5836afe804a858b899ee951a24a13.shtml',
+      summary: '保持固定作息、睡前放下手机；持续睡不好影响白天生活时建议就医评估。'
+    },
+    {
+      title: '中国疾控中心《老年心理健康科普》（2026-01）',
+      url: 'https://www.chinacdc.cn/jkkp/mxfcrb/lnjk/202601/t20260120_314744.html',
+      summary: '多与亲友联系、培养兴趣爱好；情绪持续低落不是“年纪大了正常现象”，应主动寻求专业帮助。'
+    },
+    {
+      title: '中华医学会《腰椎间盘突出，如何科学锻炼？》（2022-06）',
+      url: 'https://www.cma.org.cn/art/2022/6/13/art_4584_45442.html',
+      summary: '避免长时间久坐保持同一姿势；出现新发放射痛、麻木或肌力下降需先就医。'
+    },
+    {
+      title: '国家卫健委《成人高血压/高脂血症食养指南》',
+      url: 'https://www.nhc.gov.cn/sps/c100088/202301/f01895a06c5349ef999f25da833c166d.shtml',
+      summary: '日常餐桌增加新鲜蔬菜和全谷豆类，少油炸重盐食物，按医嘱规律监测和随访。'
+    },
+    {
+      title: '世卫组织《身体活动》与《心理危机支持》中文资料',
+      url: 'https://www.who.int/zh/news-room/fact-sheets/detail/physical-activity',
+      summary: '任何数量的身体活动都比不动好，减少久坐有益健康；有自伤念头时立即联系信任的人与急救资源。'
+    },
+    {
+      title: '世界卫生组织（WHO）《压力之下，择要事为之：图解指南》',
+      url: 'https://www.who.int/publications/i/item/9789240003927',
+      summary: '基于接纳承诺疗法的“着陆”与“解套”自助练习，用感官回到当下，不被反复担忧的念头套住。'
+    },
+    {
+      title: '英国 NHS《Every Mind Matters》老年情绪与睡眠指引',
+      url: 'https://www.nhs.uk/every-mind-matters/',
+      summary: '基于认知松绑，破除退休后“闲不住怕没用”的过度忙碌误区，并建议睡前 1 小时远离手机屏幕。'
+    },
+    {
+      title: 'WHO《食品安全五大要点》与国家食品安全风险评估中心科普',
+      url: 'https://www.who.int/publications/i/item/9789241594639',
+      summary: '熟食室温存放不超过 2 小时及时加盖冷藏，生熟分开，剩菜吃前彻底热透（70℃ 以上）且尽量只热一次。'
+    },
+    {
+      title: '美国 CDC《Healthy Pets, Healthy People》及《民法典》高空安全常识',
+      url: 'https://www.cdc.gov/healthypets/pets/cats.html',
+      summary: '接触小猫、猫碗或猫砂后用流动水加肥皂洗手满 20 秒；禁止高空抛物并及时清理窗台外沿杂物。'
+    }
+  ];
+
+  const URGENT_SIGNS =
+    '突然或明显加重的胸口发闷发疼、喘不上气、刚刚晕倒；突然嘴歪、半边身子发麻抬不起来、说话大舌头、眼前发黑看不清；或者腰腿疼伴随大腿根和屁股发麻、突然憋不住尿或尿不出来、双腿迅速使不上劲。';
+  const URGENT_HELP =
+    '请立刻停下所有活动，赶紧让身边人帮忙！在中国大陆立刻拨打 120（其他地区拨打当地急救电话）。就算刚才的嘴歪、手麻一会儿又缓过来了，也一定要马上就医检查。';
+  const REVIEW_SIGNS =
+    '一直加重的疼痛、腰痛顺着屁股往腿上串着疼或腿脚持续发麻、说不清原因的头晕心慌、近期摔伤还没让医生看过，或者刚住院/做完手术，医生还没告诉您现在能动到什么程度。';
+  const CRISIS_HELP =
+    '现在先不要自己硬扛，立刻找一位身边信任的家人或老友陪着您。您也可以随时拨打全国统一心理援助热线 12356，找专业的人聊聊。如果觉得马上会伤害自己、已经受伤或实在撑不住，请家人陪您直接去急诊，或拨打 120。';
+
+  const AREAS = {
+    hand: { label: '手或手腕不舒服' },
+    shoulder: { label: '脖子或肩膀酸痛' },
+    knee: { label: '膝盖或脚踝不舒服' },
+    back: { label: '腰背发酸或使不上劲' }
+  };
+
+  const FOCUSES = [
+    { id: 'stress', label: '减压卸担', desc: '给紧绷的神经留出喘息与放空时间' },
+    { id: 'neck', label: '松颈肩', desc: '缓解久坐、开车、低头带来的肩颈僵硬' },
+    { id: 'back', label: '护腰护背', desc: '减少久坐憋腰，多给腰背留缓冲' },
+    { id: 'sleep', label: '助眠调作息', desc: '晚上睡前少看手机，帮生物钟稳下来' },
+    { id: 'chronic', label: '稳压控脂慢病', desc: '按时量血压、管住嘴迈开腿、提醒复查' },
+    { id: 'knee', label: '护膝稳步', desc: '优先坐姿或稳当扶椅，不伤膝盖' },
+    { id: 'mood', label: '舒心解闷', desc: '每天配一件慢呼吸或留白小事，不把闷气憋在心里' }
+  ];
+
+  const MOVES = [
+    {
+      id: 'neckStretch', n: '坐姿侧颈松解', m: 2, seated: true, style: 'flex', excludeOn: ['shoulder'], midlifePriority: true, calmFriendly: true,
+      how: ['坐直沉下双肩，右手轻轻扶住头左侧，慢慢把头往右肩方向轻倾，保持 10 秒换边。', '全程靠自重轻拉，绝不用手使劲掰脖子。'],
+      feel: '脖子侧面到肩膀连线微微拉长，紧绷的筋松开一点。',
+      stop: '一有头晕、眼花或顺着胳膊发麻，立刻回正停下。'
+    },
+    {
+      id: 'backArch', n: '坐姿展背护腰', m: 2, seated: true, style: 'flex', excludeOn: ['back'], midlifePriority: true, calmFriendly: true,
+      how: ['坐在椅子前半段，双手稳扶膝盖；吐气时轻轻含胸弓背，吸气时慢慢挺胸展肩目视前方。', '一弓一展配合呼吸，动作放慢不甩腰。'],
+      feel: '僵了一天的胸背和腰眼慢慢热起来，气也顺了。',
+      stop: '腰背刺痛、发紧抽痛或腿脚发麻时马上停下。'
+    },
+    {
+      id: 'wallPush', n: '扶墙稳身伸展', m: 3, seated: false, style: 'flex', excludeOn: ['shoulder', 'knee'], midlifePriority: true,
+      how: ['面对墙壁站一臂远，双手平扶墙面，屈肘让身体稳稳朝墙倾一点再推回。', '后脚跟尽量踩实地面，节奏均匀不憋气。'],
+      feel: '胸肩打开、小腿后侧有轻微拉伸，人清醒不少。',
+      stop: '手腕肩膀疼、胸口发闷或脚底打滑时立刻停下。'
+    },
+    {
+      id: 'briskWalk', n: '下班/饭后快慢走', m: 10, seated: false, style: 'walk', excludeOn: ['knee', 'back'], midlifePriority: true,
+      how: ['不带手机或调成静音，选小区平坦路段先慢走 2 分钟热身，再稍微加快步子走 6 分钟，最后慢走收尾。', '保持“微微出汗、还能完整说话”的节奏就行。'],
+      feel: '脑子里的杂念清掉大半，身子发热但人不虚脱。',
+      stop: '胸闷、心慌、腿软或膝盖发痛就立刻放慢坐下歇着。'
+    },
+    {
+      id: 'hand', n: '十指张开握拳操', m: 2, seated: true, style: 'flex', excludeOn: ['hand'],
+      how: ['稳稳坐好，双手抬到胸前，十根手指慢慢用力张到最大。', '再轻轻握成空拳停 2 秒，一松一紧反复做。'],
+      feel: '手掌和手指头微微发热、灵活起来就行。',
+      stop: '手腕或指关节刺痛、发麻时马上停下。'
+    },
+    {
+      id: 'shoulder', n: '坐着轻轻转肩膀', m: 2, seated: true, style: 'flex', excludeOn: ['shoulder'], midlifePriority: true,
+      how: ['坐稳放松，两个肩膀慢慢向上耸起，再向后画个小圈放下来。', '动作放慢，不用使劲甩。'],
+      feel: '后背和肩膀有种松开、舒展的感觉。',
+      stop: '肩膀咔咔响伴着疼，或者头晕时马上停。'
+    },
+    {
+      id: 'neck', n: '坐着慢慢转脖子', m: 2, seated: true, style: 'flex', excludeOn: ['shoulder'],
+      how: ['眼睛平视前方，头慢慢向左看停 2 秒，回正后再慢慢向右看。', '全程幅度小、速度慢，不往后仰头甩脖子。'],
+      feel: '脖子两侧轻轻拉开，不紧绷就好。',
+      stop: '转头时一有头晕、眼花或胳膊发麻，立刻停下休息。'
+    },
+    {
+      id: 'chest', n: '坐着扩胸深呼吸', m: 2, seated: true, style: 'flex', excludeOn: [], calmFriendly: true, midlifePriority: true,
+      how: ['挺直后背坐好，用鼻子慢慢吸气，同时两手轻轻往身体两侧打开。', '用嘴缓缓呼气，双手合拢回到胸前。'],
+      feel: '胸口舒坦、气顺了，整个人慢慢松下来。',
+      stop: '觉得气短、胸闷或头昏时立刻停下正常呼吸。'
+    },
+    {
+      id: 'kneeLift', n: '坐着轮流抬膝盖', m: 3, seated: true, style: 'flex', excludeOn: ['knee', 'back'],
+      how: ['坐在稳固不滑的椅子上，双手扶住椅子边。', '像慢慢踏步一样，左脚、右脚轮流轻轻抬离地面一点点。'],
+      feel: '大腿微微有劲儿，呼吸顺畅能正常说话。',
+      stop: '腰发酸、膝盖疼或气喘时马上放下歇歇。'
+    },
+    {
+      id: 'ankle', n: '坐着轻轻转脚踝', m: 2, seated: true, style: 'flex', excludeOn: ['knee'],
+      how: ['坐稳后把一只脚稍微抬离地面，用脚尖带着脚腕顺时针慢慢画圈，再换方向。', '左右脚换着来。'],
+      feel: '小腿和脚腕热乎乎的，不僵硬了。',
+      stop: '脚腕痛或小腿突然抽筋时马上停下。'
+    },
+    {
+      id: 'legPoint', n: '坐着伸腿勾脚尖', m: 2, seated: true, style: 'flex', excludeOn: ['knee', 'back'],
+      how: ['坐在椅子上，把右腿往前伸直，脚尖往自己这边勾一勾停 3 秒。', '放下换左腿，不用伸太高。'],
+      feel: '大腿前侧和小腿肚子有轻轻拉伸感。',
+      stop: '膝盖后面扯着疼或腰不舒服就少伸一点或停下。'
+    },
+    {
+      id: 'tiptoe', n: '扶椅轻轻踮脚尖', m: 2, seated: false, style: 'walk', excludeOn: ['knee'],
+      how: ['站在稳固的椅背后面，双手稳稳扶住椅背。', '脚后跟慢慢抬起一点再缓缓落下，绝不撒手。'],
+      feel: '小腿微微使上劲，整个人站得稳稳当当。',
+      stop: '脚底疼、站不稳或头晕时马上站平扶好歇息。'
+    },
+    {
+      id: 'miniSquat', n: '扶椅轻轻微屈膝', m: 2, seated: false, style: 'walk', excludeOn: ['knee', 'back'],
+      how: ['双手稳扶椅背，双脚与肩同宽踩稳。', '屁股往后轻轻坐一点点、膝盖微弯就起来，千万别蹲太深。'],
+      feel: '大腿稳稳发力，膝盖自己没有别扭感。',
+      stop: '膝盖里面发痛、发响或觉得晃时立刻停下。'
+    },
+    {
+      id: 'walk', n: '平地慢慢散散步', m: 5, seated: false, style: 'walk', excludeOn: ['knee', 'back'],
+      how: ['选家里平坦不滑的过道，或天气好时楼下熟路。', '按边走边能顺畅说话的速度慢走，随时停下歇脚。'],
+      feel: '身子暖和起来，心情亮堂，一点不喘。',
+      stop: '走着走着觉得胸闷、腿软、气不够用就立刻坐下歇息。'
+    }
+  ];
+
+  const MIND_TASKS = [
+    {
+      id: 'breath', n: '2 分钟慢呼吸放松', m: 2, kind: 'mind', breath: true,
+      how: ['找个舒服姿势靠坐好，肩膀放下来。', '跟着屏幕上的蓝色圆圈：慢慢吸气、轻轻停住、缓缓吐气。'],
+      feel: '心里的烦躁或紧绷慢慢散开一些。',
+      stop: '觉得憋气或头晕时，改回平时自然呼吸就好。'
+    },
+    {
+      id: 'sun', n: '去阳台晒 5 分钟太阳', m: 5, kind: 'mind',
+      how: ['在窗边或阳台坐下，让阳光照照后背和手脚。', '不用看手机，闭眼歇歇或者看看外面的树和天。'],
+      feel: '身上暖洋洋的，精神也跟着亮一点。',
+      stop: '太阳太晒或觉得眼睛晃就拉点窗帘回来。'
+    },
+    {
+      id: 'call', n: '给老友或孩子发句语音', m: 3, kind: 'mind',
+      how: ['选一个想起就会笑的人，发一句短语音问问近况。', '不用聊太长，说一句“今天吃得挺香”也很好。'],
+      feel: '心里有念想、有连着的人，没那么孤单。',
+      stop: '不想说话时，看看老照片或听段声音也行。'
+    },
+    {
+      id: 'tea', n: '泡杯温水或热茶慢慢喝', m: 3, kind: 'mind',
+      how: ['倒一杯不烫口的温水或淡茶，双手捧着暖暖手心。', '小口小口慢慢咽下去，专心尝尝味道。'],
+      feel: '喉咙舒服，心里静下来。',
+      stop: '晚上睡前两小时少喝点水，免得老起夜。'
+    },
+    {
+      id: 'music', n: '听一段喜欢的戏曲或老歌', m: 5, kind: 'mind',
+      how: ['找一段年轻时爱听的老歌、评书或戏曲放出来。', '闭上眼睛靠在椅子上听完这一段。'],
+      feel: '跟着哼两句，心情不知不觉轻松许多。',
+      stop: '觉得声音太闹就调小声或关掉歇会儿。'
+    }
+  ];
+
+  const LIFE_TASKS = {
+    stress: {
+      n: '给自己留 5 分钟不看工作和消息', m: 1, kind: 'life',
+      how: ['下班到家前或晚饭后，把手机扣在桌上 5 分钟，不回消息、不算账。', '喝口温水，靠着椅背让肩膀彻底垂下来。'],
+      feel: '哪怕只有 5 分钟，这会儿时间完完全全归自己。',
+      stop: '思绪又跑去想明天麻烦事时，轻轻提醒自己“5 分钟后再说”。'
+    },
+    neck: {
+      n: '看屏或开车半小时松一次肩颈', m: 1, kind: 'life',
+      how: ['盯着屏幕或握方向盘超过半小时，下巴微微往回一收，双肩用力耸起停 3 秒再猛地松垮落下。', '重复 3 次，眼睛顺便看看 6 米外的远处。'],
+      feel: '脖子后面那块发硬的筋立刻软下来一点。',
+      stop: '转头或抬肩出现刺痛、手发麻就立刻停下。'
+    },
+    back: {
+      n: '久坐半小时起来缓一缓', m: 1, kind: 'life',
+      how: ['坐着或看电视超过半小时，慢慢站起来走两步。', '站直歇半分钟、接杯水，别猛地弯腰搬重东西。'],
+      feel: '腰背没那么僵硬憋闷。',
+      stop: '站起时腰腿突然抽痛或腿发麻，马上坐回躺下并记下。'
+    },
+    knee: {
+      n: '上下楼扶稳扶手慢慢走', m: 1, kind: 'life',
+      how: ['今天走路或上下台阶，一定扶稳栏杆、不提太重的东西。', '进出门留意脚下门槛和地垫，稳字当头。'],
+      feel: '腿脚每一步都踏实有底。',
+      stop: '膝盖打软发痛就别爬楼，先坐着歇着。'
+    },
+    sleep: {
+      n: '睡前半小时放下手机', m: 1, kind: 'life',
+      how: ['到点就把手机放远一点，调暗屋里灯光。', '可以冲个热水脚或闭眼养养神，明早尽量按固定点起床。'],
+      feel: '眼睛和脑子早早静下来，更容易睡踏实。',
+      stop: '躺床上半小时还睡不着别硬躺，起来坐会喝口温水再睡。'
+    },
+    chronic: {
+      n: '安静坐 5 分钟量一次血压', m: 1, kind: 'life',
+      how: ['找个稳当时候先坐着歇 5 分钟不说话，袖带和心脏齐平。', '量好后顺手记在软件的「记录」页里，晚饭尽量少油少盐。'],
+      feel: '心里有数，身子底盘稳得住。',
+      stop: '血压突然高过 180/120 或伴着头晕胸闷，先歇着复测并联系医生。'
+    }
+  };
+
+  const UNLOAD_TAGS = [
+    {
+      id: 'provider',
+      label: '撑家太累',
+      reply: '一家老小的账都压在你肩上，外人只看你稳不稳，很少有人问你累不累。今晚先别盘算明天了，接下来的 5 分钟，不算工作不算家，只算你自己的。',
+      action: 'breath'
+    },
+    {
+      id: 'work',
+      label: '工作憋屈',
+      reply: '到了这个年纪，很多话为了饭碗和体面都得往肚子里咽。憋久了伤的是自己的身子，吐出来这一口气，没必要拿别人的烂事惩罚今晚的自己。',
+      action: 'breath'
+    },
+    {
+      id: 'silent',
+      label: '家里没法说',
+      reply: '满屋子都是最亲的人，话到嘴边却怕让他们担心、或者说了也只会多添几句唠叨，这种“热闹里的孤单”最磨人。这里不评判、不外传，想静静就在这歇会儿。',
+      action: 'metime'
+    },
+    {
+      id: 'body',
+      label: '怕自己倒下',
+      reply: '腰沉、血压飘、精力大不如前，你是顶梁柱，最怕的不是吃苦，是自己先垮了。越是这时候，越要把“保住自己”当成头等大事——睡稳一觉、松 2 分钟肩，就是给全家守底线。',
+      action: 'breath'
+    },
+    {
+      id: 'numb',
+      label: '啥都提不起劲',
+      reply: '不是你变冷漠了，是发条拧得太久太紧，脑子为了省电把“高兴的开关”暂时关上了。不用逼自己立刻找什么大爱好，先从 5 分钟只归自己的发呆开始解冻。',
+      action: 'metime'
+    },
+    {
+      id: 'quiet',
+      label: '就想静静',
+      reply: '行，那就什么大道理都不听，什么任务也不做。把手机屏幕调暗，跟着喘两口匀气，或者直接开个 10 分钟放空倒计时，安安静静待一会儿。',
+      action: 'metime'
+    }
+  ];
+
+  const ME_TIME_IDEAS = [
+    { id: 'oldSong', title: '只听一首二十年前爱听的老歌', desc: '戴上耳机或调小声，闭眼听完这一首，不看新闻不回微信。', mins: 4 },
+    { id: 'carQuiet', title: '在楼下或窗边发 3 分钟呆', desc: '什么账都不算，看着窗外灯光或树影，把肩膀彻底放垂。', mins: 3 },
+    { id: 'hotTowel', title: '热毛巾敷 3 分钟眼睛和后颈', desc: '拧一条温热毛巾盖在眼眶或后脖子上，手机扣在旁边。', mins: 3 },
+    { id: 'slowWalk', title: '下楼绕小区慢走 5 分钟不看屏', desc: '手机塞兜里，吹吹晚风，走一条平时没怎么走的小路。', mins: 5 },
+    { id: 'warmTea', title: '认真喝完一杯温茶或白水', desc: '不配手机，只感受水温从喉咙落到胃里，给自己一个停顿。', mins: 3 },
+    { id: 'oneGood', title: '记下一件今天“至少没更糟”的小事', desc: '哪怕只是午饭还算热乎、下班没堵太久，提醒自己日子不全是灰的。', mins: 2 }
+  ];
+
+  const COMFORT_KITS = [
+    {
+      id: 'providerPressure',
+      stage: 'midlife',
+      tag: '扛家太累不敢倒',
+      title: '一家全靠我撑着，怕出错、更怕身体先垮',
+      suggestBreath: true,
+      suggestPhoneTimer: false,
+      listen: '房贷、学费、家里老小的花销都在肩上，工作里受了委屈也不敢轻易翻脸。越觉得自己“不能倒”，心里越像绷满的弓，夜里脑子一闭眼就在算账。',
+      reframe: '参照 WHO 压力管理指引：把未来五年的担忧全扛在今晚一个人身上，脑子只会过载。真正的顶梁柱不是“铁打的不休息”，而是把“保住这副身子骨”算进家庭头等预算里——你稳住了，家才稳得住。',
+      steps: [
+        '把今晚脑子里乱转的担子挑出最重要的一件写下来，其余的直接划一条线告诉自己：“今晚九点以后不再处理明天的事”。',
+        '先给身体松绑：做 2 分钟慢呼吸，把紧咬的牙关、耸着的肩膀和皱着的眉头挨个放下来。',
+        '每年按时做一次基础体检、有空测测血压；把“每天留 10 分钟活动或放空”当成给全家买的最值当的保险。'
+      ],
+      mantra: '今晚只扛今晚的事，稳住自己就是稳住家。',
+      whenHelp: '如果长期觉得胸口压得慌、失眠超过两周，或者冒出“撑不下去想消失”的念头，这不是软弱，请一定找医生或拨打 12356 聊聊。',
+      sourceTag: '参考：WHO《压力之下，择要事为之》、英国 NHS 成人压力管理指引。'
+    },
+    {
+      id: 'noOneToTalk',
+      stage: 'midlife',
+      tag: '回家没人能谈心',
+      title: '满屋子都是家人，心里话却一句也说不出口',
+      suggestBreath: false,
+      suggestPhoneTimer: false,
+      listen: '回到家不是怕说了让媳妇跟着愁、就是怕在孩子面前露怯，久而久之话越来越少；宁愿在楼下车里多坐十分钟发呆，也不想马上推门。',
+      reframe: '很多 50 岁上下扛家的人都有这种“热闹里的孤单”。你不需要把所有委屈咽进肚子里硬消化——哪怕家里一时不好开口，也值得拥有一个不被评判、不用装坚强的安全角落。',
+      steps: [
+        '心里发堵时，先在今日页的「卸担树洞」里敲两句实话，想留就存本机、不想留直接撕掉，别把闷气攒成内伤。',
+        '偶尔跟家里只说一句最轻的真话（比如“今天真累，我想安静歇半小时”），不用倾倒全部烦恼，也能减少彼此的隔阂。',
+        '翻翻通讯录，给一个多年不见但靠谱的老同学或老哥们发句“最近怎么样”，成年人的松弛有时就靠一句不谈利益的闲聊。'
+      ],
+      mantra: '不必时刻装铁人，闷气吐出来才不伤身。',
+      whenHelp: '如果长期觉得和所有人都隔着一堵墙、对生活彻底麻木，建议找心理门诊或拨打免费保密的 12356 心理援助热线。',
+      sourceTag: '参考：中国疾控中心心理健康科普、WHO 压力自助与社会支持指引。'
+    },
+    {
+      id: 'lostInterest',
+      stage: 'midlife',
+      tag: '啥都提不起劲',
+      title: '没时间娱乐，慢慢连以前喜欢的事都没兴趣了',
+      suggestBreath: false,
+      suggestPhoneTimer: true,
+      listen: '不抽烟不喝酒不打牌，日子像上了发条的机器：挣钱、睡觉、再挣钱。偶尔闲下来几分钟，居然不知道该干嘛，刷刷手机更空虚。',
+      reframe: '心理学里这叫“长期耗竭后的保护性关机”——精力被榨干时，大脑会自动关掉“兴致”来省电。英国 NHS 行为激活指引指出：兴趣不是等“有心情了”才来，而是先从每天抢回 5 分钟“不带目的的小事”慢慢捂热。',
+      steps: [
+        '别给自己定宏大爱好目标，先从今日页的「5 分钟微留白」里挑一件零门槛的事（比如听一首二十年前的老歌、热毛巾敷眼 3 分钟）。',
+        '给这 5 分钟立个边界：这会儿不回工作消息、不算家庭账，只做一件单纯让自己舒服点的小事。',
+        '周末试着一个人出门走半小时没走过的街，或者买一杯自己喜欢的茶，把“自己还是个活生生的人”的感觉一点点找回来。'
+      ],
+      mantra: '先抢回五分钟给自己，心里的火苗会慢慢回来。',
+      whenHelp: '如果连续两周以上对几乎所有事都毫无兴趣、早醒睡不着、体重或精力明显下滑，请去医院心理科或全科排查抑郁消耗状态。',
+      sourceTag: '参考：英国 NHS《Every Mind Matters》行为激活指引、WHO 心理健康科普。'
+    },
+    {
+      id: 'sleepless',
+      stage: 'both',
+      tag: '半夜睡不着',
+      title: '夜里醒了睡不着，脑子乱转越躺越急',
+      suggestBreath: true,
+      suggestPhoneTimer: false,
+      listen: '半夜两三点突然醒了，翻来覆去睡不着，脑子里全是烦心事，越看表算“只剩几小时了”心里越发急、越清醒。',
+      reframe: '压力大或年纪渐长后觉变浅都很常见。世卫和睡眠指南都讲过，就算没睡沉，安安静静闭眼躺着养神，心脏和筋骨一样在休息；真正让人累的，往往是“睡不着好烦”的那股急劲儿。',
+      steps: [
+        '先把手机和亮屏闹钟扣过去，千万别每隔十来分钟看一眼几点了。',
+        '要是醒了超过半小时还心里烦，披件衣裳坐起来歇几分钟、喝两小口温水，有了困意再躺回被窝。',
+        '手轻轻放在肚子上，跟着做一轮 2 分钟慢呼吸，把注意力从表盘和烦心事拉回到肚子的一鼓一落上。'
+      ],
+      mantra: '闭眼养神也是睡，不盯钟表心不累。',
+      whenHelp: '如果连续几周都睡不好、白天头昏使不上劲，复诊时顺便告诉医生，千万别自己加量吃助眠药。',
+      sourceTag: '参考：英国 NHS 睡眠指引、WHO《压力之下，择要事为之》着陆练习。'
+    },
+    {
+      id: 'overwork',
+      stage: 'senior',
+      tag: '闲不住怕没用',
+      title: '总想找活干、怕闲着，累了也不肯歇',
+      suggestBreath: false,
+      suggestPhoneTimer: false,
+      listen: '劳碌了大半辈子，一停下来没活干就心里发空、怕被人说“没用了”，于是总找些擦擦洗洗、搬拿重物的活填满，腰酸腿疼了还硬撑着不停手。',
+      reframe: '参考英国 NHS 退休心态指引：人的分量从来不是靠“一刻不停干活”换来的。把身子骨养稳当、少摔跤少生病、把日子过舒心，本身就是给全家帮了大忙。休息不是偷懒，是给身体加满油。',
+      steps: [
+        '给干家务定个规矩：“干 25 分钟歇 5 分钟”，到点就坐下来喘口气、喝口温水，绝不一口气连轴转。',
+        '每天特意给自己派一项“正经休息任务”（比如靠着椅背闭眼养神 10 分钟、晒太阳听段戏），做完也算干成一件大事。',
+        '腰酸、腿发沉或有点喘就马上喊停，心里大方告诉自己“今天干到这儿够棒了”，重活留给明天或请家人搭把手。'
+      ],
+      mantra: '歇好也是干正事，身子稳当最值钱。',
+      whenHelp: '要是总觉得自己没价值、一闲下来就坐立难安或整夜睡不着，多跟家人或老友聊聊，也可以拨打 12356。',
+      sourceTag: '参考：英国 NHS《Every Mind Matters》退休心理与 CBT 认知松绑指引。'
+    },
+    {
+      id: 'shortVideo',
+      stage: 'both',
+      tag: '刷手机停不下来',
+      title: '晚上越刷越停不下，越看眼睛越干越难睡',
+      suggestBreath: false,
+      suggestPhoneTimer: true,
+      listen: '白天太累或屋里太静，刷刷手机觉得能放空，不知不觉一条接一条滑到半夜；有时刷到吓人的大病视频越看越慌，眼睛发干脖子僵，睡得更浅。',
+      reframe: '短视频专门挑最抓人的画面一条接一条推给你，刷久了停不下来不是定力差，是算法故意这么设计的。晚上亮屏幕还会骗大脑“天还亮着”，把本来稀缺的深睡眠偷走。',
+      steps: [
+        '点下面按钮设一个 20 分钟「护眼闹钟」，铃响了就立刻扣下手机，起身喝口水看看窗外远处。',
+        '晚上睡前 1 小时把手机放到够不着的桌上充电，改听闭着眼也能听的音乐、播客、评书或白噪音。',
+        '凡是说“包治百病”“别吃医院药改买这个”的视频，马上划走，不信、不买、不转发；拿不准的只信公立医院医生。'
+      ],
+      mantra: '手机解闷不贪多，到点放下护眼窝。',
+      whenHelp: '如果刷手机已经明显耽误吃饭睡觉、常冲动下单高价保健品，或身体真有不舒服，请及时去医院挂号查清楚。',
+      sourceTag: '参考：英国 NHS 睡眠屏幕指引、WHO《压力之下，择要事为之》解套练习。'
+    },
+    {
+      id: 'bpWorry',
+      stage: 'both',
+      tag: '血压或体检发慌',
+      title: '量血压数字高一点或看体检单箭头，心里发慌',
+      suggestBreath: true,
+      suggestPhoneTimer: false,
+      listen: '刚量出血压偏高一点，或者体检单上脂肪肝、血脂、血糖、血压标了箭头，心一下子就揪起来，越想越怕自己倒下，忍不住连着查手机吓自己。',
+      reframe: '血压和不少指标本来就有波动。刚忙完、昨夜没睡踏实、心里一紧张，数字都会往上跳；世卫解套法提醒我们，别跟着“吓自己的念头”乱跑，看一两周平稳时的趋势、带上记录去问医生才作数。',
+      steps: [
+        '先把血压计放一边，靠着椅背双脚踏实踩地，静坐 5 到 10 分钟、慢慢把气吐匀。',
+        '等心平气和了再安静重测一次，记进「记录」页里，复诊带 30 天趋势汇总给医生看比单次数字有用得多。',
+        '别自己拿手机搜病名越看越吓唬自己，把拿不准的问题记在纸条上，下次复查当面问医生。'
+      ],
+      mantra: '数字上下会波动，静坐趋势更准头。',
+      whenHelp: '如果安静歇着复测后高压仍到 180 或低压到 120 以上，或伴着头晕、胸闷、看东西模糊，立刻就医或拨打 120。',
+      sourceTag: '参考：国家卫健委高血压随访建议、WHO《压力之下，择要事为之》解套练习。'
+    },
+    {
+      id: 'burden',
+      stage: 'senior',
+      tag: '怕给孩子添麻烦',
+      title: '觉得自己年纪大了，怕给孩子添麻烦',
+      suggestBreath: false,
+      suggestPhoneTimer: false,
+      listen: '身上哪儿不舒服、心里有事常自己憋着，总想着孩子上班带娃够累了，怕多说两句成了孩子的负担。',
+      reframe: '您操劳大半辈子护着这个家，现在放慢步子需要照应再自然不过。其实把每天吃睡稳住、有小毛病早点让孩子知道，恰恰是帮孩子省最大的心，免得小事拖成大事让全家慌神。',
+      steps: [
+        '今天顺手完成一件照顾自己的小事，在心里大方夸自己一句“我把自个儿顾得挺妥当”。',
+        '去「记录」页把「本周健康小报」复制发给孩子，不用多啰嗦，一句报平安孩子就踏实。',
+        '想想自己依然擅长的拿手事，比如做一道家常菜、提醒家人天气添衣，您的牵挂和经验一直是家里的主心骨。'
+      ],
+      mantra: '顾好自己最省心，小事早说是一家人。',
+      whenHelp: '要是连续两周总觉得“活着没意思”“自己是累赘”，这是情绪生病了，请一定告诉家人或拨打全国心理援助热线 12356。',
+      sourceTag: '参考：中国疾控中心《老年心理健康科普》、英国 NHS 老年自助指引。'
+    },
+    {
+      id: 'lonely',
+      stage: 'senior',
+      tag: '屋里冷清孤单',
+      title: '家里冷清、孩子忙，心里空落落',
+      suggestBreath: false,
+      suggestPhoneTimer: false,
+      listen: '忙完一顿饭坐下，屋里静得听得见钟表走，翻翻手机又怕打扰孩子干活，心里一下子空落落的。',
+      reframe: '孩子在外面奔波顾不上天天聊天，不代表不惦记您。人天生都需要人声和烟火气，觉得冷清想找人说说话再正常不过，不用憋着硬忍。',
+      steps: [
+        '打开一段爱听的戏曲、评书或广播，让屋子里先有暖呼呼的人声陪着。',
+        '主动挑个想起就会笑的人，发一句短语音，或者拍张窗外花草、中午饭菜发过去搭句话。',
+        '天气好时下楼晒 5 分钟太阳，和楼下熟面孔点个头、拉几句家常，心气儿马上亮一截。'
+      ],
+      mantra: '想聊就发一句话，出门见光心不慌。',
+      whenHelp: '如果长时间不想见人、对以前喜欢的事都提不起劲，建议找社区医生聊聊，或拨打 12356 找人陪您说说话。',
+      sourceTag: '参考：中国疾控中心《老年心理健康科普》、英国 NHS 行为激活建议。'
+    },
+    {
+      id: 'irritable',
+      stage: 'both',
+      tag: '莫名心烦发堵',
+      title: '心烦、胸口发堵、一点就想发火',
+      suggestBreath: true,
+      suggestPhoneTimer: false,
+      listen: '有时也没发生啥大事，可就是心里发躁、胸口闷闷的，一点小事就想急眼，事后又后悔觉得没必要、心里更堵。',
+      reframe: '没睡踏实、憋屈太久或者压力顶到嗓子眼，都会让情绪涨满。先用世卫组织「着陆」小练习把脑子从烦躁风暴里拽回当下，就像给高压锅慢慢放气。',
+      steps: [
+        '立刻做一次「着陆」：双脚稳稳踩实地板，看看身边 3 样东西、摸摸椅背的凉热、听听窗外有什么声，换个房间开窗透气并用温水洗把脸。',
+        '坐下来跟着做一轮 2 分钟慢呼吸，重点把吐气拉长，就像轻轻吹凉一碗热汤。',
+        '把心里别扭的事在树洞里敲两句撕掉，或者跟靠谱老友吐吐槽，把那股闷气放出去。'
+      ],
+      mantra: '脚踩实地慢吐气，烦躁一来先放一放。',
+      whenHelp: '如果胸口发堵同时觉得发紧、压榨痛、出冷汗或喘不上气，请立刻停下打 120；若只是持续烦躁睡不好，可联系医生或拨打 12356。',
+      sourceTag: '参考：WHO《压力之下，择要事为之》着陆练习、世卫危机支持资料。'
+    }
+  ];
+
+  const MIDLIFE_GUIDES = [
+    {
+      id: 'checkupArrows',
+      tag: '体检箭头怎么看',
+      title: '50 岁体检一堆箭头：哪些要立刻管，哪些别瞎吓自己？',
+      listen: '拿到体检单看到“血压临界、轻度脂肪肝、血脂偏高、结节”几个字，心里咯噔一下，又不敢细看又忍不住上网乱搜。',
+      groups: [
+        ['先盯紧四条大底线', '血压（安静反复 ≥140/90）、空腹血糖、血脂低密度脂蛋白、心电图/颈动脉斑块——这几项管好了，就能挡住大半中年大病风险。'],
+        ['轻度脂肪肝和临界指标', '往往是“熬夜 + 久坐 + 晚饭偏油”发出的黄牌警告，不是绝症；减腰围、晚饭少一口油饭、每周快走几次，很多人半年就能往回拉。']
+      ],
+      steps: [
+        '把近两年的体检报告拍照存一个相册，挂一次三甲医院全科或内科号，让医生 5 分钟帮你划出真正要复查的重点。',
+        '有血压临界的人，连续一周早晚静坐测血压记在「记录」页里，比体检当天紧张测的那一次准得多。',
+        '拒绝网上“偏方降脂/消结节”，按医生建议定期复查（3 个月或半年）才最省钱稳妥。'
+      ],
+      mantra: '体检箭头是提醒不是判刑，抓大放小按期复查。',
+      whenHelp: '如果报告明确写着“建议尽快专科就诊”或指标显著异常，别拖着“等忙完这阵”，这周就去挂号。',
+      sourceTag: '参考：国家卫健委《成人高血压/高脂血症食养指南》、公立医院全科随访常识。'
+    },
+    {
+      id: 'sedentaryCare',
+      tag: '久坐熬夜护底盘',
+      title: '工作停不下来时，怎么用最小代价护住心、肝、腰？',
+      listen: '明知道熬夜、久坐、应酬不好，可一家人要吃饭，很多时候身不由己。既然没法辞职退休，就得学会“低成本止损”。',
+      groups: [
+        ['护腰颈：打断连续久坐', '连续坐着或开车超过 45 分钟，腰椎压力成倍涨；哪怕只站起来接杯水、耸肩松颈 30 秒，效果远好过周末猛练两小时。'],
+        ['护心肝：守住晚饭与睡前 1 小时', '熬夜最伤的是“累了一天还要重油夜宵 + 刷屏到两点”；晚饭七分饱、少喝闷酒、少吃高盐外卖，身体回血快得多。']
+      ],
+      steps: [
+        '电脑旁或车里备个温水杯，喝完就起身接水，顺带把久坐打断。',
+        '实在睡得晚时，哪怕只比昨天早放下手机 20 分钟，也算给明天的心脏减负。',
+        '每周挑 3 天，下班提前一站下车或晚饭后快慢走 10 分钟，不花钱不占地，降压解乏最实在。'
+      ],
+      mantra: '打断久坐省副腰，晚饭七分护心肝。',
+      whenHelp: '如果长期晨起头重、白天极度嗜睡打鼾憋气，或下肢莫名浮肿，建议查查血压、血糖和睡眠呼吸问题。',
+      sourceTag: '参考：WHO《身体活动》减少久坐指引、全国爱卫办《睡眠健康核心信息》。'
+    },
+    {
+      id: 'heartRedline',
+      tag: '胸背痛别硬扛',
+      title: '扛家男人最容易犯的错：把保命信号当“累着了/胃疼”',
+      listen: '50 岁上下的人最习惯硬扛，胸口闷一下、后背扯着疼、突然冒冷汗，总想着“忍忍睡一觉就好了”，很多悲剧就误在“再忍忍”。',
+      groups: [
+        ['心梗常见伪装信号', '不只是胸口像压石头一样闷痛，有时表现为突然的牙床酸、左肩背发紧、上腹闷像胃疼，伴着出冷汗、恶心或喘不上气。'],
+        ['脑卒中“120”口诀', '1 看一张脸不对称口角歪；2 查两只胳膊单侧无力；0（聆）听说话大舌头不清——只要中一条，立刻打 120。']
+      ],
+      steps: [
+        '出现上述任何可疑闷痛且持续超过 5 分钟，立刻停下手里的活坐下或平躺，绝不自己开车去医院。',
+        '第一时间告诉身边人并拨打 120，让救护车来——比自己打车硬扛安全十倍。',
+        '就算症状十几分钟后自己缓过来了，当天也必须去急诊查心电图和心肌指标，别心存侥幸。'
+      ],
+      mantra: '胸闷冷汗别硬撑，不自己开车立刻打 120。',
+      whenHelp: '宁可去急诊虚惊一场，也别把一家人的顶梁柱赌在“忍一忍”上。',
+      sourceTag: '参考：国家卫健委心脑血管急救科普、中华医学会急诊提示。'
+    }
+  ];
+
+  const HOME_GUIDES = [
+    {
+      id: 'leftovers',
+      tag: '剩饭菜怎么留',
+      title: '不同剩饭菜怎么留，才不吃坏肚子？',
+      listen: '节俭了一辈子，剩饭菜倒了实在心疼；其实不是所有剩菜都不能吃，关键是分清哪样能留、什么时候放冰箱、吃前热透。',
+      groups: [
+        ['绿叶青菜', '尽量当顿吃完；如果实在剩了，不烫手就立刻加盖放冰箱，第二天彻底热透吃完，在桌上常温放久了就别吃了。'],
+        ['凉拌菜、海鲜、泡发木耳/银耳', '最容易长细菌或产生毒素，现做现吃别留隔夜；泡发的木耳银耳放过夜千万别吃。'],
+        ['炖肉、红烧菜、土豆胡萝卜等根茎菜', '相对耐放；不烫手就分装进干净密封盒，出锅 2 小时内（夏天 1 小时内）放进冰箱冷藏，1～2 天内吃完。'],
+        ['剩米饭、面食', '别闷在常温电饭煲里捂一整夜，2 小时内密封冷藏；吃前彻底蒸热或煮透，一闻发酸发黏马上倒掉。']
+      ],
+      steps: [
+        '做饭时绿叶菜和凉菜少抓一把，宁可少剩也不硬塞。',
+        '菜不烫手了就加盖密封放进冰箱（生肉和熟菜分开一层放），室温别放超过 2 小时。',
+        '吃多少热多少，一定要热到中心滚烫冒泡（70℃ 以上），且尽量只热这一次、不反复端出来再回冰箱。'
+      ],
+      mantra: '宁少炒一口，不吃隔夜凉；两小时进冰箱，热透只一回。',
+      whenHelp: '省几块钱吃坏肚子引起上吐下泻、脱水，对老人风险很大；一旦拉肚子、发烧或头晕没力气，赶紧去医院补水看大夫。',
+      sourceTag: '参考：WHO《食品安全五大要点》、国家食品安全风险评估中心科普。'
+    },
+    {
+      id: 'petHygiene',
+      tag: '摸完小猫先洗手',
+      title: '撸完小猫小狗，先洗手再去忙别的',
+      listen: '小猫毛茸茸又爱自己舔毛，看着干干净净，摸完喂完顺手拿水果吃、揉眼睛或者切菜做饭，一不留神就忘了洗手。',
+      groups: [
+        ['看不见的隐患', '猫毛、猫爪和猫砂盆里可能沾着弓形虫、猫抓病菌和寄生虫卵，光拍拍手根本拍不掉。'],
+        ['防病从口入', '摸完猫直接抓东西吃、揉眼睛或者抱小孙子，最容易把病菌带进嘴里和眼睛里。']
+      ],
+      steps: [
+        '只要摸过猫（特别是小区流浪猫）、碰过猫碗或清过猫砂，立刻用流动清水加肥皂认真搓洗满 20 秒（手背、指缝、指甲缝都搓到），再去拿东西吃或做饭。',
+        '尽量不让猫跳上饭桌和灶台，别让它舔身上破皮的小伤口；清猫砂戴上手套，每天清理并洗净双手。',
+        '在小区喂流浪猫时放好食盆退后两步看着它吃，别硬抱硬摸，避免突然受惊抓伤或咬伤。'
+      ],
+      mantra: '爱猫不忘勤洗手，流动肥皂二十秒。',
+      whenHelp: '万一被猫抓破皮或咬出血，立刻用肥皂水和流动清水交替冲洗伤口至少 15 分钟，并尽快去医院看要不要打疫苗。',
+      sourceTag: '参考：美国 CDC《Healthy Pets, Healthy People》宠物卫生指南。'
+    },
+    {
+      id: 'highDrop',
+      tag: '窗台与高空安全',
+      title: '窗台杂物往里挪，绝不往窗外扔东西',
+      listen: '住在楼上，有时候顺手把果皮、纸团、烟头抖出窗外，或者把花盆、水壶、拖把摆在阳台护栏外沿，觉得“又轻又稳没事”，其实最容易出大事。',
+      groups: [
+        ['高空落物威力惊人', '哪怕一个小鸡蛋、半块果皮或小石子从几层楼掉下去，砸到人都能伤得很重甚至要命。'],
+        ['护栏杂物与法律责任', '窗台护栏外的花盆、拖把被大风刮下去砸伤邻居或车，不仅内疚一辈子，按国家《民法典》还要赔大钱甚至担刑责。']
+      ],
+      steps: [
+        '在阳台门边、窗边放个带盖小垃圾桶，果皮纸巾烟头顺手丢进桶里，彻底改掉抖抹布往外甩或顺手扔窗外的习惯。',
+        '今天花 1 分钟检查一下：把摆在护栏外沿、窗台外侧的花盆、水壶、鞋垫、拖把统统挪回屋里或护栏内侧放稳。',
+        '每次预报刮大风、下大雨前，顺手巡视一遍窗台并把衣架钩牢。'
+      ],
+      mantra: '窗台杂物往里收，绝不顺手往外丢；护人平安护自家。',
+      whenHelp: '如果发现空调外机铁架生锈松动、老纱窗晃悠，千万别自己探出窗外去拧，一定联系物业或子女请专业师傅来修。',
+      sourceTag: '参考：国家《民法典》第 1254 条及公共高空坠物安全科普。'
+    }
+  ];
+
+  function classify({ emergency, needsReview, recentProcedure, knownLimits }) {
+    if (emergency === true) return 'urgent';
+    if (needsReview === true || (recentProcedure && !knownLimits)) return 'review';
+    return emergency === false && needsReview === false ? 'low' : 'pending';
+  }
+
+  function profileRisk(s) {
+    const p = s?.profile || {};
+    if (Array.isArray(p.focuses) && p.focuses.includes('back')) {
+      if (p.backNerve === '会阴麻木、排尿排便失控或困难、双腿迅速无力') return 'urgent';
+      if (p.backNerve && p.backNerve !== '均无') return 'review';
+      if (p.backStage && p.backStage !== '稳定且已明确可活动范围') return 'review';
+    }
+    if (p.history === '近期住院或手术' && !p.familiar) return 'review';
+    return null;
+  }
+
+  function level(s, day) {
+    if (s?.check?.day === day && s.check.level === 'crisis') return 'crisis';
+    if (s?.check?.day === day && s.check.level === 'urgent') return 'urgent';
+    const pRisk = profileRisk(s);
+    if (pRisk === 'urgent') return 'urgent';
+    if (s?.check?.day === day && s.check.level === 'review') return 'review';
+    if (pRisk === 'review') return 'review';
+    if (!s?.check || s.check.day !== day) return 'pending';
+    if (s.check.level === 'rest') return 'rest';
+    return s.check.level === 'low' ? 'low' : 'pending';
+  }
+
+  function isMidlife(s) {
+    return (s?.profile?.stage || 'senior') === 'midlife';
+  }
+
+  function countRecentLowMoodDays(s, day) {
+    const daily = s?.daily || {};
+    let count = 0;
+    const base = new Date(day + 'T12:00:00');
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(base);
+      d.setDate(d.getDate() - i);
+      const key = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+      const m = daily[key]?.mood;
+      if (m === '有点闷或烦' || m === '心里难受' || m === '累了或压力大') count++;
+    }
+    return count;
+  }
+
+  function pickRecommendedKit(s, day, { sleepBad, focuses, lastTired }) {
+    const daily = s?.daily?.[day] || {};
+    const p = s?.profile || {};
+    const mid = isMidlife(s);
+    if (sleepBad) return 'sleepless';
+    const bpList = Array.isArray(s?.body) ? s.body.filter(x => Number.isFinite(x.sys) && Number.isFinite(x.dia)) : [];
+    const latestBp = bpList.at(-1);
+    if (latestBp && (latestBp.sys >= 140 || latestBp.dia >= 90)) return 'bpWorry';
+    if (mid) {
+      if (daily.mood === '累了或压力大') return 'providerPressure';
+      if (daily.mood === '心里难受') return 'noOneToTalk';
+      if (daily.mood === '有点闷或烦') return 'irritable';
+      if (lastTired || daily.energy === '需要多休息') return 'providerPressure';
+      if (focuses.includes('stress')) return 'lostInterest';
+      if (focuses.includes('chronic')) return 'bpWorry';
+      if (focuses.includes('sleep')) return 'shortVideo';
+      return 'lostInterest';
+    }
+    if (lastTired || (daily.energy === '需要多休息' && Array.isArray(daily.areas) && daily.areas.length > 0)) return 'overwork';
+    if (daily.mood === '心里难受') return 'irritable';
+    if (daily.mood === '有点闷或烦' || daily.mood === '累了或压力大') return 'lonely';
+    if (p.social === '希望多些联系') return 'lonely';
+    if (focuses.includes('chronic')) return 'bpWorry';
+    if (focuses.includes('sleep')) return 'shortVideo';
+    return 'sleepless';
+  }
+
+  function evaluate(s, day) {
+    const lv = level(s, day);
+    const p = s?.profile || {};
+    const mid = isMidlife(s);
+    const daily = s?.daily?.[day] || {};
+    const focuses = Array.isArray(p.focuses) ? p.focuses : [];
+    const lastSleep = Array.isArray(s?.sleep) ? s.sleep.findLast(x => x.d === day) : null;
+    const sleepBad = (lastSleep?.quality || daily.sleep) === '睡不好';
+    const lastTired = Array.isArray(s?.log) && s.log.at(-1)?.feel === '有点累';
+    const lowMoodDays = countRecentLowMoodDays(s, day);
+    const moodDistressed = daily.mood === '心里难受' || p.moodLong === '持续两周或明显影响生活' || lowMoodDays >= 3;
+    const moodLow = daily.mood === '有点闷或烦' || daily.mood === '心里难受' || daily.mood === '累了或压力大';
+
+    let moodTier = 'normal';
+    let supportNote = '';
+    if (moodDistressed) {
+      moodTier = 'high';
+      supportNote = mid
+        ? '压力和消耗攒久了，情绪也会像腰肌劳损一样发沉。如果连续两周都提不起劲、失眠或胸口发堵，找全科/心理医生或打免费保密的 12356 聊聊，是把底盘稳住的务实做法，不用硬扛。'
+        : '情绪就像感冒发烧一样也会生病。如果您连续好多天高兴不起来、睡不好、对啥都没兴趣，找医生或拨打 12356 聊聊是很正常、很勇敢的事，不用觉得不好意思。';
+    } else if (moodLow) {
+      moodTier = 'care';
+      supportNote = mid
+        ? '今天累了或压力偏大，别再给自己加新指标。先在下面卸担树洞吐口气，或者跟着做 2 分钟慢呼吸，把紧绷的肩膀放下来。'
+        : '今天心里有点闷或难受，咱不跟身体硬较劲。先歇口气，试试做一轮「2 分钟慢呼吸」，或者给信任的老友、孩子说说话。';
+    } else if (focuses.includes('mood') || focuses.includes('stress') || p.social === '希望多些联系') {
+      moodTier = 'warm';
+      supportNote = mid
+        ? '忙完一天，记得至少留 5 分钟完全归自己——不看消息、不算账，歇口气再接着走。'
+        : '今天记得也照顾一下自己的好心情，晒晒太阳或跟亲友问个好都很管用。';
+    }
+
+    if (lv !== 'low') {
+      const isRest = lv === 'rest';
+      return {
+        level: lv,
+        stage: mid ? 'midlife' : 'senior',
+        moves: [],
+        mindTasks: isRest ? [MIND_TASKS[0]] : [],
+        lifeTasks: [],
+        reasons: isRest ? [mid ? '今天选了休息，不安排运动，把时间留给喘口气和放空。' : '您今天选了好好休息，今天只留舒心不催您锻炼。'] : [],
+        totalMinutes: 0,
+        moodTier,
+        supportNote,
+        recommendedKitId: isRest ? pickRecommendedKit(s, day, { sleepBad, focuses, lastTired }) : null,
+        sources: SOURCES,
+        sourceDate: SOURCE_DATE
+      };
+    }
+
+    const reasons = [];
+    const lightMode = s.mode?.day === day && s.mode.light;
+
+    // 1. 判定坐姿要求与理由
+    let seatedOnly = false;
+    if (daily.ability === '只适合坐姿') {
+      seatedOnly = true;
+      reasons.push('今天选了只适合坐着动一动，全部安排稳当的坐姿动作。');
+    } else if (p.mobility && p.mobility !== '独立行走') {
+      seatedOnly = true;
+      reasons.push('平时走路需要扶着或坐着更稳当，所以安排全坐姿动作，安全第一。');
+    } else if (p.fall && p.fall !== '没有') {
+      seatedOnly = true;
+      reasons.push('档案里记着近一年摔倒过，为了防滑防跌，只安排坐姿动作。');
+    } else if (p.meds === '可能影响平衡或血糖') {
+      seatedOnly = true;
+      reasons.push('用药可能影响平衡或血糖，全部换成坐稳就能做的动作。');
+    } else if (p.chronic === '有稳定慢性病' && !p.familiar) {
+      seatedOnly = true;
+      reasons.push('慢性病的活动范围还没彻底核清，先稳妥安排坐姿动作。');
+    } else if (focuses.includes('knee') && p.style !== 'walk') {
+      seatedOnly = true;
+      reasons.push('勾选了“护膝稳步”，今天重点安排坐姿动作，少给膝盖添负担。');
+    }
+
+    // 2. 判定时长减量与理由
+    let budget = Number(p.time) || 6;
+    if (![2, 4, 6, 10, 15].includes(budget)) budget = Math.min(15, Math.max(2, Math.round(budget)));
+    let capped = budget;
+
+    if (lightMode) {
+      capped = Math.min(capped, 2);
+      reasons.push('已切到「今日轻一点」，动作时间减到最多 2 分钟，不给自己添累。');
+    } else {
+      if (daily.energy === '需要多休息') {
+        capped = Math.min(capped, 4);
+        reasons.push('今天精力偏低想多歇会，不硬撑，把总时长降到最多 4 分钟。');
+      }
+      if (sleepBad) {
+        capped = Math.min(capped, 4);
+        reasons.push('昨晚没睡踏实，今天减点量（最多 4 分钟），动一动松松筋骨就好。');
+      }
+      if (moodLow) {
+        capped = Math.min(capped, 4);
+        reasons.push('今天心情偏沉或压力大，减少运动量，把时间和力气留给顺顺气、松松劲。');
+      }
+      if (lastTired) {
+        capped = Math.min(capped, 4);
+        reasons.push('上次练完觉得有点累，今天少安排一点，舒服解乏最重要。');
+      }
+      if (seatedOnly && capped > 6) {
+        capped = 6;
+      }
+    }
+
+    // 3. 部位与避开排除
+    const excluded = new Set(Array.isArray(p.avoid) ? p.avoid : []);
+    const activeAreas = Array.isArray(daily.areas) ? daily.areas : [];
+    const excludedLabels = [];
+    for (const areaKey of activeAreas) {
+      if (AREAS[areaKey]) excludedLabels.push(AREAS[areaKey].label);
+    }
+    if (excludedLabels.length) {
+      reasons.push('今天选了' + excludedLabels.join('、') + '，已自动避开拉扯这些部位的动作。');
+    }
+    if (focuses.includes('back')) {
+      reasons.push('因为重点护腰护背，已自动避开对腰部有压力的动作。');
+    }
+
+    const allowed = MOVES.filter(m => {
+      if (seatedOnly && !m.seated) return false;
+      if (excluded.has(m.n)) return false;
+      if (activeAreas.some(a => m.excludeOn.includes(a))) return false;
+      if (focuses.includes('back') && m.excludeOn.includes('back')) return false;
+      return true;
+    });
+
+    // 排序：心情差/高压优先扩胸/展背等舒缓动作；中年优先解乏实用动作；老年保持温和熟悉顺序
+    const sorted = [...allowed].sort((a, b) => {
+      if (moodLow) {
+        const ac = a.id === 'chest' ? 2 : (a.calmFriendly ? 1 : 0);
+        const bc = b.id === 'chest' ? 2 : (b.calmFriendly ? 1 : 0);
+        if (ac !== bc) return bc - ac;
+      }
+      if (mid) {
+        const am = a.midlifePriority ? 1 : 0;
+        const bm = b.midlifePriority ? 1 : 0;
+        if (am !== bm) return bm - am;
+      } else {
+        // 银发模式优先传统熟悉动作，不把 10 分钟快慢走排到最前面
+        const as = a.id === 'briskWalk' || a.id === 'wallPush' ? 0 : 1;
+        const bs = b.id === 'briskWalk' || b.id === 'wallPush' ? 0 : 1;
+        if (as !== bs) return bs - as;
+      }
+      const ap = a.style === p.style ? 1 : 0;
+      const bp = b.style === p.style ? 1 : 0;
+      return bp - ap;
+    });
+
+    const selectedMoves = [];
+    let leftBudget = capped;
+    for (const m of sorted) {
+      if (leftBudget <= 0) break;
+      // 10 分钟快慢走若预算不足 5 分钟不强拆成 2 分钟
+      if (m.id === 'briskWalk' && leftBudget < 5) continue;
+      const minutes = Math.min(m.m, leftBudget);
+      if (minutes < 1) continue;
+      selectedMoves.push({ ...m, m: minutes });
+      leftBudget -= minutes;
+      if (lightMode && selectedMoves.length >= 1) break;
+      if (selectedMoves.length >= 2) break;
+    }
+
+    if (!reasons.length && selectedMoves.length) {
+      reasons.push('今天状态和平常差不多，花 ' + selectedMoves.reduce((n, x) => n + x.m, 0) + ' 分钟松松筋骨、把气顺过来就好。');
+    }
+
+    // 4. 舒心小事（中年模式只保留 2 分钟慢呼吸，避免“听戏曲/晒太阳”违和感，其余留给专属微留白模块）
+    const mindList = [];
+    if (mid) {
+      mindList.push(MIND_TASKS[0]); // 2 分钟慢呼吸放松
+    } else {
+      if (moodLow || focuses.includes('mood') || moodTier === 'high' || (s.mode?.day === day && s.mode.breath)) {
+        mindList.push(MIND_TASKS[0]);
+      }
+      const daySeed = Number(day.slice(-2)) || 1;
+      const altMind = MIND_TASKS.filter(t => !mindList.some(x => x.id === t.id));
+      const pickAlt = altMind[daySeed % altMind.length];
+      if (pickAlt && !lightMode) mindList.push(pickAlt);
+      if (!mindList.length) mindList.push(MIND_TASKS[0]);
+    }
+
+    // 5. 按关注主题匹配的居家/日常小事（至多 2 件）
+    const lifeList = [];
+    for (const f of focuses) {
+      if (LIFE_TASKS[f] && lifeList.length < (lightMode ? 1 : 2)) {
+        lifeList.push(LIFE_TASKS[f]);
+      }
+    }
+    if (sleepBad && !lifeList.some(x => x.n === LIFE_TASKS.sleep.n) && lifeList.length < 2) {
+      lifeList.push(LIFE_TASKS.sleep);
+    }
+
+    return {
+      level: 'low',
+      stage: mid ? 'midlife' : 'senior',
+      moves: selectedMoves,
+      mindTasks: mindList,
+      lifeTasks: lifeList,
+      reasons: [...new Set(reasons)],
+      totalMinutes: selectedMoves.reduce((n, x) => n + x.m, 0),
+      moodTier,
+      supportNote,
+      recommendedKitId: pickRecommendedKit(s, day, { sleepBad, focuses, lastTired }),
+      sources: SOURCES,
+      sourceDate: SOURCE_DATE
+    };
+  }
+
+  return {
+    SOURCES,
+    SOURCE_DATE,
+    URGENT_SIGNS,
+    URGENT_HELP,
+    REVIEW_SIGNS,
+    CRISIS_HELP,
+    AREAS,
+    FOCUSES,
+    MOVES,
+    MIND_TASKS,
+    LIFE_TASKS,
+    UNLOAD_TAGS,
+    ME_TIME_IDEAS,
+    COMFORT_KITS,
+    HOME_GUIDES,
+    MIDLIFE_GUIDES,
+    classify,
+    profileRisk,
+    level,
+    evaluate
+  };
+})();
+
+</script>
+<script>
+/* ===== timers.js ===== */
+'use strict';
+const Timers = (() => {
+  const Voice = (() => {
+    function supported() {
+      return typeof globalThis.speechSynthesis === 'object' &&
+        globalThis.speechSynthesis !== null &&
+        typeof globalThis.SpeechSynthesisUtterance === 'function';
+    }
+
+    function stop() {
+      try {
+        if (supported()) globalThis.speechSynthesis.cancel();
+      } catch {}
+    }
+
+    function speak(text, enabled = true) {
+      if (!enabled || !text || !supported()) return false;
+      try {
+        stop();
+        const u = new globalThis.SpeechSynthesisUtterance(String(text));
+        u.lang = 'zh-CN';
+        u.rate = 0.88;
+        u.pitch = 1.0;
+        globalThis.speechSynthesis.speak(u);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    return { supported, speak, stop };
+  })();
+
+  function remaining(t, now = Date.now()) {
+    if (!t) return 0;
+    return Math.max(0, t.total - t.used - (t.started == null ? 0 : Math.max(0, now - t.started)));
+  }
+
+  function durationText(ms) {
+    const seconds = Math.ceil(Math.max(0, ms) / 1000);
+    return Math.floor(seconds / 60) + ' 分 ' + String(seconds % 60).padStart(2, '0') + ' 秒';
+  }
+
+  // 4 秒吸气 -> 2 秒停住 -> 6 秒吐气，12 秒为一轮
+  function breathPhase(elapsedMs) {
+    const sec = Math.floor(Math.max(0, elapsedMs) / 1000) % 12;
+    if (sec < 4) return { cls: 'inhale', label: '慢慢吸气', hint: '鼻子轻轻吸气，肚子鼓起来（' + (4 - sec) + '）' };
+    if (sec < 6) return { cls: 'hold', label: '轻轻停住', hint: '肩膀放平，心里默数两秒（' + (6 - sec) + '）' };
+    return { cls: 'exhale', label: '缓缓吐气', hint: '像吹凉热茶一样慢慢吐干净（' + (12 - sec) + '）' };
+  }
+
+  return { Voice, remaining, durationText, breathPhase };
+})();
+
+</script>
+<script>
+/* ===== report.js ===== */
+'use strict';
+const Report = (() => {
+  function shiftDay(baseDay, delta) {
+    const d = new Date(baseDay + 'T12:00:00');
+    d.setDate(d.getDate() + delta);
+    return Storage.ymd(d);
+  }
+
+  function sleepDurationMinutes(bed, wake) {
+    if (!bed || !wake || !bed.includes(':') || !wake.includes(':')) return null;
+    const [bh, bm] = bed.split(':').map(Number);
+    const [wh, wm] = wake.split(':').map(Number);
+    if (![bh, bm, wh, wm].every(Number.isFinite)) return null;
+    let diff = (wh * 60 + wm) - (bh * 60 + bm);
+    if (diff <= 0) diff += 24 * 60;
+    return diff;
+  }
+
+  function sleepDurationText(bed, wake) {
+    const mins = sleepDurationMinutes(bed, wake);
+    if (mins == null) return '';
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m ? `${h} 小时 ${m} 分` : `${h} 小时`;
+  }
+
+  function bpLevelText(sys, dia) {
+    if (!Number.isFinite(sys) || !Number.isFinite(dia)) return '';
+    if (sys >= 180 || dia >= 120) return '极高（建议静坐复测并尽快就医）';
+    if (sys >= 140 || dia >= 90) return '偏高（留意规律复测，复诊给医生看）';
+    if (sys >= 130 || dia >= 85) return '正常高值（少盐早睡，多留意趋势）';
+    return '平稳';
+  }
+
+  function weekSummary(state, today = Storage.ymd()) {
+    const startDay = shiftDay(today, -6);
+    const days = Array.from({ length: 7 }, (_, i) => {
+      const dayStr = shiftDay(today, -6 + i);
+      const dt = new Date(dayStr + 'T12:00:00');
+      const min = (state.log || [])
+        .filter(x => x.d === dayStr)
+        .reduce((sum, x) => sum + (Number(x.min) || 0), 0);
+      return {
+        dayStr,
+        weekLabel: '日一二三四五六'[dt.getDay()],
+        min
+      };
+    });
+
+    const inWeek = d => d >= startDay && d <= today;
+    const logs = (state.log || []).filter(x => inWeek(x.d));
+    const mindLogs = (state.mindLog || []).filter(x => inWeek(x.d));
+    const activeDays = new Set([
+      ...logs.map(x => x.d),
+      ...mindLogs.map(x => x.d)
+    ]).size;
+
+    // 计算温和连续打卡天数（今天或昨天算起）
+    const activeSet = new Set([
+      ...(state.log || []).map(x => x.d),
+      ...(state.mindLog || []).map(x => x.d)
+    ]);
+    let streak = 0;
+    let cursor = activeSet.has(today) ? today : shiftDay(today, -1);
+    while (activeSet.has(cursor)) {
+      streak++;
+      cursor = shiftDay(cursor, -1);
+    }
+
+    const totalMinutes = logs.reduce((n, x) => n + (Number(x.min) || 0), 0);
+
+    // 血压 / 体重 / 心率最新对比
+    const bpList = (state.body || []).filter(x => Number.isFinite(x.sys) && Number.isFinite(x.dia));
+    const weightList = (state.body || []).filter(x => Number.isFinite(x.w));
+    const hrList = (state.body || []).filter(x => Number.isFinite(x.hr));
+    const sleepWeek = (state.sleep || []).filter(x => inWeek(x.d));
+
+    let lowMoodDays = 0;
+    const moodHistory = [];
+    for (const d of days) {
+      const m = state.daily?.[d.dayStr]?.mood;
+      if (m) moodHistory.push({ d: d.dayStr, mood: m });
+      if (m === '有点闷或烦' || m === '心里难受' || m === '累了或压力大') lowMoodDays++;
+    }
+
+    return {
+      days,
+      maxMin: Math.max(20, ...days.map(x => x.min)),
+      moveCount: logs.length,
+      totalMinutes,
+      mindCount: mindLogs.length,
+      activeDays,
+      streak,
+      bpRecent: bpList.slice(-10),
+      bpLatest: bpList.at(-1) || null,
+      bpHighFlag: bpList.at(-1) ? (bpList.at(-1).sys >= 140 || bpList.at(-1).dia >= 90) : false,
+      weightLatest: weightList.at(-1) || null,
+      hrLatest: hrList.at(-1) || null,
+      sleepWeek,
+      lowMoodDays,
+      moodHistory
+    };
+  }
+
+  // 复诊给医生看的近 30 天客观汇总（绝不含任何私密树洞内容）
+  function buildDoctorSummary(state, today = Storage.ymd()) {
+    const start30 = shiftDay(today, -29);
+    const in30 = d => d >= start30 && d <= today;
+    const p = state.profile || {};
+    const bp30 = (state.body || []).filter(x => in30(x.d) && Number.isFinite(x.sys) && Number.isFinite(x.dia));
+    const w30 = (state.body || []).filter(x => in30(x.d) && Number.isFinite(x.w));
+    const hr30 = (state.body || []).filter(x => in30(x.d) && Number.isFinite(x.hr));
+    const sleep30 = (state.sleep || []).filter(x => in30(x.d));
+    const log30 = (state.log || []).filter(x => in30(x.d));
+
+    const areaCount = {};
+    for (const [d, val] of Object.entries(state.daily || {})) {
+      if (!in30(d)) continue;
+      for (const a of (val.areas || [])) {
+        areaCount[a] = (areaCount[a] || 0) + 1;
+      }
+    }
+
+    const lines = [
+      `【慢慢动 · 近 30 天居家自测汇总（供复诊参考，${start30} 至 ${today}）】`,
+      `基本信息：${p.age || '未填年龄段'}｜慢性病自述：${p.chronic || '未填'}｜用药平衡/血糖提示：${p.meds || '未填'}`
+    ];
+
+    if (bp30.length) {
+      const avgSys = Math.round(bp30.reduce((n, x) => n + x.sys, 0) / bp30.length);
+      const avgDia = Math.round(bp30.reduce((n, x) => n + x.dia, 0) / bp30.length);
+      const maxSys = Math.max(...bp30.map(x => x.sys));
+      const minSys = Math.min(...bp30.map(x => x.sys));
+      const maxDia = Math.max(...bp30.map(x => x.dia));
+      const minDia = Math.min(...bp30.map(x => x.dia));
+      const highCnt = bp30.filter(x => x.sys >= 140 || x.dia >= 90).length;
+      const latest = bp30.at(-1);
+      lines.push(`1. 家庭自测血压（共 ${bp30.length} 次）：均值 ${avgSys}/${avgDia} mmHg，范围高压 ${minSys}-${maxSys} / 低压 ${minDia}-${maxDia}；≥140/90 共 ${highCnt} 次；最近一次 ${latest.d.slice(5)} 为 ${latest.sys}/${latest.dia}。`);
+    } else {
+      lines.push('1. 家庭自测血压：近 30 天暂无记录。');
+    }
+
+    const bodyBits = [];
+    if (w30.length) {
+      const firstW = w30[0].w, lastW = w30.at(-1).w;
+      const delta = Math.round((lastW - firstW) * 10) / 10;
+      bodyBits.push(`体重最新 ${lastW} kg${w30.length >= 2 ? `（30 天变化 ${delta > 0 ? '+' : ''}${delta} kg）` : ''}`);
+    }
+    if (hr30.length) {
+      const avgHr = Math.round(hr30.reduce((n, x) => n + x.hr, 0) / hr30.length);
+      bodyBits.push(`静息心率均值 ${avgHr} 次/分（最近 ${hr30.at(-1).hr} 次/分）`);
+    }
+    lines.push(`2. 体重与心率：${bodyBits.length ? bodyBits.join('；') : '近 30 天暂无记录'}。`);
+
+    if (sleep30.length) {
+      const bad = sleep30.filter(x => x.quality === '睡不好').length;
+      const durs = sleep30.map(x => sleepDurationMinutes(x.bed, x.wake)).filter(x => x != null);
+      const avgDur = durs.length ? Math.round(durs.reduce((a, b) => a + b, 0) / durs.length) : null;
+      const avgText = avgDur != null ? `，平均约 ${Math.floor(avgDur / 60)} 小时 ${avgDur % 60} 分` : '';
+      lines.push(`3. 睡眠记录（共 ${sleep30.length} 晚）：自评睡不好 ${bad} 晚${avgText}。`);
+    } else {
+      lines.push('3. 睡眠记录：近 30 天暂无记录。');
+    }
+
+    const activeDays30 = new Set(log30.map(x => x.d)).size;
+    const totalMin30 = log30.reduce((n, x) => n + (Number(x.min) || 0), 0);
+    const areaMap = { hand: '手腕', shoulder: '颈肩', knee: '膝踝', back: '腰背' };
+    const topAreas = Object.entries(areaCount)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, c]) => `${areaMap[k] || k}(${c}天)`);
+    lines.push(`4. 活动与酸痛部位：近 30 天活动 ${activeDays30} 天（共 ${totalMin30} 分钟）${topAreas.length ? '；自述酸痛部位：' + topAreas.join('、') : ''}。`);
+    if (p.followDate) {
+      lines.push(`5. 约定复查日期：${p.followDate}。`);
+    }
+    lines.push('（注：本汇总仅含自测健康记录，不含任何私密随笔；仅供就诊沟通参考。）');
+    return lines.join('\n');
+  }
+
+  function buildFamilyNote(state, today = Storage.ymd()) {
+    const s = weekSummary(state, today);
+    const mid = (state.profile?.stage || 'senior') === 'midlife';
+    const lines = [
+      mid ? `【慢慢动 · 本周状态小结（${today}）】` : `【慢慢动 · 本周健康小报（${today}）】`,
+      `1. 活动与放松：这周照顾自己 ${s.activeDays} 天，动了 ${s.moveCount} 次（共 ${s.totalMinutes} 分钟），做了 ${s.mindCount} 件放松/生活小事。`
+    ];
+
+    if (s.bpLatest) {
+      lines.push(`2. 血压记录：最近一次 ${s.bpLatest.d.slice(5)} 量的是高压 ${s.bpLatest.sys} / 低压 ${s.bpLatest.dia}${s.bpHighFlag ? '（略偏高，按时再量一量）' : '（看着挺平稳）'}。`);
+    } else {
+      lines.push('2. 血压记录：这周还没记血压，方便时可以静坐 5 分钟量一次。');
+    }
+
+    if (s.sleepWeek.length) {
+      const bad = s.sleepWeek.filter(x => x.quality === '睡不好').length;
+      const latest = s.sleepWeek.at(-1);
+      const dur = sleepDurationText(latest.bed, latest.wake);
+      lines.push(`3. 睡眠情况：这周记了 ${s.sleepWeek.length} 晚，最近一晚 ${latest.bed} 睡、${latest.wake} 起${dur ? `（约 ${dur}）` : ''}，感觉${latest.quality}${bad >= 2 ? '，有几晚没睡太踏实' : ''}。`);
+    } else {
+      lines.push('3. 睡眠情况：最近还没记睡眠时间。');
+    }
+
+    if (mid) {
+      if (s.lowMoodDays >= 2) {
+        lines.push(`4. 精力与压力：这周有 ${s.lowMoodDays} 天偏累或压力偏大，周末尽量留点整块时间睡够觉、松一松。`);
+      } else if (s.moodHistory.length) {
+        lines.push('4. 精力与压力：这周整体节奏还算稳，继续每天给自己留几分钟放空和活动。');
+      } else {
+        lines.push('4. 精力与压力：每天点一下状态，方便看清自己的恢复节奏。');
+      }
+    } else {
+      if (s.lowMoodDays >= 2) {
+        lines.push(`4. 给家人的心情小贴士：这周有 ${s.lowMoodDays} 天长辈觉得心里有点闷或难受，周末有空多打个视频或语音陪聊几句呀。`);
+      } else if (s.moodHistory.length) {
+        lines.push('4. 心情近况：这周心情总体挺平稳，继续保持每天晒晒太阳、舒舒心。');
+      } else {
+        lines.push('4. 心情近况：记得天天去“今日”里点一点今天的心情。');
+      }
+    }
+
+    return lines.join('\n');
+  }
+
+  function praise(voice = '平实', kind = 'move') {
+    const bank = {
+      平实: {
+        move: '记下来了。今天肯花几分钟松松筋骨，就是替自己保底盘。',
+        mind: '记好了。这几分钟算给自己留的空，歇口气接着走。'
+      },
+      普通: {
+        move: '已记下这次活动。今天照顾好自己的身体了。',
+        mind: '已记下这件舒心小事。'
+      },
+      温暖: {
+        move: '太棒了！哪怕只动了几分钟，身体也在悄悄感谢您。歇口气喝口温水吧。',
+        mind: '真好，今天好好顺了顺心、照顾了自己，这就是最了不起的事。'
+      },
+      轻松幽默: {
+        move: '漂亮！今天的筋骨活动指标圆满完成，可以安心喝口热茶啦。',
+        mind: '放松小事打卡成功，精力账户又充进一格电！'
+      }
+    };
+    const pack = bank[voice] || bank['平实'];
+    return pack[kind === 'mind' ? 'mind' : 'move'];
+  }
+
+  return {
+    sleepDurationMinutes,
+    sleepDurationText,
+    bpLevelText,
+    weekSummary,
+    buildDoctorSummary,
+    buildFamilyNote,
+    praise
+  };
+})();
+
+</script>
+<script>
+/* ===== views.js ===== */
+'use strict';
+const Views = (() => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const card = (title, body, cls = '') =>
+    `<section class="card${cls ? ' ' + cls : ''}"><h2>${title}</h2>${body}</section>`;
+
+  const btn = (a, title, v = '', extraCls = '') =>
+    `<button type="button" class="btn full${extraCls ? ' ' + extraCls : ''}" data-a="${a}" data-v="${esc(v)}">${title}</button>`;
+
+  const select = (id, label, options, current) =>
+    `<label for="${id}">${label}</label><select id="${id}">${options.map(x => `<option ${x === current ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+
+  const ICON = {
+    speak: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+    copy: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg>'
+  };
+
+  const speakBtn = text =>
+    Timers.Voice.supported()
+      ? `<button type="button" class="btn alt small" data-a="speak" data-v="${esc(text)}">${ICON.speak}读给我听</button>`
+      : '';
+
+  function welcomeView(selectedStage = 'midlife') {
+    const isMid = selectedStage !== 'senior';
+    return card(
+      '欢迎来到慢慢动',
+      `<p>每天给自己留 5 到 10 分钟：松一松发僵的肩颈腰背，把没处说的累吐口气，顺手记下血压和睡眠。</p>
+      <label>先挑一个更贴近你现在状态的模式（随时可切换）：</label>
+      <div class="stage-grid">
+        <button type="button" class="stage-opt${isMid ? ' on' : ''}" aria-pressed="${isMid}" data-a="pickWelcomeStage" data-v="midlife">
+          <b>扛家减压（45-60 岁）</b>
+          <small>顶压力养家、肩颈腰沉、睡不踏实、想给自己留口喘息时间</small>
+        </button>
+        <button type="button" class="stage-opt${!isMid ? ' on' : ''}" aria-pressed="${!isMid}" data-a="pickWelcomeStage" data-v="senior">
+          <b>居家慢养（60 岁以上）</b>
+          <small>稳筋骨防跌倒、稳血压调作息、拉家常式宽心陪伴</small>
+        </button>
+      </div>
+      <p class="mute">100% 离线运行，所有记录和私密树洞只存在你的手机里，不上传云端。本工具为日常保健与减压陪伴，不能代替医生看病。</p>
+      ${btn('remember', '开始使用（记录保存在本机）')}
+      ${btn('session', '先试用这一次（关掉网页不留记录）', '', 'alt')}
+      ${btn('demoWelcome', isMid ? '先看示范效果（53 岁扛家减压示例）' : '先看示范效果（68 岁居家慢养示例）', '', 'alt')}
+      <details><summary>什么时候必须马上停止并打 120？</summary><p>${Safety.URGENT_SIGNS}</p><p>${Safety.URGENT_HELP}</p></details>`
+    );
+  }
+
+  // 第 1 步：一屏身体红线核对
+  function screenSafetyView(stage = 'midlife') {
+    const isMid = stage === 'midlife';
+    return card(
+      '开始前，花 3 秒确认身体底线',
+      `<p class="mute">安全确认 · 第 1 / 2 步${isMid ? '（扛家辛苦，更不能硬扛危险信号）' : ''}</p>
+      <div class="card card-danger">
+        <h3>有没有立刻需要急救的情况？</h3>
+        <p>${Safety.URGENT_SIGNS}</p>
+        ${btn('urgent', '有上面任何一条（查看 120 求助提示）', '', 'danger')}
+      </div>
+      <div class="card card-warn">
+        <h3>有没有需要先问医生的情况？</h3>
+        <p>${Safety.REVIEW_SIGNS}</p>
+        ${btn('reviewRisk', '有，或者拿不准（今天先歇着）', '', 'alt')}
+      </div>
+      ${btn('safeClear', '✓ 都没事，身体和平常一样')}
+      ${speakBtn('开始前先确认安全线。如果现在有胸闷胸痛、喘不上气、突然嘴歪、半边身子麻木，或者腰腿疼伴随大小便异常，请点红色按钮求助。如果有持续疼痛或刚做完手术拿不准，点黄色按钮。都没事请点最下面绿色按钮。')}`
+    );
+  }
+
+  // 第 2 步：3 秒今日状态快选
+  function screenTodayView(state, draft, today) {
+    const hasSleepToday = (state.sleep || []).some(x => x.d === today);
+    const isMid = (state.profile?.stage || 'midlife') === 'midlife';
+    const chipRow = (field, opts) =>
+      `<div class="row">${opts.map(o =>
+        `<button type="button" class="chip${draft[field] === o ? ' on' : ''}" aria-pressed="${draft[field] === o}" data-a="pickDaily" data-v="${esc(field + ':' + o)}">${esc(o)}</button>`
+      ).join('')}</div>`;
+
+    const areaChips = `<div class="row">${Object.entries(Safety.AREAS).map(([k, info]) => {
+      const on = (draft.areas || []).includes(k);
+      return `<button type="button" class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-a="toggleArea" data-v="${k}">${on ? '✓ ' : ''}${esc(info.label)}</button>`;
+    }).join('')}</div>`;
+
+    const moodOpts = isMid
+      ? ['挺舒心', '累了或压力大', '有点闷或烦', '心里难受']
+      : ['挺舒心', '有点闷或烦', '累了或压力大', '心里难受'];
+
+    return card(
+      '今天感觉怎么样？点几下就好',
+      `<p class="mute">今日状态 · 第 2 / 2 步（不用打字）</p>
+      <label>1. 今天精力怎么样？</label>
+      ${chipRow('energy', ['需要多休息', '一般', '有精神'])}
+      <label>2. 现在心里什么感觉？</label>
+      ${chipRow('mood', moodOpts)}
+      <label>3. 今天打算怎么活动？</label>
+      ${chipRow('ability', ['和平常一样', '只适合坐姿', '今天想休息'])}
+      ${hasSleepToday
+        ? `<p class="mute" style="margin-top:12px">✓ 昨晚睡眠已经记过了（${esc(state.sleep.findLast(x => x.d === today)?.quality)}），直接按这个帮你安排。</p>`
+        : `<label>4. 昨晚睡得踏实吗？</label>${chipRow('sleep', ['睡得好', '一般', '睡不好'])}`}
+      <details ${(draft.areas || []).length ? 'open' : ''}>
+        <summary>哪儿发僵酸痛想避开？（没有就不点）</summary>
+        ${areaChips}
+      </details>
+      ${btn('submitDaily', '好了，看看今天的安排')}
+      ${btn('backSafety', '返回上一步看安全线', '', 'alt')}`
+    );
+  }
+
+  function urgentCard() {
+    return card(
+      '先停下！请立刻寻求急救帮助',
+      `<p role="alert"><b>${Safety.URGENT_HELP}</b></p>
+      <p>您提到的警示症状：${Safety.URGENT_SIGNS}</p>
+      ${speakBtn(Safety.URGENT_HELP)}
+      ${btn('ask', '症状看错了，重新核对', '', 'alt')}`,
+      'card-danger'
+    );
+  }
+
+  function reviewCard(state) {
+    const pRisk = Safety.profileRisk(state);
+    const reasonText = pRisk === 'review'
+      ? '健康档案里记着腰腿还在加重/麻木期，或近期住过院还没和医生确认能怎么动。'
+      : '现在有需要先让医生看一看的不适，今天先歇着，绝不硬扛。';
+    return card(
+      '今天先暂停锻炼，稳妥最要紧',
+      `<p>${reasonText}</p>
+      <p>联系医生确认安全活动范围后，再点下面按钮重新评估。如果突然出现以下情况，请立刻打 120：${Safety.URGENT_SIGNS}</p>
+      ${speakBtn(reasonText + '今天先暂停锻炼，联系医生确认安全后再活动。')}
+      ${btn('ask', '已找医生确认，重新评估', '', 'alt')}
+      ${btn('tab', '去更新我的健康档案', 'profile', 'alt')}`,
+      'card-warn'
+    );
+  }
+
+  function crisisCard() {
+    return card(
+      '先别一个人硬扛，找个可靠的人陪着你',
+      `<p role="alert"><b>${Safety.CRISIS_HELP}</b></p>
+      <p class="mute">全国统一心理援助热线（免费保密）：<b>12356</b> · 紧急危险急救：<b>120</b></p>
+      <p class="mute">参考资料：中国疾控中心心理健康科普、世卫组织中文危机支持（${Safety.SOURCE_DATE} 核对）</p>
+      ${speakBtn(Safety.CRISIS_HELP)}
+      ${btn('ask', '我现在安全了，重新看今日状态', '', 'alt')}`,
+      'card-calm'
+    );
+  }
+
+  function taskBlock(item, state, today) {
+    const isMove = !item.kind;
+    const done = isMove
+      ? (state.log || []).some(x => x.d === today && x.tasks?.includes(item.n))
+      : (state.mindLog || []).some(x => x.d === today && x.name === item.n);
+
+    const timer = state.timers?.[item.n]?.day === today && state.timers[item.n].total === item.m * 60000
+      ? state.timers[item.n]
+      : null;
+    const totalMs = item.m * 60000;
+    const leftMs = timer ? Timers.remaining(timer) : totalMs;
+    const elapsedMs = totalMs - leftMs;
+    const isRunning = Boolean(timer && timer.started != null && leftMs > 0);
+    const isPaused = Boolean(timer && timer.started == null && leftMs > 0);
+    const illHtml = item.breath
+      ? Illustrations.get('breath')
+      : item.id ? Illustrations.get(item.id) : '';
+    const cueText = item.breath
+      ? Illustrations.cue('breath')
+      : item.id ? Illustrations.cue(item.id) : '';
+
+    let breathHtml = '';
+    if (item.breath && timer && leftMs > 0) {
+      const phase = Timers.breathPhase(elapsedMs);
+      breathHtml = `<div class="breath-box" data-breath="${esc(item.n)}">
+        <div class="breath-orb ${phase.cls}">${phase.label}</div>
+        <p class="breath-text">${phase.hint}</p>
+      </div>`;
+    }
+
+    const readText = `${item.n}，大约 ${item.m} 分钟。${(item.how || []).join(' ')}做到${item.feel}。如果${item.stop}`;
+
+    return `<article class="task">
+      <div class="task-head">
+        ${illHtml ? `<div class="task-ill${isRunning ? ' is-running' : isPaused ? ' is-paused' : ''}">${illHtml}${cueText ? `<span class="ill-cue">${esc(cueText)}</span>` : ''}</div>` : ''}
+        <div class="task-info">
+          <h3>${esc(item.n)} · ${item.m} 分钟</h3>
+          <ul class="task-steps">
+            ${(item.how || []).map((step, idx) => `<li><b>第${idx + 1}步：</b>${esc(step)}</li>`).join('')}
+            <li><b>舒服度：</b>${esc(item.feel)}</li>
+            <li><b>什么时候停：</b>${esc(item.stop)}</li>
+          </ul>
+        </div>
+      </div>
+      ${breathHtml}
+      <div data-clock="${esc(item.n)}">
+        <span class="clock">${timer ? (leftMs ? Timers.durationText(leftMs) : '✓ 时间到了，歇口气，记得点下面记下来') : ''}</span>
+        <progress max="${totalMs}" value="${elapsedMs}" aria-label="${esc(item.n)}计时进度"></progress>
+      </div>
+      <div class="row">
+        ${leftMs ? btn(timer?.started != null ? 'pause' : 'timer', timer?.started != null ? '暂停计时' : timer ? '继续计时' : '开始计时', item.n, 'alt') : ''}
+        ${timer ? btn('restart', '重头再计', item.n, 'alt') : ''}
+        ${speakBtn(readText)}
+      </div>
+      ${done
+        ? `<button type="button" class="item done" disabled>✓ 今天已完成并记入记录</button>`
+        : `<button type="button" class="btn full" data-a="${isMove ? 'openFeel' : 'doneMind'}" data-v="${esc(item.n)}">✓ 完成了，记下来</button>`}
+    </article>`;
+  }
+
+  // 卸担树洞：解决“回家没人谈心、心里话无处放”
+  function unloadCard(state, ui) {
+    const tags = Safety.UNLOAD_TAGS || [];
+    const activeTag = ui.unloadTag || '';
+    const replyObj = ui.unloadReply || null;
+    const journal = Array.isArray(state.journal) ? state.journal.slice(-5).reverse() : [];
+
+    const tagButtons = tags.map(t => {
+      const on = activeTag === t.id;
+      return `<button type="button" class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-a="pickUnloadTag" data-v="${t.id}">${esc(t.label)}</button>`;
+    }).join('');
+
+    let replyHtml = '';
+    if (replyObj) {
+      replyHtml = `<div class="unload-reply">
+        <p style="margin-top:0"><b>${esc(replyObj.title)}</b></p>
+        <p>${esc(replyObj.text)}</p>
+        <div class="row">
+          <button type="button" class="btn calm small" data-a="startKitBreath">做 2 分钟放气呼吸</button>
+          <button type="button" class="btn alt small" data-a="startMeTimer" data-v="10">给自己 10 分钟静一静</button>
+        </div>
+      </div>`;
+    }
+
+    const historyHtml = journal.length
+      ? `<details><summary>我的私密随笔（共 ${state.journal.length} 条 · 仅存本机，绝不进任何报告）</summary>
+          ${journal.map(j => `<div class="journal-item">
+            <div class="journal-head">
+              <span>${esc(j.d)}${j.tag ? ' · ' + esc(j.tag) : ''}</span>
+              <button type="button" class="link-del" data-a="delJournal" data-v="${esc(j.id)}">删掉</button>
+            </div>
+            ${j.text ? `<p style="margin:0">${esc(j.text)}</p>` : ''}
+          </div>`).join('')}
+        </details>`
+      : '';
+
+    return card(
+      '卸担树洞 · 说句没法跟家里说的话',
+      `<p class="mute">不用装坚强，也不必打长字。点一个此刻的感受，或者敲两句实话——只存在你本机，想撕就撕。</p>
+      <div class="row">${tagButtons}</div>
+      <label for="unloadInput">想写点什么就写两句（不写也能直接点下面吐口气）</label>
+      <textarea id="unloadInput" maxlength="200" placeholder="这里绝不上传、绝不进家人或医生报告。写两个字“真累”也行…">${esc(ui.unloadDraft || '')}</textarea>
+      <div class="row">
+        <button type="button" class="btn calm" data-a="tearUnload">写完就撕掉（不留痕）</button>
+        <button type="button" class="btn alt" data-a="saveUnload">悄悄存本机</button>
+      </div>
+      ${replyHtml}
+      ${historyHtml}`,
+      'card-calm'
+    );
+  }
+
+  // 今日 5 分钟微留白：解决“没有自己的时间、兴趣都快没了”
+  function meTimeCard(state, today, ui) {
+    const ideas = Safety.ME_TIME_IDEAS || [];
+    const daySeed = Number(today.slice(-2)) || 1;
+    const idx = ((daySeed + (ui.meTimeOffset || 0)) % ideas.length + ideas.length) % ideas.length;
+    const idea = ideas[idx];
+    const entryName = '微留白：' + idea.title;
+    const done = (state.mindLog || []).some(x => x.d === today && x.name === entryName);
+
+    return card(
+      '今日 5 分钟微留白（只归你自己）',
+      `<p class="mute">长期扛压时“没兴趣”不是冷漠，是精力耗干了。先每天抢回几分钟不为家也不为工作的小空隙，慢慢把生活气捂热。</p>
+      <div class="metime-box">
+        <h3>${esc(idea.title)} · 约 ${idea.mins} 分钟</h3>
+        <p style="margin:4px 0 0">${esc(idea.desc)}</p>
+        <div class="row">
+          <button type="button" class="btn alt small" data-a="nextMeTime">换一件</button>
+          <button type="button" class="btn alt small" data-a="startMeTimer" data-v="${idea.mins}">开启 ${idea.mins} 分钟放空倒计时</button>
+        </div>
+      </div>
+      ${done
+        ? '<button type="button" class="item done" disabled>✓ 今天已经给自己留出这几分钟了</button>'
+        : `<button type="button" class="btn full" data-a="doneMeTime" data-v="${esc(idea.id)}">✓ 这几分钟留给自己了，记一下</button>`}`,
+      'card-quiet'
+    );
+  }
+
+  function comfortKitCard(state, ev, today, activeKitId) {
+    const allKits = Safety.COMFORT_KITS || [];
+    const isMid = ev.stage === 'midlife';
+    const primaryKits = allKits.filter(k => k.stage === 'both' || k.stage === (isMid ? 'midlife' : 'senior'));
+    const secondaryKits = allKits.filter(k => !primaryKits.includes(k));
+
+    const lastSleep = Array.isArray(state.sleep) ? state.sleep.findLast(x => x.d === today) : null;
+    const sleepBad = (lastSleep?.quality || state.daily?.[today]?.sleep) === '睡不好';
+    const hasCareSignal = ev.moodTier === 'high' || ev.moodTier === 'care' || sleepBad || ev.recommendedKitId === 'overwork' || ev.recommendedKitId === 'providerPressure';
+    const selectedId = activeKitId !== null
+      ? activeKitId
+      : ((ev.moodTier === 'high' || ev.moodTier === 'care') ? ev.recommendedKitId : '');
+
+    const renderBtns = list => list.map(kit => {
+      const on = selectedId === kit.id;
+      const done = (state.mindLog || []).some(x => x.d === today && x.name === '宽心锦囊：' + kit.tag);
+      const isRec = hasCareSignal && kit.id === ev.recommendedKitId;
+      return `<button type="button" class="kit-btn${on ? ' on' : ''}" aria-pressed="${on}" data-a="pickKit" data-v="${kit.id}">
+        <span>${done ? '✓ ' : ''}${esc(kit.tag)}</span>
+        ${isRec ? '<small>贴合此刻</small>' : ''}
+      </button>`;
+    }).join('');
+
+    const activeKit = allKits.find(x => x.id === selectedId);
+    let panelHtml = '<p class="mute" style="margin-top:10px">点上面任意一条，不讲大道理，给你实在能落地的 3 个小办法。</p>';
+    if (activeKit) {
+      const done = (state.mindLog || []).some(x => x.d === today && x.name === '宽心锦囊：' + activeKit.tag);
+      const readKit = `${activeKit.title}。先听懂你：${activeKit.listen} 换个角度聊两句：${activeKit.reframe} 现在就能试的三个小办法：${activeKit.steps.join(' ')} 心里默念：${activeKit.mantra} ${activeKit.whenHelp}`;
+      panelHtml = `<div class="kit-panel">
+        <h3>${esc(activeKit.title)}</h3>
+        <div class="kit-quote"><b>先听懂您：</b>${esc(activeKit.listen)}</div>
+        <p><b>换个角度聊两句：</b>${esc(activeKit.reframe)}</p>
+        <p><b>现在就能试的 3 个小办法：</b></p>
+        <ol class="kit-steps">${activeKit.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        <div class="kit-mantra">心里默念：${esc(activeKit.mantra)}</div>
+        <div class="kit-help"><b>什么时候要找医生或求助：</b>${esc(activeKit.whenHelp)}</div>
+        <p class="kit-source">${esc(activeKit.sourceTag)}</p>
+        <div class="row">
+          ${speakBtn(readKit)}
+          ${activeKit.suggestBreath ? '<button type="button" class="btn calm small" data-a="startKitBreath">先做 2 分钟慢呼吸</button>' : ''}
+          ${activeKit.suggestPhoneTimer ? '<button type="button" class="btn calm small" data-a="startKitPhone">设个 20 分钟护眼闹钟</button>' : ''}
+        </div>
+        ${done
+          ? '<button type="button" class="item done" disabled>✓ 今天已用过这个宽心锦囊</button>'
+          : `<button type="button" class="btn full" data-a="doneKit" data-v="${activeKit.id}">✓ 心里松了些，记下来</button>`}
+      </div>`;
+    }
+
+    const otherOpen = secondaryKits.some(k => k.id === selectedId);
+    const extraHtml = secondaryKits.length
+      ? `<details ${otherOpen ? 'open' : ''}><summary>更多话题（${isMid ? '银发居家类' : '中年扛压类'}）</summary><div class="kit-grid">${renderBtns(secondaryKits)}</div></details>`
+      : '';
+
+    return card(
+      '心里有事？打开宽心锦囊',
+      `<p class="mute">${isMid
+        ? '参照世卫组织与英国健康指引：扛家压力、回家没人聊、提不起劲、失眠或体检发慌，点开看看实在办法。'
+        : '参照世卫组织与英国健康指引整理的暖心问答：睡不着、闲不住怕没用、刷手机停不下这些烦心事，点开聊聊怎么办。'}</p>
+      <div class="kit-grid">${renderBtns(primaryKits)}</div>
+      ${extraHtml}
+      ${panelHtml}`,
+      'card-calm'
+    );
+  }
+
+  function guidesCard(state, ev, today, activeGuideId) {
+    const isMid = ev.stage === 'midlife';
+    const primary = isMid ? (Safety.MIDLIFE_GUIDES || []) : (Safety.HOME_GUIDES || []);
+    const secondary = isMid ? (Safety.HOME_GUIDES || []) : (Safety.MIDLIFE_GUIDES || []);
+    const allGuides = [...primary, ...secondary];
+    const selectedId = activeGuideId || '';
+
+    const renderBtns = list => list.map(g => {
+      const on = selectedId === g.id;
+      const done = (state.mindLog || []).some(x => x.d === today && (x.name === '实用贴士：' + g.tag || x.name === '居家安心：' + g.tag));
+      return `<button type="button" class="guide-btn${on ? ' on' : ''}" aria-pressed="${on}" data-a="pickGuide" data-v="${g.id}">${done ? '✓ ' : ''}${esc(g.tag)}</button>`;
+    }).join('');
+
+    const activeGuide = allGuides.find(x => x.id === selectedId);
+    let panelHtml = `<p class="mute" style="margin-top:10px">${isMid
+      ? '体检箭头怎么看、久坐熬夜怎么低成本护底盘、胸背痛保命底线，点一条看看。'
+      : '剩饭菜怎么放、摸完小猫咋洗手、窗台杂物怎么收，点一条看看顺手就能做的习惯。'}</p>`;
+
+    if (activeGuide) {
+      const done = (state.mindLog || []).some(x => x.d === today && (x.name === '居家安心：' + activeGuide.tag || x.name === '实用贴士：' + activeGuide.tag));
+      const groupText = activeGuide.groups.map(([k, v]) => `${k}，${v}`).join(' ');
+      const readGuide = `${activeGuide.title}。${activeGuide.listen} ${groupText} 顺手三个小习惯：${activeGuide.steps.join(' ')} ${activeGuide.mantra} ${activeGuide.whenHelp}`;
+      panelHtml = `<div class="guide-panel">
+        <h3>${esc(activeGuide.title)}</h3>
+        <div class="guide-quote"><b>先说实话：</b>${esc(activeGuide.listen)}</div>
+        <ul class="guide-groups">${activeGuide.groups.map(([k, v]) => `<li><b>${esc(k)}：</b>${esc(v)}</li>`).join('')}</ul>
+        <p><b>顺手就能做的 3 件事：</b></p>
+        <ol class="kit-steps">${activeGuide.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        <div class="kit-mantra">记在心里：${esc(activeGuide.mantra)}</div>
+        <div class="kit-help"><b>特别提醒：</b>${esc(activeGuide.whenHelp)}</div>
+        <p class="kit-source">${esc(activeGuide.sourceTag)}</p>
+        <div class="row">${speakBtn(readGuide)}</div>
+        ${done
+          ? '<button type="button" class="item done" disabled>✓ 今天已记下这条贴士</button>'
+          : `<button type="button" class="btn full" data-a="doneGuide" data-v="${activeGuide.id}">✓ 记在心里了</button>`}
+      </div>`;
+    }
+
+    const otherOpen = secondary.some(g => g.id === selectedId);
+    const extraHtml = secondary.length
+      ? `<details ${otherOpen ? 'open' : ''}><summary>${isMid ? '查看居家安全贴士（剩菜 / 宠物 / 窗台）' : '查看中年护身贴士（体检 / 久坐 / 心梗信号）'}</summary><div class="guide-grid">${renderBtns(secondary)}</div></details>`
+      : '';
+
+    return card(
+      isMid ? '中年护身底线（少走弯路、守住本钱）' : '居家安心小贴士（吃得稳、住得安）',
+      `<div class="guide-grid">${renderBtns(primary)}</div>${extraHtml}${panelHtml}`
+    );
+  }
+
+  function todayView(state, ev, today, phoneEnd, ui) {
+    if (ev.level === 'crisis') return crisisCard();
+    if (ev.level === 'urgent') return urgentCard();
+    if (ev.level === 'review') return reviewCard(state);
+    if (ev.level === 'pending') {
+      const last = state.daily?.[today];
+      return card(
+        '先看看今天的身体和状态',
+        `<p>花 3 秒确认今天的安全底线和精神头，给你挑最不费劲的一两件小事。</p>
+        ${btn('ask', last ? '更新今天的安全与状态' : '开始今日 2 步确认')}`
+      );
+    }
+
+    const blocks = [];
+    const isMid = ev.stage === 'midlife';
+    const isLight = state.mode?.day === today && state.mode.light;
+    const moodPriority = ev.moodTier === 'high' || ev.moodTier === 'care';
+
+    // 1. 今日节奏说明卡（精简不啰嗦）
+    const reasonIntro = ev.level === 'rest'
+      ? (isMid ? '今天选了休息，不催你锻炼，把这几分钟留给喘口气和放空。' : '今天您选了休息，咱不硬练，把时间留给喘口气和舒舒心。')
+      : (isMid
+        ? `今天安排了约 ${ev.totalMinutes} 分钟实用拉伸或步行，解乏为主，绝不硬撑。`
+        : `今天给您安排了约 ${ev.totalMinutes} 分钟的轻松活动，不求快，舒服最要紧。`);
+    const readSummary = reasonIntro + ' ' + ev.reasons.join(' ');
+    blocks.push(card(
+      '今日安排说明',
+      `<p>${reasonIntro}</p>
+      <ul class="reasons">${ev.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+      <div class="row">
+        ${speakBtn(readSummary)}
+        ${ev.level === 'low' ? `<button type="button" class="btn alt small" data-a="light">${isLight ? '恢复平常节奏' : '今天太累，改得更轻'}</button>` : ''}
+        <button type="button" class="btn alt small" data-a="ask">状态变了，重选一下</button>
+      </div>
+      <details>
+        <summary>为什么按这个原则安排？（国内外权威健康依据 · ${Safety.SOURCE_DATE} 核对）</summary>
+        ${ev.sources.map(s => `<p><b>${esc(s.title)}</b><br><span class="mute">${esc(s.summary)}</span></p>`).join('')}
+      </details>`
+    ));
+
+    // 2. 情绪关怀 + 卸担树洞（压力大/心情低或中年模式优先置顶）
+    if (moodPriority) {
+      blocks.push(card(
+        ev.moodTier === 'high' ? '心里的累，也值得被认真对待' : '今天累了或心里堵，先把肩放下来',
+        `<p>${esc(ev.supportNote)}</p>
+        <div class="row">
+          ${speakBtn(ev.supportNote)}
+          <button type="button" class="btn calm small" data-a="crisis">实在撑不住，查看免费援助 12356</button>
+        </div>`,
+        'card-calm'
+      ));
+      blocks.push(unloadCard(state, ui));
+    } else if (isMid) {
+      blocks.push(unloadCard(state, ui));
+    } else if (ev.supportNote) {
+      blocks.push(card('顺便照顾好心情', `<p>${esc(ev.supportNote)}</p>`, 'card-calm'));
+    }
+
+    // 3. 中年专属「今日 5 分钟微留白」（找回自己的时间和生活气）
+    if (isMid) {
+      blocks.push(meTimeCard(state, today, ui));
+    }
+
+    // 4. 动一动区
+    if (ev.level === 'low') {
+      blocks.push(card(
+        isMid ? '动一动 · 解乏松筋骨' : '动一动 · 稳当练筋骨',
+        ev.moves.length
+          ? `<p class="mute">挑一个顺手的点「开始计时」，做完点下面绿按钮记下来就行。</p>${ev.moves.map(m => taskBlock(m, state, today)).join('')}`
+          : '<p>按今天避开的部位，适合的动作很少，歇着就好，不勉强。</p>'
+      ));
+    }
+
+    // 5. 慢呼吸 + 顺手小事区
+    const careTasks = [...ev.mindTasks, ...ev.lifeTasks];
+    if (careTasks.length) {
+      blocks.push(card(
+        isMid ? '放气呼吸 & 护身小习惯' : '舒舒心 & 居家小事',
+        `<p class="mute">${isMid ? '不花钱不费劲，挑一件顺手做完，替自己把节奏稳住。' : '身体和心情一样重要。挑一件顺心的做完，同样点按钮记下来。'}</p>
+        ${careTasks.map(t => taskBlock(t, state, today)).join('')}`,
+        'card-calm'
+      ));
+    }
+
+    // 6. 宽心锦囊
+    blocks.push(comfortKitCard(state, ev, today, ui.activeKitId));
+
+    // 7. 若银发模式且未在顶部展示树洞，放在这里方便随时倾诉
+    if (!isMid && !moodPriority) {
+      blocks.push(unloadCard(state, ui));
+    }
+
+    // 8. 护身 / 居家安心贴士
+    blocks.push(guidesCard(state, ev, today, ui.activeGuideId));
+
+    // 9. 放空 / 护眼倒计时
+    const phoneBody = phoneEnd
+      ? `<p id="gt" class="clock">距离休息/放空结束 ${Timers.durationText(phoneEnd - Date.now())}</p>${btn('stopPhone', '先停掉倒计时', '', 'alt')}`
+      : `${select('limit', '倒计时多久后提醒我（留在当前页面生效）', ['5', '10', '20', '30', '45'], isMid ? '10' : '30')}${btn('startPhone', '开始放空 / 护眼倒计时', '', 'alt')}`;
+    blocks.push(card(
+      isMid ? '放空 / 护眼小闹钟' : '护眼小闹钟',
+      `<details ${phoneEnd ? 'open' : ''}><summary>设定给自己留白或看手机休息提醒</summary>${phoneBody}</details>`
+    ));
+
+    // 10. 常驻温和求助页脚
+    blocks.push(`<div class="footer-help">
+      <p class="mute" style="margin:0 0 8px">有任何胸闷头晕，或心里实在压得喘不过气：</p>
+      <div class="row" style="margin-top:0">
+        <button type="button" class="btn alt small" data-a="crisis">心理援助 12356</button>
+        <button type="button" class="btn alt small" data-a="urgent">急救 120 说明</button>
+      </div>
+    </div>`);
+
+    return blocks.join('');
+  }
+
+  // 档案问答向导（按阶段智能分支，中年跳过高龄防跌倒题）
+  const PROFILE_STEPS = [
+    { key: 'stage', title: '哪种使用模式更贴近你现在的状态？', stageSpecial: true },
+    { key: 'age', title: '你在哪个年龄段？', opts: ['50岁以下', '50至64岁', '65至79岁', '80岁及以上'] },
+    { key: 'focuses', title: '平时最想重点照顾哪几块？（可多选）', multi: true },
+    { key: 'mobility', title: '平时在家里走路稳当吗？', opts: ['独立行走', '需要扶持或坐姿活动'], seniorOnly: true },
+    { key: 'fall', title: '过去一年，有没有摔倒过？', opts: ['没有', '有跌倒'], seniorOnly: true },
+    { key: 'chronic', title: '体检或医生说过有血压高、血脂/血糖高这类慢性病吗？', opts: ['无已知相关疾病', '有稳定慢性病'] },
+    { key: 'history', title: '最近半年有没有住过院或做过手术？', opts: ['无近期变化', '近期住院或手术'] },
+    { key: 'meds', title: '医生提醒过吃的药会让人头晕或影响血糖吗？', opts: ['未被告知有影响', '可能影响平衡或血糖'] },
+    { key: 'familiar', title: '关于自己现在能做哪些活动，心里有数吗？', opts: ['清楚', '还不确定'] },
+    { key: 'backCheck', title: '既然重点护腰，确认一下现在的腰腿情况', backSpecial: true },
+    { key: 'style', title: '更习惯哪种放松或动法？', opts: ['坐着拉伸松筋骨', '下班或天气好愿意出去走走'] },
+    { key: 'time', title: '状态还行时，每天愿意给自己留几分钟？', opts: ['2', '4', '6', '10', '15'], suffix: ' 分钟' },
+    { key: 'moodLong', title: '最近这段时间，情绪低落或提不起劲会不会持续影响生活？', opts: ['偶尔', '持续两周或明显影响生活'] },
+    { key: 'goalAndFollow', title: '最后留一句给自己的小目标（不用填也行）', textSpecial: true }
+  ];
+
+  function visibleProfileSteps(draftAnswers) {
+    const isMid = (draftAnswers.stage || 'midlife') === 'midlife';
+    return PROFILE_STEPS.filter(st => {
+      if (st.seniorOnly && isMid) return false;
+      if (st.key === 'backCheck') return (draftAnswers.focuses || []).includes('back');
+      return true;
+    });
+  }
+
+  function profileWizardView(state) {
+    const d = state.drafts?.profile || {
+      step: 0,
+      answers: {
+        ...state.profile,
+        stage: state.profile.stage || 'midlife',
+        focuses: [...(state.profile.focuses || [])],
+        familiar: state.profile.familiar ? '清楚' : '还不确定',
+        style: state.profile.style === 'walk' ? '下班或天气好愿意出去走走' : '坐着拉伸松筋骨',
+        time: String(state.profile.time || 6)
+      }
+    };
+    const steps = visibleProfileSteps(d.answers);
+    const idx = Math.min(Math.max(0, d.step || 0), steps.length - 1);
+    const st = steps[idx];
+    const a = d.answers;
+
+    let body = `<p class="mute">完善健康档案 · 第 ${idx + 1} / ${steps.length} 题</p>`;
+    if (st.stageSpecial) {
+      const isMid = (a.stage || 'midlife') === 'midlife';
+      body += `<div class="stage-grid">
+        <button type="button" class="stage-opt${isMid ? ' on' : ''}" aria-pressed="${isMid}" data-a="pAnswer" data-v="midlife">
+          <b>扛家减压（45-60 岁）</b>
+          <small>侧重减压卸担、松颈肩护腰、体检慢病追踪</small>
+        </button>
+        <button type="button" class="stage-opt${!isMid ? ' on' : ''}" aria-pressed="${!isMid}" data-a="pAnswer" data-v="senior">
+          <b>居家慢养（60 岁以上）</b>
+          <small>侧重稳步防跌倒、居家安全、给子女报平安</small>
+        </button>
+      </div>`;
+      body += btn('pNext', '沿用当前模式，继续', '', 'alt');
+    } else if (st.multi) {
+      body += Safety.FOCUSES.map(f => {
+        const on = (a.focuses || []).includes(f.id);
+        return `<button type="button" class="item answer" aria-pressed="${on}" data-a="pToggleFocus" data-v="${f.id}"><span>${on ? '☑' : '□'} <b>${esc(f.label)}</b><br><small class="mute">${esc(f.desc)}</small></span></button>`;
+      }).join('');
+      body += btn('pNext', '选好了，下一题');
+    } else if (st.backSpecial) {
+      body += select('p-backStage', '目前腰背状态', ['稳定且已明确可活动范围', '尚未明确', '新发、加重或医生要求暂停'], a.backStage || '稳定且已明确可活动范围');
+      body += select('p-backNerve', '现在有下面这些感受吗？', [
+        '均无',
+        '新发放射痛、麻木或肌力下降',
+        '会阴麻木、排尿排便失控或困难、双腿迅速无力'
+      ], a.backNerve || '均无');
+      body += `<p class="mute">提示：“放射痛”指腰痛顺着屁股往腿上串着疼；“会阴麻木”指大腿根和屁股发麻或突然憋不住尿。</p>`;
+      body += btn('pNextBack', '保存这一步，继续');
+    } else if (st.textSpecial) {
+      body += `<label for="p-goal">本月想给自己做成的一件小事（选填）</label><input id="p-goal" maxlength="80" placeholder="例如：每晚留 10 分钟不看消息、饭后慢走一圈" value="${esc(a.goal || '')}">`;
+      body += `<label for="p-follow">如果约了体检或复查，哪天？（选填）</label><input id="p-follow" type="date" value="${esc(a.followDate || '')}">`;
+      body += btn('pFinish', '✓ 保存我的健康档案');
+    } else {
+      const val = String(a[st.key] ?? '');
+      body += st.opts.map(opt =>
+        `<button type="button" class="item answer" aria-pressed="${val === opt}" data-a="pAnswer" data-v="${esc(opt)}">${val === opt ? '✓　' : ''}${esc(opt)}${st.suffix || ''}</button>`
+      ).join('');
+      body += btn('pNext', val ? '沿用已选，继续' : '先跳过这一题', '', 'alt');
+    }
+
+    if (idx > 0) body += btn('pBack', '返回上一题', '', 'alt');
+    body += btn('pPause', '先歇一会，保存进度', '', 'alt');
+    return card(st.title, body);
+  }
+
+  function profileView(state, today) {
+    if (state.drafts?.profile && state.drafts.profile.active) {
+      return profileWizardView(state);
+    }
+    const p = state.profile || {};
+    const isMid = (p.stage || 'midlife') === 'midlife';
+    const focusBadges = (p.focuses || []).map(id => {
+      const f = Safety.FOCUSES.find(x => x.id === id);
+      return f ? `<span class="badge">${esc(f.label)}</span>` : '';
+    }).join('');
+    const due = !p.updatedDay || (new Date(today + 'T12:00:00') - new Date(p.updatedDay + 'T12:00:00')) / 86400000 >= 30;
+    const followHint = p.followDate
+      ? `<p>预约复查/体检日期：<b>${esc(p.followDate)}</b>${p.followDate <= today ? '（日子到了或已过，记得去查一下）' : ''}</p>`
+      : '';
+
+    return card(
+      '我的健康档案（一套档案管全部）',
+      `<label style="margin-top:4px">当前模式（点一下立刻切换风格与内容）</label>
+      <div class="stage-grid">
+        <button type="button" class="stage-opt${isMid ? ' on' : ''}" aria-pressed="${isMid}" data-a="switchStage" data-v="midlife">
+          <b>扛家减压</b>
+          <small>减压树洞 · 5 分钟留白 · 松颈护腰 · 复诊汇总</small>
+        </button>
+        <button type="button" class="stage-opt${!isMid ? ' on' : ''}" aria-pressed="${!isMid}" data-a="switchStage" data-v="senior">
+          <b>居家慢养</b>
+          <small>防跌倒 · 居家安全 · 暖心陪伴 · 子女小报</small>
+        </button>
+      </div>
+      <p>${p.updatedDay ? `上次更新：${esc(p.updatedDay)}` : '还没完善档案，点下面 1 分钟点选就好，不用打字。'}</p>
+      <div>${focusBadges || '<span class="badge">暂未选重点照顾方向</span>'}</div>
+      <p><b>平时偏好：</b>${p.style === 'walk' ? '天气好愿意出去走走' : '坐着拉伸更顺手'} · 每天约 ${esc(p.time || 6)} 分钟</p>
+      <p><b>身体底细：</b>${esc(p.chronic)}${!isMid ? ` · ${esc(p.mobility)} · ${p.fall === '有跌倒' ? '近一年有跌倒史' : '近一年未跌倒'}` : ''}</p>
+      ${p.goal ? `<p><b>我的小目标：</b>${esc(p.goal)}</p>` : ''}
+      ${followHint}
+      ${btn('pStart', state.drafts?.profile ? '继续没填完的档案' : due ? '填写 / 更新我的档案' : '修改关注重点或档案')}
+      ${btn('ask', '去更新今天的身体与状态', '', 'alt')}`
+    );
+  }
+
+  // 纯内联 SVG 血压趋势图（近 10 次）
+  function bpTrendSvg(bpList) {
+    if (!Array.isArray(bpList) || bpList.length < 2) return '';
+    const W = 360, H = 152, padL = 34, padR = 16, padT = 18, padB = 26;
+    const allVals = bpList.flatMap(x => [x.sys, x.dia]).concat([140, 90]);
+    const minV = Math.max(40, Math.floor((Math.min(...allVals) - 10) / 10) * 10);
+    const maxV = Math.min(240, Math.ceil((Math.max(...allVals) + 10) / 10) * 10);
+    const span = Math.max(20, maxV - minV);
+    const xAt = i => padL + (bpList.length === 1 ? 0 : (i * (W - padL - padR) / (bpList.length - 1)));
+    const yAt = v => padT + (maxV - v) * (H - padT - padB) / span;
+
+    const sysPts = bpList.map((x, i) => `${xAt(i).toFixed(1)},${yAt(x.sys).toFixed(1)}`).join(' ');
+    const diaPts = bpList.map((x, i) => `${xAt(i).toFixed(1)},${yAt(x.dia).toFixed(1)}`).join(' ');
+    const y140 = yAt(140).toFixed(1);
+    const y90 = yAt(90).toFixed(1);
+
+    const dots = bpList.map((x, i) => {
+      const cx = xAt(i).toFixed(1);
+      const high = x.sys >= 140 || x.dia >= 90;
+      const showLabel = i === 0 || i === bpList.length - 1 || bpList.length <= 5;
+      return `<circle cx="${cx}" cy="${yAt(x.sys).toFixed(1)}" r="4" fill="${high ? 'var(--danger)' : 'var(--brand)'}"/>
+        <circle cx="${cx}" cy="${yAt(x.dia).toFixed(1)}" r="3.5" fill="var(--calm)"/>
+        ${showLabel ? `<text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--mute)">${esc(x.d.slice(5))}</text>` : ''}`;
+    }).join('');
+
+    return `<div class="bp-chart">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近期血压高低压趋势图">
+        <line x1="${padL}" y1="${y140}" x2="${W - padR}" y2="${y140}" stroke="var(--danger)" stroke-opacity=".45" stroke-dasharray="4 3"/>
+        <text x="${padL - 4}" y="${Number(y140) + 3}" text-anchor="end" font-size="9.5" fill="var(--danger)">140</text>
+        <line x1="${padL}" y1="${y90}" x2="${W - padR}" y2="${y90}" stroke="var(--calm)" stroke-opacity=".45" stroke-dasharray="4 3"/>
+        <text x="${padL - 4}" y="${Number(y90) + 3}" text-anchor="end" font-size="9.5" fill="var(--calm)">90</text>
+        <polyline fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${sysPts}"/>
+        <polyline fill="none" stroke="var(--calm)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${diaPts}"/>
+        ${dots}
+      </svg>
+      <div class="bp-legend">
+        <span><i class="bp-dot" style="background:var(--brand)"></i>高压（收缩压）</span>
+        <span><i class="bp-dot" style="background:var(--calm)"></i>低压（舒张压）</span>
+        <span><i class="bp-dot" style="background:var(--danger)"></i>虚线 140/90 参考线</span>
+      </div>
+    </div>`;
+  }
+
+  function recordsView(state, today, ui) {
+    const sum = Report.weekSummary(state, today);
+    const isMid = (state.profile?.stage || 'midlife') === 'midlife';
+    const reportTab = ui.reportTab || (isMid ? 'doctor' : 'family');
+    const noteText = reportTab === 'doctor'
+      ? Report.buildDoctorSummary(state, today)
+      : Report.buildFamilyNote(state, today);
+
+    const moodPills = sum.moodHistory.length
+      ? `<div class="mood-pills">${sum.moodHistory.map(x => {
+        const isLow = x.mood === '累了或压力大' || x.mood === '有点闷或烦' || x.mood === '心里难受';
+        return `<span class="mood-pill${isLow ? ' low' : ''}">${esc(x.d.slice(5))} ${esc(x.mood)}</span>`;
+      }).join('')}</div>`
+      : '';
+
+    const weekCard = card(
+      '近 7 天照顾自己',
+      `<div class="stat">
+        <div><span>照顾自己</span><b>${sum.activeDays} 天</b></div>
+        <div><span>连续坚持</span><b>${sum.streak} 天</b></div>
+        <div><span>一共动了</span><b>${sum.totalMinutes} 分</b></div>
+      </div>
+      <div class="cols">${sum.days.map(d => `<div>${d.min}<span style="height:${Math.round(84 * d.min / sum.maxMin)}px"></span>${d.weekLabel}</div>`).join('')}</div>
+      <p class="mute">这周还完成了 ${sum.mindCount} 件放松、微留白或护身小事。</p>
+      ${moodPills}`
+    );
+
+    const summaryCard = card(
+      '复诊汇总 & 近况小结',
+      `<div class="seg" role="tablist">
+        <button type="button" class="${reportTab === 'doctor' ? 'on' : ''}" aria-selected="${reportTab === 'doctor'}" data-a="setReportTab" data-v="doctor">复诊给医生看（30 天）</button>
+        <button type="button" class="${reportTab === 'family' ? 'on' : ''}" aria-selected="${reportTab === 'family'}" data-a="setReportTab" data-v="family">${isMid ? '本周状态小结' : '发给子女的小报'}</button>
+      </div>
+      <p class="mute">${reportTab === 'doctor'
+        ? '自动汇总近 30 天血压均值、心率、体重、睡眠与常酸痛部位，去医院复诊直接给大夫看或复制备用。'
+        : (isMid ? '这周的活动、血压、睡眠和节奏整理好了，可自己留档或按需发给家人。' : '帮您把这周的活动、血压、睡眠和心情整理成了大白话，点一下复制就能发微信给孩子报平安。')}（绝不含私密树洞随笔）</p>
+      <textarea id="familyNote" readonly>${esc(noteText)}</textarea>
+      ${btn('copyFamily', ICON.copy + (reportTab === 'doctor' ? '一键复制 30 天复诊汇总' : (isMid ? '一键复制本周状态小结' : '一键复制发给子女')))}`,
+      'card-calm'
+    );
+
+    const bpRows = (state.body || []).filter(x => Number.isFinite(x.sys)).slice(-6).reverse();
+    const bpCard = card(
+      '记一次血压与趋势',
+      `<p class="mute">安静坐着歇 5 分钟再量，袖带和心脏齐平。例如高压 125，低压 80。</p>
+      <div class="bp-row">
+        <div><label for="bp-sys">高压（收缩压）</label><input id="bp-sys" inputmode="numeric" placeholder="例如 125"></div>
+        <div><label for="bp-dia">低压（舒张压）</label><input id="bp-dia" inputmode="numeric" placeholder="例如 80"></div>
+      </div>
+      ${btn('saveBp', '记下这次血压')}
+      ${bpTrendSvg(sum.bpRecent)}
+      ${bpRows.length ? bpRows.map(x => `<p>${esc(x.d.slice(5))} · 高压 ${x.sys} / 低压 ${x.dia} · <span class="mute">${esc(Report.bpLevelText(x.sys, x.dia))}</span></p>`).join('') : '<p class="mute">还没有血压记录，记满 2 次自动画出趋势线。</p>'}`
+    );
+
+    const whRows = (state.body || []).filter(x => Number.isFinite(x.w) || Number.isFinite(x.hr)).slice(-5).reverse();
+    const whCard = card(
+      '体重和安静时的心跳',
+      `<label for="bw">体重（公斤）</label><input id="bw" inputmode="decimal" placeholder="例如 74.5">
+      <label for="bh">安静时的心跳（次/分，坐着歇 5 分钟再测）</label><input id="bh" inputmode="numeric" placeholder="例如 72">
+      ${btn('saveBody', '记下体重或心跳', '', 'alt')}
+      ${whRows.length ? whRows.map(x => `<p>${esc(x.d.slice(5))}${x.w ? ' · 体重 ' + x.w + ' 公斤' : ''}${x.hr ? ' · 心跳 ' + x.hr + ' 次/分' : ''}</p>`).join('') : '<p class="mute">可只填其中一项。</p>'}`
+    );
+
+    const sleepRows = (state.sleep || []).slice(-6).reverse();
+    const sleepCard = card(
+      '昨晚睡得怎么样？',
+      `<div class="bp-row">
+        <div><label for="bed">昨晚几点睡的</label><input type="time" id="bed"></div>
+        <div><label for="wake">今早几点醒的</label><input type="time" id="wake"></div>
+      </div>
+      ${select('quality', '睡醒感觉怎么样？', ['一般', '睡得好', '睡不好'], '一般')}
+      ${btn('saveSleep', '记下昨晚睡眠', '', 'alt')}
+      ${sleepRows.length ? sleepRows.map(x => {
+        const dur = Report.sleepDurationText(x.bed, x.wake);
+        return `<p>${esc(x.d.slice(5))} 醒 · ${esc(x.bed)} 至 ${esc(x.wake)}${dur ? `（约 ${esc(dur)}）` : ''} · ${esc(x.quality)}</p>`;
+      }).join('') : '<p class="mute">还没记过睡眠。</p>'}`
+    );
+
+    const recentMoves = (state.log || []).slice(-6).reverse();
+    const recentMinds = (state.mindLog || []).slice(-6).reverse();
+    const historyCard = card(
+      '最近活动与放松记录',
+      `<h3>运动与拉伸</h3>${recentMoves.length ? recentMoves.map(x => `<p>${esc(x.d.slice(5))} · ${esc(x.min)} 分钟 · ${esc(x.feel)}${x.tasks?.length ? '（' + esc(x.tasks.join('、')) + '）' : ''}</p>`).join('') : '<p class="mute">还没有活动记录。</p>'}
+      <h3 style="margin-top:12px">放松、微留白与小事</h3>${recentMinds.length ? recentMinds.map(x => `<p>${esc(x.d.slice(5))} · ${esc(x.name)}</p>`).join('') : '<p class="mute">还没有完成记录。</p>'}`
+    );
+
+    return weekCard + summaryCard + bpCard + whCard + sleepCard + historyCard;
+  }
+
+  function mineView(state, persistent, isDemo) {
+    const p = state.prefs || {};
+    const themeVal = p.theme || 'auto';
+    const voiceCard = card(
+      '光线、字号、动画与语气',
+      `<label style="margin-top:4px">界面光线（晚上关灯打开推荐「夜间沉静」）</label>
+      <div class="row">
+        <button type="button" class="chip${themeVal === 'auto' ? ' on' : ''}" aria-pressed="${themeVal === 'auto'}" data-a="setTheme" data-v="auto">跟随系统</button>
+        <button type="button" class="chip${themeVal === 'light' ? ' on' : ''}" aria-pressed="${themeVal === 'light'}" data-a="setTheme" data-v="light">白天清朗</button>
+        <button type="button" class="chip${themeVal === 'dark' ? ' on' : ''}" aria-pressed="${themeVal === 'dark'}" data-a="setTheme" data-v="dark">夜间沉静</button>
+      </div>
+      ${btn('toggleFont', p.largeText ? '✓ 已放大文字（点此恢复）' : '把字放得更大一些', '', 'alt')}
+      ${btn('toggleMotion', p.reduceMotion ? '已改为静止图示（点此恢复动画）' : '✓ 动作图示温和慢动中（点此改为静止）', '', 'alt')}
+      ${select('prefVoice', '提示说话的语气', ['平实', '温暖', '轻松幽默', '普通'], p.voice || '平实')}
+      ${Timers.Voice.supported()
+        ? btn('toggleSpeak', p.speak ? '✓ 计时会自动语音报时（点此关闭）' : '开启计时自动语音报时', '', 'alt')
+        : '<p class="mute">当前浏览器不支持语音播报，文字大字功能正常使用。</p>'}`
+    );
+
+    const demoCard = card(
+      '示范体验与场景演示',
+      `<p class="mute">一键装入完整示范数据（含近几天血压趋势、睡眠、树洞与安排），完全不影响你自己的真实记录。</p>
+      ${isDemo
+        ? btn('exitDemo', '退出示范，恢复我的真实记录')
+        : `${btn('enterDemo', '体验：53 岁扛家减压示范', 'midlife', 'alt')}${btn('enterDemo', '体验：68 岁居家慢养示范', 'senior', 'alt')}`}`
+    );
+
+    const dataCard = card(
+      '备份、恢复与清空数据',
+      `<p>${persistent ? '你的记录和私密树洞稳稳保存在当前手机浏览器里，不上传任何服务器。换手机前建议导出一份备份。' : '当前为「先试用这一次」模式，关闭网页记录会清空。'}</p>
+      ${btn('exportData', '导出健康备份（保存到手机/电脑）', '', 'alt')}
+      <label for="importFile">从以前的 .json 备份文件恢复记录</label>
+      <input type="file" id="importFile" accept=".json,application/json">
+      ${btn('deleteData', '删除全部记录', '', 'alt')}`
+    );
+
+    const refCard = card(
+      '关于慢慢动与科学参考',
+      `<p>慢慢动是 100% 离线运行的身心减压与健康伴侣，不需要联网也能使用全部功能。所有动作建议与提醒均为日常保健参考，不能替代医生诊断。</p>
+      <details><summary>查看国内外权威资料来源（${Safety.SOURCE_DATE} 核对）</summary>
+      ${Safety.SOURCES.map(s => `<p><b>${esc(s.title)}</b><br><span class="mute">${esc(s.summary)}</span></p>`).join('')}
+      </details>`
+    );
+
+    return voiceCard + demoCard + dataCard + refCard;
+  }
+
+  function feelOverlay(taskName) {
+    return `<section class="card">
+      <h2>练完了，刚才感觉怎么样？</h2>
+      <p class="mute">已完成：${esc(taskName)}</p>
+      ${btn('saveMoveFeel', '挺轻松', '轻松')}
+      ${btn('saveMoveFeel', '刚刚好，松快不少', '刚好', 'alt')}
+      ${btn('saveMoveFeel', '稍微有点累（下次自动减量）', '有点累', 'alt')}
+      ${btn('closeOverlay', '先不记了', '', 'alt')}
+    </section>`;
+  }
+
+  return {
+    esc,
+    visibleProfileSteps,
+    welcomeView,
+    screenSafetyView,
+    screenTodayView,
+    todayView,
+    profileView,
+    recordsView,
+    mineView,
+    feelOverlay
+  };
+})();
+
+</script>
+<script>
+/* ===== app.js ===== */
+'use strict';
+const $ = s => document.querySelector(s);
+
+let S = Storage.defaults();
+let V = 'today'; // today | profile | records | mine | screen1 | screen2
+let consent = false;
+let persistent = false;
+let rawSnapshot = null;
+let realBackup = null; // 示范模式开启时保存真实记录快照
+let isDemo = false;
+let notice = '';
+let pendingMoveName = '';
+let welcomeStage = 'midlife';
+
+// 两侧群山：只在「换了一个页面」时重播展开动画，同页内的数据刷新不重播
+let lastViewKey = '';
+function replayRanges() {
+  const el = $('#rg');
+  if (!el) return;
+  el.classList.remove('play');
+  void el.offsetWidth; // 强制重排，让动画从头开始
+  el.classList.add('play');
+}
+
+const ui = {
+  activeKitId: null,
+  activeGuideId: null,
+  unloadTag: '',
+  unloadDraft: '',
+  unloadReply: null,
+  meTimeOffset: 0,
+  reportTab: ''
+};
+
+let dailyDraft = { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '一般', areas: [] };
+let seenDay = Storage.ymd();
+let toastTimer = null;
+let wakeTimer = null;
+let lastSpokenBucket = '';
+
+function todayStr() {
+  return Storage.ymd();
+}
+
+function showToast(msg) {
+  const el = $('#tt');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+}
+
+function updateHeroHeader() {
+  const now = new Date();
+  const hour = now.getHours();
+  const hiEl = $('#hi');
+  const dtEl = $('#dt');
+  const stage = consent ? (S.profile?.stage || 'midlife') : welcomeStage;
+  const sub = stage === 'midlife' ? '给自己留十分钟 · 减压与健康伴侣' : '稳当活动 · 顺心陪伴';
+  if (hiEl) {
+    hiEl.textContent = (hour < 11 ? '早上好' : hour < 14 ? '中午好' : hour < 18 ? '下午好' : '晚上好') + '，慢慢动';
+  }
+  if (dtEl) {
+    dtEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 星期' + '日一二三四五六'[now.getDay()] + ' · ' + sub;
+  }
+}
+
+function applyThemeAttrs(survey) {
+  const theme = S.prefs?.theme || 'auto';
+  if (theme === 'dark' || theme === 'light') {
+    document.documentElement.setAttribute('data-theme', theme);
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  const themeBtn = $('#themeQuick');
+  if (themeBtn) {
+    themeBtn.textContent = theme === 'dark' ? '夜间' : theme === 'light' ? '白天' : '自动';
+    themeBtn.title = theme === 'dark' ? '当前：夜间沉静（点击切换）' : theme === 'light' ? '当前：白天清朗（点击切换）' : '当前：跟随系统（点击切换夜间）';
+  }
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.content = theme === 'dark' ? '#0D1612' : (survey ? '#1A3D66' : '#0D7A5F');
+  }
+}
+
+function resetUiTransient() {
+  ui.activeKitId = null;
+  ui.activeGuideId = null;
+  ui.unloadTag = '';
+  ui.unloadDraft = '';
+  ui.unloadReply = null;
+  ui.reportTab = '';
+}
+
+function startApp(remember) {
+  const preTheme = S.prefs?.theme || 'auto';
+  let hasExisting = false;
+  if (remember) {
+    try {
+      rawSnapshot = localStorage.getItem(Storage.STORAGE_KEY);
+      const parsed = rawSnapshot ? JSON.parse(rawSnapshot) : null;
+      if (parsed) {
+        hasExisting = true;
+        S = Storage.migrate(parsed, todayStr());
+      } else {
+        S = Storage.defaults();
+      }
+    } catch {
+      notice = '本机旧记录读取出了点小问题，原数据没有动。可以先点「先试用这一次」。';
+      return false;
+    }
+  } else {
+    S = Storage.defaults();
+  }
+
+  // 新建用户沿用欢迎页挑好的阶段、光线主题与语气
+  if (!hasExisting) {
+    S.profile.stage = welcomeStage;
+    S.prefs.voice = welcomeStage === 'midlife' ? '平实' : '温暖';
+    S.prefs.theme = preTheme;
+    if (welcomeStage === 'midlife') {
+      S.profile.focuses = ['stress', 'neck', 'back'];
+      S.profile.time = 6;
+    }
+  }
+
+  consent = true;
+  persistent = remember;
+  isDemo = false;
+  resetUiTransient();
+  S.dd = todayStr();
+  syncDailyDraftFromState();
+  // 减少首次点击摩擦：若今天还没确认状态，一步直接进安全底线确认
+  V = Safety.level(S, todayStr()) === 'pending' ? 'screen1' : 'today';
+  saveState();
+  return true;
+}
+
+function saveState() {
+  if (!persistent || isDemo) return true;
+  try {
+    const currentRaw = localStorage.getItem(Storage.STORAGE_KEY);
+    if (rawSnapshot !== null && currentRaw !== rawSnapshot) {
+      throw new Error('conflict');
+    }
+    const next = JSON.stringify(S);
+    localStorage.setItem(Storage.STORAGE_KEY, next);
+    rawSnapshot = next;
+    return true;
+  } catch {
+    notice = '刚才的修改只留在了当前页面，没有存进浏览器（可能空间满了或开了两个页面）。建议在「我的」里导出备份。';
+    return false;
+  }
+}
+
+function syncDailyDraftFromState() {
+  const day = todayStr();
+  const prev = S.daily?.[day] || {};
+  const sleepLogged = (S.sleep || []).findLast(x => x.d === day)?.quality;
+  dailyDraft = {
+    energy: prev.energy || '一般',
+    mood: prev.mood || '挺舒心',
+    ability: prev.ability || '和平常一样',
+    sleep: sleepLogged || prev.sleep || '一般',
+    areas: Array.isArray(prev.areas) ? [...prev.areas] : []
+  };
+}
+
+function enterDemoMode(stage = welcomeStage) {
+  if (!isDemo) {
+    realBackup = {
+      S: JSON.parse(JSON.stringify(S)),
+      consent,
+      persistent,
+      V
+    };
+  }
+  const targetStage = stage === 'senior' ? 'senior' : 'midlife';
+  S = Storage.demoState(todayStr(), targetStage);
+  consent = true;
+  isDemo = true;
+  V = 'today';
+  resetUiTransient();
+  syncDailyDraftFromState();
+  notice = targetStage === 'midlife'
+    ? '已进入「53 岁扛家减压」示范模式：随意体验，不影响你的真实记录。'
+    : '已进入「68 岁居家慢养」示范模式：随意体验，不影响您的真实记录。';
+}
+
+function exitDemoMode() {
+  Timers.Voice.stop();
+  if (realBackup) {
+    S = realBackup.S;
+    consent = realBackup.consent;
+    persistent = realBackup.persistent;
+    realBackup = null;
+  } else {
+    S = Storage.defaults();
+    consent = false;
+    persistent = false;
+  }
+  isDemo = false;
+  V = 'today';
+  resetUiTransient();
+  syncDailyDraftFromState();
+  notice = '已退出示范，恢复到你的真实状态。';
+}
+
+function checkDayChange() {
+  const nowDay = todayStr();
+  if (seenDay === nowDay) return false;
+  seenDay = nowDay;
+  S.dd = nowDay;
+  S.timers = {};
+  S.phoneEnd = null;
+  S.mode = null;
+  resetUiTransient();
+  V = 'today';
+  syncDailyDraftFromState();
+  $('#ov')?.classList.remove('show');
+  Timers.Voice.stop();
+  notice = '新的一天开始了，花几秒确认今天的状态。';
+  render(true);
+  return true;
+}
+
+function render(scrollTop = false) {
+  const day = todayStr();
+  const survey = consent && (V === 'screen1' || V === 'screen2' || (V === 'profile' && S.drafts?.profile?.active));
+  document.documentElement.toggleAttribute('data-survey', survey);
+  document.documentElement.setAttribute('data-large', consent && S.prefs?.largeText ? 'true' : 'false');
+  document.documentElement.setAttribute('data-reduce-motion', consent && S.prefs?.reduceMotion ? 'true' : 'false');
+  applyThemeAttrs(survey);
+  updateHeroHeader();
+
+  // 换了页面才重播群山展开；首次渲染由 HTML 里的 class="play" 负责
+  const viewKey = (consent ? 'c' : 'w') + ':' + V;
+  if (lastViewKey && viewKey !== lastViewKey) replayRanges();
+  lastViewKey = viewKey;
+
+  const demoBanner = isDemo
+    ? `<div class="demo-bar"><p>正在体验示范档案（不影响真实记录）</p><button type="button" class="btn small" data-a="exitDemo">退出示范</button></div>`
+    : '';
+  const noticeHtml = notice ? `<p role="status" class="card card-warn">${Views.esc(notice)}</p>` : '';
+
+  let mainHtml = '';
+  if (!consent) {
+    mainHtml = Views.welcomeView(welcomeStage);
+  } else if (V === 'screen1') {
+    mainHtml = Views.screenSafetyView(S.profile?.stage || 'midlife');
+  } else if (V === 'screen2') {
+    mainHtml = Views.screenTodayView(S, dailyDraft, day);
+  } else if (V === 'profile') {
+    mainHtml = Views.profileView(S, day);
+  } else if (V === 'records') {
+    mainHtml = Views.recordsView(S, day, ui);
+  } else if (V === 'mine') {
+    mainHtml = Views.mineView(S, persistent, isDemo);
+  } else {
+    const ev = Safety.evaluate(S, day);
+    mainHtml = Views.todayView(S, ev, day, S.phoneEnd, ui);
+  }
+
+  $('#m').innerHTML = demoBanner + noticeHtml + mainHtml;
+
+  const tabs = [
+    ['today', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11C12 7 8.5 5 4 5c0 4.5 3 7 8 6Z"/><path d="M12 13c0-3.5 3-5.5 7.5-5.5 0 4-3 6.5-7.5 5.5Z"/></svg>', '今日'],
+    ['profile', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3.5"/></svg>', '档案'],
+    ['records', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M7 19.5V12M12 19.5V6M17 19.5v-5"/></svg>', '记录'],
+    ['mine', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c0-3.6 3.3-6 7.5-6s7.5 2.4 7.5 6"/></svg>', '我的']
+  ];
+  const tb = $('#tb');
+  tb.hidden = !consent;
+  tb.innerHTML = consent
+    ? tabs.map(([k, icon, label]) =>
+      `<button type="button" class="${V === k ? 'on' : ''}" aria-current="${V === k ? 'page' : 'false'}" data-a="tab" data-v="${k}"><span aria-hidden="true">${icon}</span>${label}</button>`
+    ).join('')
+    : '';
+
+  if (pendingMoveName) {
+    $('#ov').innerHTML = Views.feelOverlay(pendingMoveName);
+    $('#ov').classList.add('show');
+  } else {
+    $('#ov').classList.remove('show');
+    $('#ov').innerHTML = '';
+  }
+
+  scheduleTicks();
+  if (scrollTop) {
+    $('#m').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+function getActiveTimedItems() {
+  const day = todayStr();
+  const ev = Safety.evaluate(S, day);
+  return [...ev.moves, ...ev.mindTasks, ...ev.lifeTasks];
+}
+
+function handleTimerAction(action, name) {
+  const day = todayStr();
+  const ev = Safety.evaluate(S, day);
+  if (ev.level !== 'low' && ev.level !== 'rest') return false;
+  const item = [...ev.moves, ...ev.mindTasks, ...ev.lifeTasks].find(x => x.n === name);
+  if (!item) return false;
+
+  S.timers ??= {};
+  let t = S.timers[name];
+  if (t && (t.day !== day || t.total !== item.m * 60000)) t = null;
+
+  if (action === 'restart') {
+    if (!confirm('把这项任务重新从头开始计时吗？')) return false;
+    t = null;
+  }
+  if (!t) {
+    t = S.timers[name] = { day, total: item.m * 60000, used: 0, started: null };
+  }
+  const left = Timers.remaining(t);
+  if (action === 'pause') {
+    t.used = t.total - left;
+    t.started = null;
+    Timers.Voice.stop();
+  } else if (t.started == null && left > 0) {
+    t.started = Date.now();
+    lastSpokenBucket = lastSpokenBucket.startsWith(name + ':') ? '' : lastSpokenBucket;
+    if (S.prefs?.speak) {
+      Timers.Voice.speak(`开始${item.n}，一共 ${item.m} 分钟，慢慢来不着急。`, true);
+    }
+  }
+  return true;
+}
+
+function scheduleTicks() {
+  clearTimeout(wakeTimer);
+  if (document.hidden || !consent) return;
+  const day = todayStr();
+  const items = getActiveTimedItems();
+  const hasRunningTask = V === 'today' && items.some(m => {
+    const t = S.timers?.[m.n];
+    return t?.day === day && t.started != null && Timers.remaining(t) > 0;
+  });
+  const hasPhoneTimer = Boolean(S.phoneEnd && S.phoneEnd > Date.now());
+  const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 50);
+  const delay = (hasRunningTask || hasPhoneTimer)
+    ? Math.min(1000, midnight - now)
+    : Math.max(200, midnight - now);
+  wakeTimer = setTimeout(updateClocks, delay);
+}
+
+function updateClocks() {
+  if (document.hidden) return;
+  if (checkDayChange()) return;
+  const day = todayStr();
+  const items = getActiveTimedItems();
+
+  for (const el of document.querySelectorAll('[data-clock]')) {
+    const name = el.dataset.clock;
+    const item = items.find(x => x.n === name);
+    const t = item && S.timers?.[name];
+    if (!t || t.day !== day) continue;
+    const left = Timers.remaining(t);
+    const clockEl = el.querySelector('.clock');
+    const progEl = el.querySelector('progress');
+    if (clockEl) {
+      clockEl.textContent = left ? Timers.durationText(left) : '✓ 时间到了，歇口气，记得点下面记下来';
+    }
+    if (progEl) progEl.value = t.total - left;
+
+    // 呼吸节拍同步刷新
+    if (item.breath && left > 0) {
+      const box = document.querySelector(`[data-breath="${CSS.escape(name)}"]`);
+      if (box) {
+        const phase = Timers.breathPhase(t.total - left);
+        const orb = box.querySelector('.breath-orb');
+        const txt = box.querySelector('.breath-text');
+        if (orb) {
+          orb.className = 'breath-orb ' + phase.cls;
+          orb.textContent = phase.label;
+        }
+        if (txt) txt.textContent = phase.hint;
+      }
+    }
+
+    // 语音报时（过半、最后10秒、结束）
+    if (S.prefs?.speak && t.started != null) {
+      const secLeft = Math.ceil(left / 1000);
+      const halfSec = Math.round(t.total / 2000);
+      if (left === 0 && lastSpokenBucket !== name + ':done') {
+        lastSpokenBucket = name + ':done';
+        t.used = t.total;
+        t.started = null;
+        saveState();
+        Timers.Voice.speak(`${name}时间到了，歇口气，记得点下面按钮记下来。`, true);
+        render();
+        return;
+      } else if (secLeft === 10 && lastSpokenBucket !== name + ':10') {
+        lastSpokenBucket = name + ':10';
+        Timers.Voice.speak('还剩最后十秒钟，慢慢收一收。', true);
+      } else if (halfSec >= 30 && secLeft === halfSec && lastSpokenBucket !== name + ':half') {
+        lastSpokenBucket = name + ':half';
+        Timers.Voice.speak('已经过半了，呼吸放平顺。', true);
+      }
+    } else if (left === 0 && t.started != null) {
+      t.used = t.total;
+      t.started = null;
+      saveState();
+      render();
+      return;
+    }
+  }
+
+  if (S.phoneEnd) {
+    if (Date.now() >= S.phoneEnd) {
+      S.phoneEnd = null;
+      saveState();
+      showToast('倒计时结束了，歇口气、活动下眼睛和肩膀吧。');
+      if (S.prefs?.speak) Timers.Voice.speak('倒计时时间到了，歇一歇眼睛和肩膀吧。', true);
+      if (V === 'today') render();
+    } else if ($('#gt')) {
+      $('#gt').textContent = '距离休息/放空结束 ' + Timers.durationText(S.phoneEnd - Date.now());
+    }
+  }
+  scheduleTicks();
+}
+
+function captureProfileTextInputs() {
+  if (V !== 'profile' || !S.drafts?.profile?.active) return;
+  const a = S.drafts.profile.answers;
+  if ($('#p-goal')) a.goal = $('#p-goal').value.trim().slice(0, 80);
+  if ($('#p-follow')) a.followDate = $('#p-follow').value.trim();
+  if ($('#p-backStage')) a.backStage = $('#p-backStage').value;
+  if ($('#p-backNerve')) a.backNerve = $('#p-backNerve').value;
+}
+
+function finishProfileWizard() {
+  captureProfileTextInputs();
+  const a = S.drafts.profile.answers;
+  const p = S.profile;
+  for (const k of ['stage', 'age', 'mobility', 'fall', 'chronic', 'history', 'meds', 'moodLong', 'goal', 'followDate', 'backStage', 'backNerve']) {
+    if (k in a) p[k] = a[k];
+  }
+  p.stage = Storage.VALID_STAGES.includes(p.stage) ? p.stage : 'midlife';
+  p.focuses = Array.isArray(a.focuses) ? [...a.focuses] : [];
+  p.familiar = a.familiar === '清楚';
+  p.style = (a.style === '天气好愿意慢慢散步' || a.style === '下班或天气好愿意出去走走') ? 'walk' : 'flex';
+  const t = Number(a.time);
+  p.time = [2, 4, 6, 10, 15].includes(t) ? t : 6;
+  p.updatedDay = todayStr();
+  delete S.drafts.profile;
+
+  const pRisk = Safety.profileRisk(S);
+  if (pRisk === 'urgent') {
+    S.check = { day: todayStr(), level: 'urgent', screen: 3 };
+    V = 'today';
+  } else if (pRisk === 'review') {
+    S.check = { day: todayStr(), level: 'review', screen: 3 };
+    V = 'today';
+  }
+  notice = '健康档案已保存好！';
+}
+
+function buildUnloadResponse(tagId, mode) {
+  const tagObj = (Safety.UNLOAD_TAGS || []).find(x => x.id === tagId);
+  if (tagObj) {
+    return {
+      title: mode === 'tear' ? `已撕掉不留痕 · 关于「${tagObj.label}」` : `已私密存本机 · 关于「${tagObj.label}」`,
+      text: tagObj.reply
+    };
+  }
+  return {
+    title: mode === 'tear' ? '这句话已经撕掉散掉了' : '已经安静存进你的私密树洞了',
+    text: '能把堵在胸口的话写出来，就已经比一个人闷着硬扛好多了。今晚别再替所有人操心，先把这几分钟还给自己。'
+  };
+}
+
+function saveBloodPressure() {
+  const sysStr = ($('#bp-sys')?.value || '').trim();
+  const diaStr = ($('#bp-dia')?.value || '').trim();
+  if (!/^\d{2,3}$/.test(sysStr) || !/^\d{2,3}$/.test(diaStr)) {
+    showToast('请把高压和低压都填成整数，比如 125 和 80。');
+    return false;
+  }
+  const sys = Number(sysStr), dia = Number(diaStr);
+  if (sys < 60 || sys > 260 || dia < 30 || dia > 160 || sys <= dia) {
+    showToast('高压要比低压高，范围看着不太对，请再核对一下数字。');
+    return false;
+  }
+  S.body.push({ d: todayStr(), sys, dia });
+  if (sys >= 180 || dia >= 120) {
+    notice = '刚才记的血压偏高很多！先坐稳歇 10 分钟再测一次；如果有头晕、胸闷、视物模糊，或一直这么高，请马上联系医生或打 120。';
+  } else if (sys >= 140 || dia >= 90) {
+    notice = '血压已记下（略偏高）。别慌，改天安静时多测几次留出趋势，复诊时给医生看。';
+  } else {
+    notice = '血压已经记下来了。';
+  }
+  return true;
+}
+
+function saveWeightAndHr() {
+  const wStr = ($('#bw')?.value || '').trim();
+  const hrStr = ($('#bh')?.value || '').trim();
+  if (!wStr && !hrStr) {
+    showToast('请填体重或者安静时的心跳，填一项就行。');
+    return false;
+  }
+  const entry = { d: todayStr() };
+  if (wStr) {
+    if (!/^\d{2,3}(\.\d{1,2})?$/.test(wStr) || Number(wStr) < 20 || Number(wStr) > 250) {
+      showToast('体重数字看着不对，请填 20 到 250 之间的数字。');
+      return false;
+    }
+    entry.w = Number(wStr);
+  }
+  if (hrStr) {
+    if (!/^\d{2,3}$/.test(hrStr) || Number(hrStr) < 30 || Number(hrStr) > 220) {
+      showToast('心跳数字看着不对，请填 30 到 220 之间的整数。');
+      return false;
+    }
+    entry.hr = Number(hrStr);
+  }
+  S.body.push(entry);
+  notice = '体重/心跳数据已经记好了。';
+  return true;
+}
+
+function saveSleepRecord() {
+  const bed = $('#bed')?.value || '';
+  const wake = $('#wake')?.value || '';
+  const quality = $('#quality')?.value || '一般';
+  if (!bed || !wake) {
+    showToast('请把昨晚几点睡和今早几点醒都选好。');
+    return false;
+  }
+  const day = todayStr();
+  if (S.sleep.some(x => x.d === day) && !confirm('今天已经记过昨晚的睡眠了，要换成新的吗？')) {
+    return false;
+  }
+  S.sleep = S.sleep.filter(x => x.d !== day);
+  S.sleep.push({ d: day, bed, wake, quality });
+  if (S.daily[day]) S.daily[day].sleep = quality;
+  notice = '昨晚睡眠已经记好，今天的安排也会跟着参考。';
+  return true;
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '慢慢动备份-' + todayStr() + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+document.addEventListener('click', async ev => {
+  const btnEl = ev.target.closest('[data-a]');
+  if (!btnEl) return;
+  if (checkDayChange()) return;
+
+  const { a, v } = btnEl.dataset;
+  const oldView = V;
+  let dirty = false;
+  notice = '';
+
+  if (a === 'speak') {
+    Timers.Voice.speak(v, true);
+    return;
+  }
+
+  if (a === 'cycleTheme') {
+    const order = ['auto', 'dark', 'light'];
+    const cur = S.prefs?.theme || 'auto';
+    const next = order[(order.indexOf(cur) + 1) % order.length];
+    S.prefs.theme = next;
+    applyThemeAttrs(consent && (V === 'screen1' || V === 'screen2' || (V === 'profile' && S.drafts?.profile?.active)));
+    if (consent) saveState();
+    showToast(next === 'dark' ? '已切到「夜间沉静」护眼模式' : next === 'light' ? '已切到「白天清朗」模式' : '已切回「跟随系统」光线');
+    if (V === 'mine') render(false);
+    return;
+  }
+
+  if (!consent) {
+    if (a === 'pickWelcomeStage' && Storage.VALID_STAGES.includes(v)) {
+      welcomeStage = v;
+      render(false);
+      return;
+    }
+    if (a === 'remember') startApp(true);
+    else if (a === 'session') startApp(false);
+    else if (a === 'demoWelcome') enterDemoMode(welcomeStage);
+    else return;
+    render(true);
+    return;
+  }
+
+  // 在点击今日页按钮前暂存树洞输入，防止重渲染丢失刚敲的字
+  if (V === 'today' && $('#unloadInput')) {
+    ui.unloadDraft = $('#unloadInput').value;
+  }
+
+  const day = todayStr();
+  switch (a) {
+    case 'tab':
+      Timers.Voice.stop();
+      pendingMoveName = '';
+      if (V === 'profile' && S.drafts?.profile?.active) {
+        captureProfileTextInputs();
+        S.drafts.profile.active = false;
+        dirty = true;
+      }
+      if (['today', 'profile', 'records', 'mine'].includes(v)) V = v;
+      break;
+
+    case 'ask':
+      Timers.Voice.stop();
+      V = 'screen1';
+      break;
+
+    case 'urgent':
+      Timers.Voice.stop();
+      S.check = { day, level: 'urgent', screen: 3 };
+      S.timers = {};
+      S.phoneEnd = null;
+      V = 'today';
+      dirty = true;
+      break;
+
+    case 'reviewRisk':
+      Timers.Voice.stop();
+      S.check = { day, level: 'review', screen: 3 };
+      S.timers = {};
+      V = 'today';
+      dirty = true;
+      break;
+
+    case 'crisis':
+      Timers.Voice.stop();
+      S.check = { day, level: 'crisis', screen: 3 };
+      S.timers = {};
+      S.phoneEnd = null;
+      V = 'today';
+      dirty = true;
+      break;
+
+    case 'safeClear':
+      syncDailyDraftFromState();
+      V = 'screen2';
+      break;
+
+    case 'backSafety':
+      V = 'screen1';
+      break;
+
+    case 'pickDaily': {
+      const idx = v.indexOf(':');
+      const field = v.slice(0, idx);
+      const val = v.slice(idx + 1);
+      if (['energy', 'mood', 'ability', 'sleep'].includes(field)) {
+        dailyDraft[field] = val;
+      }
+      break;
+    }
+
+    case 'toggleArea':
+      if (Object.hasOwn(Safety.AREAS, v)) {
+        dailyDraft.areas = dailyDraft.areas.includes(v)
+          ? dailyDraft.areas.filter(x => x !== v)
+          : [...dailyDraft.areas, v];
+      }
+      break;
+
+    case 'submitDaily': {
+      S.daily ??= {};
+      S.daily[day] = { ...dailyDraft, areas: [...dailyDraft.areas] };
+      const pRisk = Safety.profileRisk(S);
+      if (pRisk === 'urgent' || pRisk === 'review') {
+        S.check = { day, level: pRisk, screen: 3 };
+      } else if (dailyDraft.ability === '今天想休息') {
+        S.check = { day, level: 'rest', screen: 3 };
+      } else {
+        S.check = { day, level: 'low', screen: 3 };
+      }
+      S.dd = day;
+      ui.activeKitId = null;
+      ui.activeGuideId = null;
+      V = 'today';
+      dirty = true;
+      notice = '今天的安排已经算好了！';
+      break;
+    }
+
+    case 'light':
+      if (Safety.level(S, day) !== 'low') return;
+      S.mode = {
+        day,
+        light: !(S.mode?.day === day && S.mode.light),
+        breath: Boolean(S.mode?.day === day && S.mode.breath)
+      };
+      S.timers = {};
+      dirty = true;
+      break;
+
+    // 卸担树洞操作
+    case 'pickUnloadTag':
+      ui.unloadTag = ui.unloadTag === v ? '' : v;
+      break;
+
+    case 'tearUnload': {
+      const text = ($('#unloadInput')?.value || ui.unloadDraft || '').trim();
+      if (!text && !ui.unloadTag) {
+        showToast('点一个感受标签，或者写两个字再撕掉吧。');
+        return;
+      }
+      ui.unloadReply = buildUnloadResponse(ui.unloadTag, 'tear');
+      ui.unloadDraft = '';
+      ui.unloadTag = '';
+      showToast('已撕掉不留痕，吐出这口气就好。');
+      break;
+    }
+
+    case 'saveUnload': {
+      const text = ($('#unloadInput')?.value || ui.unloadDraft || '').trim().slice(0, 240);
+      const tagObj = (Safety.UNLOAD_TAGS || []).find(x => x.id === ui.unloadTag);
+      if (!text && !tagObj) {
+        showToast('点一个感受标签，或者写两句实话再存本机。');
+        return;
+      }
+      S.journal ??= [];
+      S.journal.push({
+        id: `${day}-${Date.now()}`,
+        d: day,
+        tag: tagObj ? tagObj.label : '',
+        text
+      });
+      if (S.journal.length > 60) S.journal = S.journal.slice(-60);
+      ui.unloadReply = buildUnloadResponse(ui.unloadTag, 'save');
+      ui.unloadDraft = '';
+      ui.unloadTag = '';
+      dirty = true;
+      showToast('已安静存进你的本机私密树洞。');
+      break;
+    }
+
+    case 'delJournal':
+      if (Array.isArray(S.journal)) {
+        S.journal = S.journal.filter(x => x.id !== v);
+        dirty = true;
+        showToast('已删除这条私密随笔。');
+      }
+      break;
+
+    // 5 分钟微留白
+    case 'nextMeTime':
+      ui.meTimeOffset++;
+      break;
+
+    case 'startMeTimer': {
+      const mins = Math.min(45, Math.max(1, Number(v) || 10));
+      S.phoneEnd = Date.now() + mins * 60000;
+      saveState();
+      showToast(`已开启 ${mins} 分钟放空倒计时，这会儿时间只归你自己。`);
+      render(false);
+      try {
+        document.querySelector('#gt')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+      } catch {}
+      return;
+    }
+
+    case 'doneMeTime': {
+      const idea = (Safety.ME_TIME_IDEAS || []).find(x => x.id === v);
+      const entryName = idea ? '微留白：' + idea.title : '';
+      if (idea && !S.mindLog.some(x => x.d === day && x.name === entryName)) {
+        S.mindLog.push({ d: day, name: entryName, kind: 'mind' });
+        dirty = true;
+        showToast(Report.praise(S.prefs?.voice, 'mind'));
+      }
+      break;
+    }
+
+    case 'pickKit':
+      ui.activeKitId = ui.activeKitId === v ? '' : v;
+      break;
+
+    case 'doneKit': {
+      const kit = (Safety.COMFORT_KITS || []).find(x => x.id === v);
+      const entryName = kit ? '宽心锦囊：' + kit.tag : '';
+      if (kit && !S.mindLog.some(x => x.d === day && x.name === entryName)) {
+        S.mindLog.push({ d: day, name: entryName, kind: 'mind' });
+        dirty = true;
+        showToast(Report.praise(S.prefs?.voice, 'mind'));
+      }
+      break;
+    }
+
+    case 'startKitBreath': {
+      const lv = Safety.level(S, day);
+      if (lv !== 'low' && lv !== 'rest') break;
+      S.mode = {
+        day,
+        light: Boolean(S.mode?.day === day && S.mode.light),
+        breath: true
+      };
+      const breathName = Safety.MIND_TASKS[0].n;
+      handleTimerAction('timer', breathName);
+      dirty = true;
+      showToast('已开启 2 分钟慢呼吸，跟着蓝圈慢慢吐气。');
+      if (dirty) saveState();
+      render(false);
+      try {
+        document.querySelector('[data-breath]')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+      } catch {}
+      return;
+    }
+
+    case 'startKitPhone': {
+      S.phoneEnd = Date.now() + 20 * 60000;
+      saveState();
+      showToast('已设好 20 分钟护眼闹钟，到点记得放下手机歇歇眼。');
+      render(false);
+      try {
+        document.querySelector('#gt')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+      } catch {}
+      return;
+    }
+
+    case 'pickGuide':
+      ui.activeGuideId = ui.activeGuideId === v ? '' : v;
+      break;
+
+    case 'doneGuide': {
+      const allGuides = [...(Safety.HOME_GUIDES || []), ...(Safety.MIDLIFE_GUIDES || [])];
+      const guide = allGuides.find(x => x.id === v);
+      const isHome = (Safety.HOME_GUIDES || []).some(x => x.id === v);
+      const entryName = guide ? (isHome ? '居家安心：' : '实用贴士：') + guide.tag : '';
+      if (guide && !S.mindLog.some(x => x.d === day && x.name === entryName)) {
+        S.mindLog.push({ d: day, name: entryName, kind: 'life' });
+        dirty = true;
+        showToast(Report.praise(S.prefs?.voice, 'mind'));
+      }
+      break;
+    }
+
+    case 'timer':
+    case 'pause':
+    case 'restart':
+      dirty = handleTimerAction(a, v);
+      break;
+
+    case 'openFeel':
+      pendingMoveName = v;
+      break;
+
+    case 'closeOverlay':
+      pendingMoveName = '';
+      break;
+
+    case 'saveMoveFeel': {
+      if (!pendingMoveName) break;
+      const ev = Safety.evaluate(S, day);
+      const item = ev.moves.find(x => x.n === pendingMoveName);
+      if (item && !S.log.some(x => x.d === day && x.tasks?.includes(item.n))) {
+        S.log.push({ d: day, min: item.m, feel: v, tasks: [item.n] });
+        dirty = true;
+        showToast(Report.praise(S.prefs?.voice, 'move'));
+      }
+      pendingMoveName = '';
+      break;
+    }
+
+    case 'doneMind': {
+      const ev = Safety.evaluate(S, day);
+      const item = [...ev.mindTasks, ...ev.lifeTasks].find(x => x.n === v);
+      if (item && !S.mindLog.some(x => x.d === day && x.name === item.n)) {
+        S.mindLog.push({ d: day, name: item.n, kind: item.kind || 'mind' });
+        dirty = true;
+        showToast(Report.praise(S.prefs?.voice, 'mind'));
+      }
+      break;
+    }
+
+    case 'startPhone': {
+      const mins = Number($('#limit')?.value) || 20;
+      S.phoneEnd = Date.now() + mins * 60000;
+      dirty = true;
+      break;
+    }
+
+    case 'stopPhone':
+      S.phoneEnd = null;
+      dirty = true;
+      break;
+
+    case 'switchStage':
+      if (Storage.VALID_STAGES.includes(v)) {
+        S.profile.stage = v;
+        if (v === 'midlife' && S.prefs.voice === '温暖') S.prefs.voice = '平实';
+        if (v === 'senior' && S.prefs.voice === '平实') S.prefs.voice = '温暖';
+        ui.activeKitId = null;
+        ui.activeGuideId = null;
+        ui.reportTab = '';
+        dirty = true;
+        showToast(v === 'midlife' ? '已切到「扛家减压」模式' : '已切到「居家慢养」模式');
+      }
+      break;
+
+    // 档案向导操作
+    case 'pStart': {
+      S.drafts ??= {};
+      if (!S.drafts.profile) {
+        S.drafts.profile = {
+          step: 0,
+          active: true,
+          answers: {
+            ...S.profile,
+            stage: S.profile.stage || 'midlife',
+            focuses: [...(S.profile.focuses || [])],
+            familiar: S.profile.familiar ? '清楚' : '还不确定',
+            style: S.profile.style === 'walk' ? '下班或天气好愿意出去走走' : '坐着拉伸松筋骨',
+            time: String(S.profile.time || 6)
+          }
+        };
+      } else {
+        S.drafts.profile.active = true;
+      }
+      dirty = true;
+      break;
+    }
+
+    case 'pToggleFocus': {
+      const aObj = S.drafts?.profile?.answers;
+      if (!aObj || !Storage.VALID_FOCUSES.includes(v)) break;
+      const cur = Array.isArray(aObj.focuses) ? aObj.focuses : [];
+      aObj.focuses = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v];
+      dirty = true;
+      break;
+    }
+
+    case 'pAnswer': {
+      const dObj = S.drafts?.profile;
+      if (!dObj) break;
+      const list = Views.visibleProfileSteps(dObj.answers);
+      const st = list[dObj.step || 0];
+      if (st) dObj.answers[st.key] = v;
+      const nextList = Views.visibleProfileSteps(dObj.answers);
+      if ((dObj.step || 0) + 1 < nextList.length) dObj.step = (dObj.step || 0) + 1;
+      dirty = true;
+      break;
+    }
+
+    case 'pNextBack':
+    case 'pNext': {
+      const dObj = S.drafts?.profile;
+      if (!dObj) break;
+      captureProfileTextInputs();
+      const list = Views.visibleProfileSteps(dObj.answers);
+      if ((dObj.step || 0) + 1 < list.length) dObj.step = (dObj.step || 0) + 1;
+      dirty = true;
+      break;
+    }
+
+    case 'pBack': {
+      const dObj = S.drafts?.profile;
+      if (!dObj) break;
+      captureProfileTextInputs();
+      if ((dObj.step || 0) > 0) dObj.step--;
+      dirty = true;
+      break;
+    }
+
+    case 'pPause': {
+      if (S.drafts?.profile) {
+        captureProfileTextInputs();
+        S.drafts.profile.active = false;
+        dirty = true;
+        notice = '档案进度已经留着了，随时点进来接着选。';
+      }
+      break;
+    }
+
+    case 'pFinish':
+      if (S.drafts?.profile) {
+        finishProfileWizard();
+        dirty = true;
+      }
+      break;
+
+    // 记录操作
+    case 'setReportTab':
+      if (v === 'doctor' || v === 'family') ui.reportTab = v;
+      break;
+
+    case 'copyFamily': {
+      const txt = $('#familyNote')?.value || '';
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('✓ 已复制！可直接粘贴保存或发给医生/家人。');
+      } catch {
+        $('#familyNote')?.select();
+        showToast('请长按上面的文本框选「复制」。');
+      }
+      return;
+    }
+
+    case 'saveBp':
+      if (!saveBloodPressure()) return;
+      dirty = true;
+      break;
+
+    case 'saveBody':
+      if (!saveWeightAndHr()) return;
+      dirty = true;
+      break;
+
+    case 'saveSleep':
+      if (!saveSleepRecord()) return;
+      dirty = true;
+      break;
+
+    // 我的偏好与数据
+    case 'setTheme':
+      if (Storage.VALID_THEMES.includes(v)) {
+        S.prefs.theme = v;
+        dirty = true;
+        showToast(v === 'dark' ? '已切到「夜间沉静」模式' : v === 'light' ? '已切到「白天清朗」模式' : '已切到「跟随系统」');
+      }
+      break;
+
+    case 'toggleFont':
+      S.prefs.largeText = !S.prefs.largeText;
+      dirty = true;
+      break;
+
+    case 'toggleMotion':
+      S.prefs.reduceMotion = !S.prefs.reduceMotion;
+      dirty = true;
+      showToast(S.prefs.reduceMotion ? '已改为静止图示，看着更省眼。' : '已开启温和慢动作图示。');
+      break;
+
+    case 'toggleSpeak':
+      S.prefs.speak = !S.prefs.speak;
+      if (!S.prefs.speak) Timers.Voice.stop();
+      else Timers.Voice.speak('语音报时已经打开。', true);
+      dirty = true;
+      break;
+
+    case 'enterDemo':
+      enterDemoMode(v || 'midlife');
+      break;
+
+    case 'exitDemo':
+      exitDemoMode();
+      break;
+
+    case 'exportData':
+      exportBackup();
+      return;
+
+    case 'deleteData':
+      if (!confirm(persistent ? '确定要删掉这个浏览器里的全部慢慢动记录（包括私密树洞）吗？建议先点上面的导出备份，删了就找不回来了。' : '确定清空这次试用的全部记录吗？')) return;
+      if (persistent && !isDemo) {
+        try {
+          if (rawSnapshot !== null && localStorage.getItem(Storage.STORAGE_KEY) !== rawSnapshot) throw new Error('conflict');
+          localStorage.removeItem(Storage.STORAGE_KEY);
+        } catch {
+          notice = '当前有别的页面也在改数据，为了安全没有删除，请关掉其他页面刷新再试。';
+          break;
+        }
+      }
+      Timers.Voice.stop();
+      S = Storage.defaults();
+      consent = false;
+      persistent = false;
+      isDemo = false;
+      realBackup = null;
+      rawSnapshot = null;
+      resetUiTransient();
+      V = 'today';
+      notice = '记录已经清干净了。';
+      break;
+
+    default:
+      return;
+  }
+
+  if (dirty) saveState();
+  render(oldView !== V || !!notice);
+});
+
+document.addEventListener('change', async ev => {
+  if (!consent) return;
+  if (ev.target.id === 'prefVoice') {
+    S.prefs.voice = ev.target.value;
+    saveState();
+    showToast('已换成「' + S.prefs.voice + '」语气。');
+    return;
+  }
+  if (ev.target.id === 'importFile') {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const res = Storage.validateImport(text, todayStr());
+      if (!res.ok) {
+        showToast(res.error);
+        ev.target.value = '';
+        return;
+      }
+      if (!confirm('核对无误！确定用这份备份替换当前的记录吗？')) {
+        ev.target.value = '';
+        return;
+      }
+      S = res.state;
+      isDemo = false;
+      realBackup = null;
+      resetUiTransient();
+      syncDailyDraftFromState();
+      saveState();
+      V = 'records';
+      notice = '备份恢复成功！记录都已经回来了。';
+      render(true);
+    } catch {
+      showToast('读取这个文件失败了，请重新选一次。');
+    }
+  }
+});
+
+window.addEventListener('storage', e => {
+  if (persistent && !isDemo && (e.key === Storage.STORAGE_KEY || e.key === null)) {
+    Timers.Voice.stop();
+    S = Storage.defaults();
+    consent = false;
+    persistent = false;
+    rawSnapshot = null;
+    V = 'today';
+    notice = '另一个网页窗口改了记录，请重新点一下保存读取最新内容。';
+    render(true);
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearTimeout(wakeTimer);
+  else updateClocks();
+});
+window.addEventListener('pagehide', () => {
+  clearTimeout(wakeTimer);
+  Timers.Voice.stop();
+});
+window.addEventListener('pageshow', updateClocks);
+
+// 仅在 http/https 托管环境下注册离线缓存，本地双击打开不报错
+if ('serviceWorker' in navigator && /^https?:$/i.test(location.protocol)) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+render();
+
+</script>
+</body>
+</html>

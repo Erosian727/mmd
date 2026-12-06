@@ -4,10 +4,58 @@
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0;url=./mmd.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D7A5F">
 <title>慢慢动 · 正在进入</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+  html{background:#F5F8F4}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;
+    background:
+      radial-gradient(90% 120% at 88% 0%,rgba(245,165,36,.26),transparent 55%),
+      radial-gradient(70% 90% at 8% 0%,rgba(25,179,138,.14),transparent 60%),
+      linear-gradient(180deg,#D9F0F5,#F5F8F4);
+    color:#15251E;
+    font:1.18rem/1.7 "HarmonyOS Sans SC","PingFang SC","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .box{
+    background:#fff;border-radius:30px;padding:32px 26px;max-width:24rem;
+    box-shadow:0 2px 6px rgba(21,37,30,.05),0 12px 28px rgba(21,37,30,.08);
+  }
+  .sun{
+    width:56px;height:56px;border-radius:50%;margin:0 auto 16px;
+    background:radial-gradient(circle at 50% 35%,#FFC75A,#F5A524);
+    box-shadow:0 0 0 10px rgba(245,165,36,.16),0 0 0 20px rgba(245,165,36,.07);
+  }
+  p{margin:8px 0}
+  .mute{color:#566B61;font-size:1.03rem}
+  a{
+    display:inline-block;margin-top:18px;min-height:56px;line-height:56px;padding:0 28px;border-radius:20px;
+    background:linear-gradient(135deg,#0D7A5F,#09614A);color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;
+    box-shadow:0 6px 18px rgba(13,122,95,.28);
+  }
+  a:focus-visible{outline:3px solid #F5A524;outline-offset:3px}
+  @media (prefers-color-scheme:dark){
+    html{background:#0D1612}
+    body{
+      background:
+        radial-gradient(90% 120% at 88% 0%,rgba(233,176,74,.16),transparent 55%),
+        linear-gradient(180deg,#16282E,#0D1612);
+      color:#EAF3EE;
+    }
+    .box{background:#16221C;box-shadow:0 12px 28px rgba(0,0,0,.36)}
+    .mute{color:#9DB3A7}
+    a{background:linear-gradient(135deg,#4FD9AC,#35C293);color:#06231A}
+  }
+</style>
 </head>
-<body style="font-family:sans-serif;padding:24px;text-align:center;background:#F1F6EE;color:#23342B">
-  <p>正在打开「慢慢动」…</p>
-  <p><a href="./mmd.html" style="color:#2F7A58;font-weight:bold;font-size:18px">如果没自动跳转，请点这里进入</a></p>
+<body>
+  <div class="box">
+    <div class="sun" aria-hidden="true"></div>
+    <p><b>正在打开「慢慢动」…</b></p>
+    <p class="mute">给自己留十分钟 · 身心减压与健康伴侣</p>
+    <p><a href="./mmd.html">如果没自动跳转，请点这里进入</a></p>
+  </div>
 </body>
 </html>

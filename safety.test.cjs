@@ -3,15 +3,17 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 
-function loadSafety() {
+function loadModules() {
   const ctx = {};
   const storage = runInNewContext(readFileSync(__dirname + '/storage.js', 'utf8') + '\nStorage', ctx);
   ctx.Storage = storage;
   const safety = runInNewContext(readFileSync(__dirname + '/safety.js', 'utf8') + '\nSafety', ctx);
-  return { Storage: storage, Safety: safety };
+  ctx.Safety = safety;
+  const report = runInNewContext(readFileSync(__dirname + '/report.js', 'utf8') + '\nReport', ctx);
+  return { Storage: storage, Safety: safety, Report: report };
 }
 
-const { Storage, Safety } = loadSafety();
+const { Storage, Safety, Report } = loadModules();
 const day = '2026-12-04';
 
 test('safety level priority: crisis and urgent block all moves; old check is pending', () => {
@@ -110,8 +112,109 @@ test('storage migrates legacy v1 mmd1 data losslessly and validates imports stri
   assert.equal(Storage.validateImport('{"body":[{"d":"2026-12-04","sys":80,"dia":120}]}', day).ok, false);
 
   // 合法导入支持且重置当天 check
-  const goodJson = JSON.stringify({ ...legacy, check: { day, level: 'low', screen: 3 } });
+  const goodJson = JSON.stringify({
+    ...legacy,
+    check: { day, level: 'low', screen: 3 },
+    mode: { day, light: true, breath: true },
+    prefs: { reduceMotion: true }
+  });
   const imported = Storage.validateImport(goodJson, day);
   assert.equal(imported.ok, true);
   assert.equal(imported.state.check, null);
+  assert.equal(imported.state.prefs.reduceMotion, true);
+  assert.equal(imported.state.mode.breath, true);
+});
+
+test('comfort kits, midlife/senior guides, deterministic recommendation, and rest mode slow breath', () => {
+  assert.equal(Safety.COMFORT_KITS.length, 10);
+  const kitIds = new Set(Safety.COMFORT_KITS.map(k => k.id));
+  assert.ok(kitIds.has('providerPressure') && kitIds.has('noOneToTalk') && kitIds.has('lostInterest'));
+  assert.ok(kitIds.has('overwork') && kitIds.has('shortVideo'));
+  for (const kit of Safety.COMFORT_KITS) {
+    assert.ok(kit.id && kit.tag && kit.title && kit.listen && kit.reframe && kit.mantra && kit.whenHelp && kit.sourceTag);
+    assert.equal(kit.steps.length, 3);
+  }
+
+  assert.equal(Safety.HOME_GUIDES.length, 3);
+  assert.equal(Safety.MIDLIFE_GUIDES.length, 3);
+  assert.equal(Safety.UNLOAD_TAGS.length, 6);
+  assert.equal(Safety.ME_TIME_IDEAS.length, 6);
+  for (const g of [...Safety.HOME_GUIDES, ...Safety.MIDLIFE_GUIDES]) {
+    assert.ok(g.id && g.tag && g.title && g.listen && g.mantra && g.whenHelp && g.sourceTag);
+    assert.ok(Array.isArray(g.groups) && g.groups.length >= 2);
+    assert.equal(g.steps.length, 3);
+  }
+  assert.ok(Safety.SOURCES.length >= 10);
+
+  // 睡不好推荐 sleepless
+  const sSleep = Storage.defaults();
+  sSleep.check = { day, level: 'low', screen: 3 };
+  sSleep.daily[day] = { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '睡不好', areas: [] };
+  assert.equal(Safety.evaluate(sSleep, day).recommendedKitId, 'sleepless');
+
+  // 血压偏高推荐 bpWorry
+  const sBp = Storage.defaults();
+  sBp.check = { day, level: 'low', screen: 3 };
+  sBp.daily[day] = { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [] };
+  sBp.body.push({ d: day, sys: 148, dia: 92 });
+  assert.equal(Safety.evaluate(sBp, day).recommendedKitId, 'bpWorry');
+
+  // 中年压力大推荐 providerPressure，心里难受推荐 noOneToTalk，优先解乏动作
+  const sMidStress = Storage.defaults();
+  sMidStress.profile.stage = 'midlife';
+  sMidStress.check = { day, level: 'low', screen: 3 };
+  sMidStress.daily[day] = { energy: '一般', mood: '累了或压力大', ability: '和平常一样', sleep: '睡得好', areas: [] };
+  const evMid = Safety.evaluate(sMidStress, day);
+  assert.equal(evMid.recommendedKitId, 'providerPressure');
+  assert.equal(evMid.moodTier, 'care');
+  assert.ok(evMid.totalMinutes <= 4);
+
+  sMidStress.daily[day].mood = '心里难受';
+  assert.equal(Safety.evaluate(sMidStress, day).recommendedKitId, 'noOneToTalk');
+
+  // 银发模式：上次觉得累推荐 overwork，心里难受推荐 irritable
+  const sTired = Storage.defaults();
+  sTired.profile.stage = 'senior';
+  sTired.check = { day, level: 'low', screen: 3 };
+  sTired.daily[day] = { energy: '一般', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [] };
+  sTired.log.push({ d: day, min: 4, feel: '有点累', tasks: ['十指张开握拳操'] });
+  assert.equal(Safety.evaluate(sTired, day).recommendedKitId, 'overwork');
+
+  const sSleepFocus = Storage.defaults();
+  sSleepFocus.profile.stage = 'senior';
+  sSleepFocus.check = { day, level: 'low', screen: 3 };
+  sSleepFocus.profile.focuses = ['sleep'];
+  sSleepFocus.daily[day] = { energy: '有精神', mood: '挺舒心', ability: '和平常一样', sleep: '睡得好', areas: [] };
+  assert.equal(Safety.evaluate(sSleepFocus, day).recommendedKitId, 'shortVideo');
+
+  const sMood = Storage.defaults();
+  sMood.profile.stage = 'senior';
+  sMood.check = { day, level: 'low', screen: 3 };
+  sMood.daily[day] = { energy: '一般', mood: '心里难受', ability: '和平常一样', sleep: '睡得好', areas: [] };
+  assert.equal(Safety.evaluate(sMood, day).recommendedKitId, 'irritable');
+
+  // rest 模式不安排运动，但保留 2 分钟慢呼吸
+  const sRest = Storage.defaults();
+  sRest.check = { day, level: 'rest', screen: 3 };
+  const evRest = Safety.evaluate(sRest, day);
+  assert.equal(evRest.moves.length, 0);
+  assert.equal(evRest.mindTasks.length, 1);
+  assert.equal(evRest.mindTasks[0].id, 'breath');
+  assert.ok(evRest.recommendedKitId);
+});
+
+test('doctor 30-day summary and family note never leak private journal, and sleep duration handles overnight', () => {
+  const s = Storage.demoState(day, 'midlife');
+  s.journal.push({ id: 'secret-1', d: day, tag: '家里没法说', text: '绝密树洞内容不应出现在任何外发报告里' });
+
+  const docSummary = Report.buildDoctorSummary(s, day);
+  const famSummary = Report.buildFamilyNote(s, day);
+  assert.ok(docSummary.includes('近 30 天居家自测汇总'));
+  assert.ok(docSummary.includes('均值'));
+  assert.ok(!docSummary.includes('绝密树洞内容'));
+  assert.ok(!famSummary.includes('绝密树洞内容'));
+  assert.ok(!famSummary.includes('长辈'), 'midlife summary should not call user 长辈');
+
+  assert.equal(Report.sleepDurationText('23:30', '06:15'), '6 小时 45 分');
+  assert.equal(Report.sleepDurationText('00:10', '06:10'), '6 小时');
 });

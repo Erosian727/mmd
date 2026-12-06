@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'mmd-offline-v2';
+const CACHE_NAME = 'mmd-offline-v5';
 const ASSETS = [
   './',
   './mmd.html',
